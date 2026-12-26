@@ -55,6 +55,17 @@ figcaption select option{background:#142924;color:var(--ink)}
 .key span:before{width:15px;height:2px;margin-right:7px}
 .key .reference:before{width:6px;height:6px}
 #chart{width:100%;height:158px;display:block;flex:none;contain:size;cursor:crosshair;touch-action:none;margin:6px 0}
+.readout,.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;text-align:center}
+.readout{border-top:1px solid var(--edge);padding-top:8px}
+.readout>span{display:grid;font-size:12px;color:var(--quiet);padding:2px;align-self:start}
+.readout>span+span{border-left:1px solid var(--edge)}
+.readout strong{font:500 19px/1.5 ui-monospace,monospace;letter-spacing:-.6px;color:var(--ink)}
+.readout .before{color:var(--before)}.readout .after{color:var(--after)}
+.steps{margin:3px 0 7px;align-items:stretch}
+.steps>*{display:grid;align-items:center;padding:6px 0;font-size:12px;color:var(--after);border-radius:8px}
+.steps :is(button:enabled,a):hover{background:#ffffff0c}
+.steps button:disabled{cursor:default;color:#80958c}
+@media(max-width:420px){.readout strong{font-size:16px}.steps>*{font-size:11px}}
 table{width:100%;text-align:right;font-size:13px;white-space:nowrap;border-collapse:collapse;font-variant-numeric:tabular-nums;margin:11px 0}
 th,td{padding:4px 0;border-bottom:1px solid #ffffff17}
 th:first-child,td:first-child{text-align:left}

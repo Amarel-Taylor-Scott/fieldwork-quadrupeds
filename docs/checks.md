@@ -9,7 +9,7 @@ npm test
 python3 -m tools.review --out dist/reviews
 ```
 
-The second command runs the nine numerical reviews in [the review list](../config/review.json). Each writes a checked result in a directory keyed to the source. An unchanged run reuses completed results. Choose a new output folder to repeat everything from scratch. Assets, code or configuration changes produce a new key. The review has no timer, network service or background worker. Unit tests, optional browser tests and studies with recordings are separate commands.
+The second command runs the ten numerical reviews in [the review list](../config/review.json). Each writes a checked result in a directory keyed to the source. An unchanged run reuses completed results. Choose a new output folder to repeat everything from scratch. Assets, code or configuration changes produce a new key. The review has no timer, network service or background worker. Unit tests, optional browser tests and studies with recordings are separate commands.
 
 | Question | Command for one review | What to inspect |
 | --- | --- | --- |
@@ -19,9 +19,18 @@ The second command runs the nine numerical reviews in [the review list](../confi
 | Does frame spacing change the skin? | `npm run audit:clock` | Difference from the same model at 120 Hz on one fox trot |
 | Do the eyes and lips stay attached? | `npm run audit:face` | Open and closed lids, jaw hinge, whisker roots, lip and nasal chart |
 | Is a foot sliding during a replay? | `npm run audit:replay` | Changes in position of the supporting surface point relative to ground travel |
+| Can a measurement leave the close-up? | `npm run audit:projection` | Matched camera paths, fixed magnification, mark coverage, near and far planes, and room for the largest ring |
 | Is the subject in frame? | `npm run audit:framing` | Projected bounds, edit alignment, planted world anchors |
 | Does the nose enter the acorn? | `node tools/audit-object.mjs stories/a-small-return.json '{"fps":120}'` | Approach, minimum gap and speed at the transfer |
 | Does the cut hold together? | `node tools/audit-story.mjs stories/a-small-return.json '{"fps":30,"detail":1}'` | Every output time, both actors, grasp distance and camera motion |
+
+## Stride comparison checks
+
+Across seven comparisons, 39 camera paths covered 4,500 paired frames including repeated instants for different variants and parts. The checks projected 17,388 model points and 6,714 registered rings. The nearest center was 20.60 pixels from an edge in the full view and 46.00 pixels away in the detail view. The margin required by the overlay is 12.8 pixels on the 800 × 460 canvas. This measures framing of the selected points. A close-up intentionally crops other parts of the animal.
+
+In the local HD reel check, each of the 159 rendered reference crops lay closer in grayscale to its intended sample than to either neighboring 30 fps sample. At the recording's higher rate, 140 were closest to the intended frame and 19 to the preceding one. The largest difference in mean absolute distance between the intended crop and the closest crop was under 0.007 of one 8-bit luma level. Timing at a single HD frame is uncertain. No reference images are bundled.
+
+The [angle and position data](stride-4.1.json), [numerical report](numeric-4.1.json) and [offline browser check](offline-4.1.json) cover version 4.1. See [Five swings](five-swings.md) for observation boundaries and failures.
 
 ## Observed in the first release
 
@@ -43,7 +52,7 @@ python3 -m tools.check_embed --images dist/embed
 python3 -m tools.check_editor --out dist/editor
 ```
 
-The release check copies just the HTML to an empty directory. Each view gets a fresh offline browser context, service workers blocked, network cache disabled and external requests blocked. The check reads the rendered canvas before and after interactions. It verifies scene advance, shot change, camera movement, muscle and cat views, a same-frame timing change, measurement export and a phone-width layout. It fails on a blank image, no measurable movement, an unexpected request or an error reported by the page. The phone test uses desktop browser emulation.
+The release check copies just the HTML to an empty directory. Each view gets a fresh offline browser context, service workers blocked, network cache disabled and external requests blocked. The check reads the rendered canvas before and after interactions. It verifies scene advance, shot change, camera movement, muscle and cat views, a same-frame timing change, measurement export, reloading an exact comparison via Frame link and a phone-width layout. It fails on a blank image, no measurable movement, an unexpected request or an error reported by the page. The phone test uses desktop browser emulation.
 
 The first release HTML was tested locally in Chrome 158 on Linux. A separate CPU graphics test rendered a 1920 × 1080 cinema still with two shutter samples, face occlusion and SwiftShader. It took about 48 seconds including browser startup in one run, with approximately 1.69 GB peak sampled proportional memory across processes. Time depends on the machine and workload. This result is for a still. The film uses WebGL graphics and CPU video encoding.
 

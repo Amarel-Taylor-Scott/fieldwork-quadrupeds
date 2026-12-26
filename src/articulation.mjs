@@ -107,7 +107,42 @@ export function articulation(s,asset,settings){
    hand.lift(contact,hand.toeRotation.clone().slerp(aim,u));
    link.phase.ankle=lerp(link.phase.ankle,c.cup,u);
  }
- function legs(p){
+ // Resolve the observed line in the current body's coordinate system.
+ // The first solve supplies its nose-to-tail span and wither position.
+ // Re-solve the chain after moving the wrist, keeping the live skin and
+ // all of the paw's local contact points on the same transforms.
+ function target(obs){
+   const d=obs.driver;
+   const collar=location(drive[d.bone],...d.anchor);
+   const nose=vec(...s.neck.origin).add(vec(...s.nose.center)).applyMatrix4(drive.head);
+   const span=tail[0].z-nose.z;
+   return {driver:d,angle:obs.angle,weight:obs.weight,
+     tip:collar.z-span*obs.reach,wrist:collar.y-span*obs.drop};
+ }
+ function guidePaw(p,link,wrist,hip,goal){
+   const {phase,paw}=link,q=phase.swing,c=goal.driver;
+   if(phase.loaded||link.id!==c.leg||!(q>0&&q<1))return;
+   const a=ramp(0,c.gate,q)*ramp(1,1-c.gate,q)*goal.weight*clamp(p.controls.transfer??1)
+     *clamp(p.controls.roll??1)*clamp(p.energy);
+   if(!a)return;
+   const tip=paw.digits[Math.floor(paw.digits.length/2)].tip;
+   const angle=Math.atan2(wrist.y-tip.y,wrist.z-tip.z);
+   const difference=angle-goal.angle;
+   const error=Math.atan2(Math.sin(difference),Math.cos(difference));
+   const rotation=clamp(error,-c.maxAngle,c.maxAngle)*c.angle*a;
+   const turn=quat().setFromAxisAngle(X,rotation);
+   const center=paw.foot.clone().sub(wrist).applyQuaternion(turn).add(wrist);
+   paw.lift(center,paw.toeRotation.clone().premultiply(turn));phase.ankle+=rotation;
+   const delta=clamp(goal.wrist-wrist.y,-c.maxY,c.maxY)*c.height*a;
+   const dz=clamp(goal.tip-tip.z,-c.maxZ,c.maxZ)*c.position*a;
+   let lo=Infinity;
+   const out=vec();
+   for(const v of paw.sole)lo=Math.min(lo,paw.world(v.x,v.y,v.z,out).y);
+   const dy=Math.max(c.gap*a-lo,Math.min(delta,hip.y-wrist.y-c.reach));
+   paw.translate(dy,dz);wrist.y+=dy;wrist.z+=dz;
+   phase.track=a;
+ }
+ function legs(p,goal=null){
    const tan=Math.tan(p.slope);
    const reach=[];
    for(const link of links){
@@ -150,6 +185,22 @@ export function articulation(s,asset,settings){
        const target=Math.PI/2-pathAt(curves.bend.samples,u);
        yaw+=clamp(target-yaw,-l.angle,l.angle)*gain.bend*p.weight;
      }
+     // When the toe is loaded, the only available degree of freedom is
+     // rotation of the distal lever about the planted foot. Use the same
+     // rotation in swing, where translation also becomes available.
+     const hind=guided&&p.signal?.hind;
+     let guidedHock;
+     if(hind&&id===hind.driver.leg&&!p.slope&&!p.controls.plant){
+       const {tail,back,driver,span}=p.guide;
+       const root=vec(...tail).applyMatrix4(spineMap(tail[2]));
+       const top=vec(...back).applyMatrix4(drive[driver]);
+       const z=root.z+span*hind.extension,y=top.y-span*hind.drop;
+       const cfg=hind.driver,a=hind.weight*cfg.gain*p.weight*clamp(p.controls.roll??1);
+       const turn=cfg.mode==='rotation'?hind.change:Math.atan2(z-foot.z,y-foot.y)-yaw;
+       const delta=Math.atan2(Math.sin(turn),Math.cos(turn));
+       yaw+=a*clamp(delta,-cfg.turn,cfg.turn)*cfg.blend;
+       guidedHock={y,z,cfg,a};
+     }
      const wrist=foot.clone().addScaledVector(vec(0,Math.cos(yaw),Math.sin(yaw)),metapodial);
      if(guided&&!phase.loaded){
        const {limits:l,curves,gain,back,driver,tail,span}=p.guide;
@@ -163,8 +214,18 @@ export function articulation(s,asset,settings){
          Math.min(clamp(height,-l.height,l.height)*gain.height*w,hip.y-wrist.y-l.hipReach));
        link.paw.translate(dy,dz);
        wrist.y+=dy;wrist.z+=dz;
+       if(guidedHock){
+         const {y,z,cfg,a}=guidedHock;
+         const u=a*ramp(0,cfg.gate,q)*ramp(1,1-cfg.gate,q);
+         const moveZ=u*clamp(z-wrist.z,-cfg.maxShift,cfg.maxShift);
+         const moveY=Math.max(l.clearance*w-link.paw.point.y,
+           Math.min(u*clamp(y-wrist.y,-cfg.maxLift,cfg.maxLift),hip.y-wrist.y-l.hipReach));
+         link.paw.translate(moveY,moveZ);
+         wrist.y+=moveY;wrist.z+=moveZ;
+       }
      }
      link.paw.swing(p,phase,wrist);
+     if(goal)guidePaw(p,link,wrist,hip,goal);
      const max=upper+lower-c.safety;
      if(p.rise&&fore)cup(p,link,hip,wrist,max);
      const dx=hip.x-wrist.x, dz=hip.z-wrist.z;
@@ -300,6 +361,11 @@ export function articulation(s,asset,settings){
    back(state,0);
    if(state.rise)cervical(state);
    legs(state);cervical(state);extension(state);
+   const track=state.signal?.paw;
+   if(track&&state.quick&&!state.slope&&!state.controls.plant&&!links[track.driver.leg].phase.loaded){
+     const aim=target(track);
+     back(state,0);legs(state,aim);cervical(state);extension(state);
+   }
    pose.jaw=jaw(state,drive.head);
    return pose;
  }

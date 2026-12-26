@@ -1,0 +1,36 @@
+{
+  "take": "18aea1f052f3c21e18c2d25fd16ecf49efff360b6363ec26914193d565602303",
+  "hd": "52106ad562019afa22c034f2a49d6aec7283190dd119e007ad641f9488554f9a",
+  "through": 740,
+  "fitThrough": 709,
+  "review": [
+    742,
+    804
+  ],
+  "step": 2,
+  "metrics": [
+    "frontAngle",
+    "reach",
+    "wristHeight"
+  ],
+  "records": [
+    {
+      "name": "fixed",
+      "input": "43b2f9d99e877d35e150f6a5c88cd2c05f81047226180ba71f07d1d6db6e2e4a",
+      "output": "8283ffbfed00cbc89241e83ca8500c1b26d5616ed9386ce62ee97b3dfb4af31e",
+      "samples": 159
+    },
+    {
+      "name": "traced",
+      "input": "ea9841ccec9a3153c92c89bbe74a2a6bbfc0225d0a9ffe001d585ff66f3b2a0b",
+      "output": "45b107f7664adf98c906ccc1c58bbef29c3d4d46ce572bd7d7d947f40b3399b4",
+      "samples": 159
+    },
+    {
+      "name": "image",
+      "input": "37f372d76ff04f77a0e75cd1dd45be964a0d69a00364c780362e9cc698709125",
+      "output": "411452de792bda6221b0687039af6574b5d457736749285e6acf8fd0412d767a",
+      "samples": 159
+    }
+  ]
+}

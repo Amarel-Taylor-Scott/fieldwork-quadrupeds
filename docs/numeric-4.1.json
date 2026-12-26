@@ -1,0 +1,221 @@
+{
+  "source": "413ee4910972a4bf44e247df3b96dfbf49e31bca8d03c7dab5cf4faed84be280",
+  "summary": {
+    "gates": {
+      "joints": true,
+      "mesh": true,
+      "tissue": true,
+      "clock": true,
+      "runtime": true,
+      "face": true,
+      "framing": true,
+      "projection": true,
+      "contact": true,
+      "story": true,
+      "replay": true
+    },
+    "projection": {
+      "centers": 17388,
+      "detail": 45.999999999999886,
+      "frames": 4500,
+      "full": 20.601640640651375,
+      "plans": 39,
+      "rings": 6714,
+      "safety": 12.799999999999999,
+      "sequences": 7
+    },
+    "poseSamples": 26880,
+    "supportSlipFraction": {
+      "bear": {
+        "run": 0.0028745286952378333,
+        "slope": 0.0025834801069451762,
+        "trot": 0.002655745660993883,
+        "walk": 0.0025562109300129292
+      },
+      "capybara": {
+        "run": 0.0028591821352057156,
+        "slope": 0.0024105681022207393,
+        "trot": 0.0025192708430594145,
+        "walk": 0.002376576329722406
+      },
+      "cat": {
+        "run": 0.003257366136662089,
+        "slope": 0.001694855699486508,
+        "trot": 0.0025938565357977385,
+        "walk": 0.0016663991263192995
+      },
+      "dog": {
+        "run": 0.004275852792854817,
+        "slope": 0.0031804228986712225,
+        "trot": 0.0035734575493152542,
+        "walk": 0.003115742998268751
+      },
+      "fox": {
+        "run": 0.003001721811598166,
+        "slope": 0.002371007355592652,
+        "trot": 0.0030738392417658743,
+        "walk": 0.002355668900042119
+      },
+      "otter": {
+        "run": 0.0016485070408203018,
+        "slope": 0.001327136232633871,
+        "trot": 0.0015406959736782998,
+        "walk": 0.001302629467159483
+      },
+      "squirrel": {
+        "run": 0.003791941087582897,
+        "slope": 0.0024741654252132205,
+        "trot": 0.0027280860661139947,
+        "walk": 0.002287628126453259
+      }
+    },
+    "tissue": {
+      "poses": 672,
+      "triangles": 49835520,
+      "reversed": 0,
+      "crossedPairs": 0
+    },
+    "faceSamples": 119,
+    "runtimePairs": 462,
+    "skinRMSE": {
+      "playback": 0.0010461439592395804,
+      "regular": 0.0005773048266712868,
+      "shutter": 0.00040554797431916704,
+      "subframe": 0.0003910771878960303
+    },
+    "replay": {
+      "aligned": {
+        "frames": 189,
+        "reversed": 0,
+        "slipFraction": 0.0034827323727194197
+      },
+      "coupled": {
+        "frames": 317,
+        "reversed": 0,
+        "slipFraction": 0.003210839908677476
+      },
+      "crossing": {
+        "frames": 41,
+        "reversed": 0,
+        "slipFraction": 0.0019682333738878094
+      },
+      "fixed": {
+        "frames": 317,
+        "reversed": 0,
+        "slipFraction": 0.0032423111468140617
+      },
+      "forecast": {
+        "frames": 385,
+        "reversed": 0,
+        "slipFraction": 3.1000254918365113e-06
+      },
+      "guided": {
+        "frames": 189,
+        "reversed": 0,
+        "slipFraction": 0.003125338774971222
+      },
+      "image": {
+        "frames": 317,
+        "reversed": 0,
+        "slipFraction": 0.0033314966883780505
+      },
+      "labeled": {
+        "frames": 41,
+        "reversed": 0,
+        "slipFraction": 0.0016781221753571897
+      },
+      "lever": {
+        "frames": 317,
+        "reversed": 0,
+        "slipFraction": 0.003210588013661025
+      },
+      "marked": {
+        "frames": 189,
+        "reversed": 0,
+        "slipFraction": 0.002860672947741928
+      },
+      "outline": {
+        "frames": 317,
+        "reversed": 0,
+        "slipFraction": 0.003207047176904283
+      },
+      "paced": {
+        "frames": 163,
+        "reversed": 0,
+        "slipFraction": 0.0024241878969763217
+      },
+      "posture": {
+        "frames": 317,
+        "reversed": 0,
+        "slipFraction": 0.003208123387707763
+      },
+      "profile": {
+        "frames": 97,
+        "reversed": 0,
+        "slipFraction": 0.0017186673414323842
+      },
+      "recorded": {
+        "frames": 385,
+        "reversed": 0,
+        "slipFraction": 3.172782889193953e-06
+      },
+      "sampled": {
+        "frames": 41,
+        "reversed": 0,
+        "slipFraction": 0.0017385949288047666
+      },
+      "slow": {
+        "frames": 343,
+        "reversed": 0,
+        "slipFraction": 0.0016212289399139923
+      },
+      "stripe": {
+        "frames": 163,
+        "reversed": 0,
+        "slipFraction": 0.004087250025846744
+      },
+      "traced": {
+        "frames": 317,
+        "reversed": 0,
+        "slipFraction": 0.0033314966883780505
+      },
+      "tuned": {
+        "frames": 189,
+        "reversed": 0,
+        "slipFraction": 0.003316309407744289
+      }
+    },
+    "film": {
+      "frames": 1458,
+      "rate": 30,
+      "cast": [
+        "bramble",
+        "fern"
+      ],
+      "shots": 15,
+      "sampledTriangles": 72083520,
+      "reversed": 0,
+      "matched": [
+        {
+          "distance": 0.004667222359223667,
+          "dx": -0.004170831801820832,
+          "dy": -0.0020945468797229916,
+          "from": "push",
+          "limit": 0.068,
+          "part": "gold",
+          "to": "roll"
+        }
+      ],
+      "checks": 10348,
+      "props": {
+        "gold": {
+          "samples": 60,
+          "min": 0.0061785608008931075,
+          "max": 0.011778748568188977,
+          "deepest": 0.0061785608008931075,
+          "delta": 0.0529400500972786
+        }
+      }
+    }
+  }
+}

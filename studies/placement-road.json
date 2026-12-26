@@ -1,0 +1,47 @@
+{
+  "sha256": "7c30cb7a866295b3ac48292f55ad2b2fdc20683f05946a02fbf0bd390f5fab67",
+  "source": "https://www.youtube.com/watch?v=Tu62m7c-sjE&t=1s",
+  "fitThrough": 75,
+  "from": "18aea1f052f3c21e18c2d25fd16ecf49efff360b6363ec26914193d565602303",
+  "fit": {
+    "center": 43,
+    "period": 12.5,
+    "span": 1.2055686,
+    "count": 17,
+    "runs": 3,
+    "phase": 0.5
+  },
+  "width": 1.8447548,
+  "target": 2.2239785,
+  "transfer": {
+    "cycle": 12.5,
+    "anchor": -0.064,
+    "origin": 0.26,
+    "duty": 0.487,
+    "start": 1,
+    "end": 2,
+    "rate": 2.4,
+    "a": 1.32124,
+    "b": 1.32124
+  },
+  "choice": {
+    "weight": 1,
+    "shift": 0,
+    "score": 0.0233996,
+    "mae": 0.0224968,
+    "low": -0.0660531,
+    "path": {
+      "cycle": 12.5,
+      "anchor": -0.064,
+      "origin": 0.26,
+      "duty": 0.487,
+      "start": 1,
+      "end": 2,
+      "rate": 2.4,
+      "a": 2.2239785,
+      "b": 2.2239785
+    }
+  },
+  "trials": 45,
+  "accepted": 45
+}

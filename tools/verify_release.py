@@ -59,10 +59,11 @@ def check(filename,images=None):
             for studio in ['story','motion','compare']:
                 ctx=browser.new_context(offline=True,service_workers='block',viewport={'width':c['width'],'height':c['height']})
                 errors=[];others=[];documents=[]
+                pending=[url]
                 def restrict(route):
                     req=route.request
-                    if req.url.split('#')[0]==url and req.is_navigation_request() and req.method=='GET' and not documents:
-                        documents.append(True)
+                    if pending and req.url.split('#')[0]==pending[0] and req.is_navigation_request() and req.method=='GET':
+                        documents.append(pending.pop(0))
                         return route.continue_()
                     others.append(urlsplit(req.url).scheme)
                     return route.abort()
@@ -155,6 +156,45 @@ def check(filename,images=None):
                     result['phoneOverflow']=page.evaluate('document.body.scrollWidth-innerWidth')
                     assert result['phoneOverflow']<=0
                     pixels();shot('phone')
+                    page.select_option('#take','posture')
+                    page.wait_for_function("compare.ready && compare.study.targets[1].clip==='lever'")
+                    page.select_option('#axis','rearAngle')
+                    page.select_option('#lens','follow')
+                    current=page.evaluate("""()=>compare.series.filter(r=>
+                      r.frame>=compare.study.c.start && r.observed[compare.quantity]!=null
+                    ).sort((a,b)=>Math.abs(b.values[0][compare.quantity]-b.values[1][compare.quantity])
+                       -Math.abs(a.values[0][compare.quantity]-a.values[1][compare.quantity]))[0].frame""")
+                    page.evaluate('n=>compare.seek(n)',current)
+                    readings=page.locator('.readout strong').all_text_contents()
+                    assert len(readings)==3 and readings[0]!=readings[1] and '—' not in readings
+                    for k in ['earlier','later']:
+                        if page.locator('#'+k).is_enabled():
+                            page.locator('#'+k).click()
+                            assert page.evaluate('compare.frame')!=current
+                            page.locator('#'+('later' if k=='earlier' else 'earlier')).click()
+                            assert page.evaluate('compare.frame')==current
+                            break
+                    else:
+                        raise AssertionError('No neighboring observation')
+                    assert page.evaluate('document.body.scrollWidth<=innerWidth')
+                    shot('angle-phone')
+                    path=page.locator('#frameLink').get_attribute('href')
+                    assert path.split('?')[0]==page.url.split('#')[0].split('?')[0]
+                    if page.url.startswith('file:'):
+                        assert path.endswith('#compare')
+                        pending.append(path.split('#')[0])
+                    page.goto(path)
+                    page.wait_for_function('!!window.compare')
+                    assert page.evaluate('compare.frame')==current
+                    assert page.locator('.readout strong').all_text_contents()==readings
+                    assert page.locator('#frameLink').get_attribute('href')==path
+                    assert page.locator('#film').is_hidden()
+                    page.set_viewport_size({'width':c['width'],'height':c['height']})
+                    q=pixels()
+                    page.select_option('#view','fur')
+                    result['closeUp']=compare(q,pixels(),c)
+                    result['frameLink']=dict(frame=current,readings=readings)
+                    shot('angle')
                 else:
                     page.evaluate('()=>{study.toggle(false);study.seek(0)}')
                     a=pixels()

@@ -27,6 +27,7 @@ export function temporal(s,settings,time,mode,input={}){
  if(walk){duty=walk.hind.support;step=walk.step}
  let phase=rate*time,distance=step*phase,speed=step*rate,energy=active?1:0,activity=null;
  const signal=input.signal;
+ const orientationMix=signal?.axial?clamp(input.transfer??1):1;
  if(signal){
    ({phase,distance,speed,energy,duty,step,activity}=signal);
    if(signal.cycle!=null){
@@ -70,21 +71,21 @@ export function temporal(s,settings,time,mode,input={}){
  const carried=received?
     pathAt(fit.pitch,fract(phase))*clamp(input.transfer??1)*clamp(energy):0;
  const dip=carried*(fit?.neckShare??0)+(.024*breathing-.55*nose-.023*sniff-.32*rest+.098*vertical-.134*fast-.079*quick)+
-   (energy*.037*Math.sin(2*theta-.41))+(signal?.neck??0);
+   (energy*.037*Math.sin(2*theta-.41))+orientationMix*(signal?.neck??0);
  const fitted=settings.coordination?.[input.profile];
  const automatic=input.guide!==false&&gait===fitted?.action&&(!signal||input.plant);
  const guide=signal?.guide??(automatic?fitted:null);
  const weight=guide?clamp(input.transfer??1)*clamp(energy):0;
  const inclination=weight?(guide.rest-pathAt(guide.curves.tilt.samples,fract(phase)))*weight*guide.gain.body:0;
  const change=weight?clamp(inclination,-guide.limits.maxPitch,guide.limits.maxPitch):0;
- const nod=pitch+carried+(signal?.pitch??0);
+ const nod=pitch+carried+orientationMix*(signal?.pitch??0);
  const tilt=(fast?1.36:1)*g.lean*energy*Math.sin((fast?1:2)*theta-.15);
  const arch=g.spring*energy*Math.cos((fast?1:2)*theta+.154);
  const groundLift=lift;
  let down=s.fore[0][1]*(c.crouch*rest+g.compression*crouch);
- const bob=c.bodyPulse*breathing+arch*(fast?1.68:.621)+groundLift-down+(signal?.bob??0);
+ const bob=c.bodyPulse*breathing+arch*(fast?1.68:.621)+groundLift-down+orientationMix*(signal?.bob??0);
  const roll=g.roll*energy*Math.sin(theta-.341);
- const pitchAxis=slope+change-(input.bias??0)*settings.structures.mass.bodyTransfer+tilt*.524-.056*nose+.17*Math.sin(TAU*flight)*jump+(signal?.spine??0);
+ const pitchAxis=slope+change-(input.bias??0)*settings.structures.mass.bodyTransfer+tilt*.524-.056*nose+.17*Math.sin(TAU*flight)*jump+orientationMix*(signal?.spine??0);
  const yawAxis=g.lean*energy*Math.cos(theta-.741);
  const bodySway=c.sway*Math.sin(theta-.53)*energy+c.lateral*rest;
  const blink=input.blink??Math.max(blinkAt(time,d),rest*.593);

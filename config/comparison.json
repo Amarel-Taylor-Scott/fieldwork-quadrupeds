@@ -1,6 +1,9 @@
 {
  "view":{"width":800,"height":460,"zoom":1.09,"pose":"side","tilt":0.016,"stage":"studio","quality":"compact",
-         "rate":0.25,"maxFile":64000000,"sampleOffset":0.34,"digits":2,"axisPadding":0.12,"heightLimit":0.000001},
+         "rate":0.25,"maxFile":64000000,"sampleOffset":0.34,"digits":2,"axisPadding":0.12,"heightLimit":0.000001,
+         "detail":{"smooth":[1,2,3,4,3,2,1],"padding":0.1,"label":0.14,
+                   "width":{"fore":0.59,"hind":0.6,"extension":0.72,"drop":0.8,"head":0.86,"back":0.91}}},
+ "registration":{"shadow":"#0c201d","light":"#fffbed","weight":3.6,"dashes":[8,7],"ring":9.2,"core":5.6,"joint":4.2},
  "sequences":{
    "red":{
      "title":"Fox · Trot","species":"fox","at":730,"foot":2,
@@ -17,6 +20,31 @@
                  {"clip":"aligned","title":"Timed trot","weight":1,"note":"Two strides set the clock. The body and rear legs still use the authored trot."}],
      "metrics":["frontAngle","reach","wristHeight","muzzle"],
      "summary":"Third stride"
+   },
+   "cadence":{
+     "title":"Fox · Five swings","species":"fox","at":754,"foot":0,
+     "baseline":{"clip":"fixed","title":"Fixed pace","weight":1},
+     "variants":[{"clip":"outline","title":"Toe edge","weight":1,"legend":"Experimental fit informed by the last two swings","note":"Experimental. The wrist follows the timing of nearby paw shapes. Short rays trace the toe to the grass. I developed this version after reviewing these two swings."},
+                 {"clip":"image","title":"Tracked paw","weight":1,"note":"The camera follows one fox. A tracker uses the first two swings as examples and reads later images. The last two swings were marked after saving the estimates. Grass and blur limit precision."},
+                 {"clip":"traced","title":"Image timing","weight":1,"note":"The leg follows timing measured in the HD copy. The rig keeps its usual wrist and toe curves. Tracking the paw separately can change its position and angle."}],
+     "metrics":["frontAngle","reach","wristHeight"],
+     "summary":"Last two swings"
+   },
+   "posture":{
+     "title":"Fox · Full-body trot","species":"fox","at":754,"foot":2,
+     "baseline":{"clip":"outline","title":"Paw only","weight":1},
+     "variants":[{"clip":"lever","title":"Whole stride","weight":1,"legend":"Exploratory fit using the full shot","note":"The paws, spine and muzzle follow measurements from the video. A line of contrast guides the angle of the lower hind leg. These two swings informed the design."},
+                 {"clip":"coupled","title":"Hock position","weight":1,"legend":"Exploratory fit using the full shot","note":"The nose stays in the upper part of the silhouette. Patches track the hock and tail base. The hind leg can turn over a planted paw. The final swings informed this design."},
+                 {"clip":"posture","title":"Head and spine","weight":1,"legend":"Side-view reconstruction from the same recording","note":"The camera supplies the muzzle height and back slope. The head, neck and torso share the correction. Switch to Hock travel to see how a change at the shoulder affects the rear leg."}],
+     "metrics":["muzzle","back","hock","hockHeight","rearAngle","frontAngle","reach","wristHeight"],
+     "summary":"Last two swings"
+   },
+   "stripe":{
+     "title":"Fox · Road crossing","species":"fox","at":94,"foot":0,
+     "baseline":{"clip":"stripe","title":"Transfer","weight":1},
+     "variants":[{"clip":"paced","title":"Local stride","weight":1,"note":"Both trots use the pace of the first three crossings. The second also uses stride length and placement estimated there. The dots mark a gap in a white stripe. They cannot establish ground pressure."}],
+     "metrics":["crossing"],
+     "summary":"Later crossings"
    },
    "profile":{
      "title":"Cat · First walk","species":"cat","at":36,"foot":0,
@@ -39,10 +67,12 @@
    "rearAngle":{"title":"Hock to foot","unit":"°","label":"Angle from vertical","part":"hind"},
    "frontAngle":{"title":"Wrist to toe","unit":"°","label":"Angle from forward horizontal","part":"fore"},
    "back":{"title":"Back tilt","unit":"°","label":"Angle from horizontal","part":"back"},
-   "hock":{"title":"Hock travel","unit":"%","label":"Rearward from the tail base","part":"hind"},
+   "hock":{"title":"Hock travel","unit":"%","label":"Rearward from the tail base","part":"extension"},
+   "hockHeight":{"title":"Hock drop","unit":"%","label":"Distance below the back","part":"drop"},
    "reach":{"title":"Forward reach","unit":"%","label":"Forward from the withers","part":"fore"},
    "wristHeight":{"title":"Wrist drop","unit":"%","label":"Distance below the withers","part":"fore"},
    "muzzle":{"title":"Muzzle drop","unit":"%","label":"Distance below the withers","part":"head"},
+   "crossing":{"title":"Paw travel","unit":"%","label":"Front paw along the stripe from the body midpoint","part":"fore"},
    "front":{"title":"Front paw","unit":"%","label":"Forward from the body midpoint","part":"fore"},
    "hind":{"title":"Rear paw","unit":"%","label":"Forward from the body midpoint","part":"hind"},
    "liftFront":{"title":"Front paw lift","unit":"%","label":"Height above the floor","part":"fore"},

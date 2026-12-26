@@ -148,6 +148,89 @@ def stride(settings):
     return clips
 
 
+def timed(settings):
+    from .cadence import clocks, parameters
+    spec,c,_,path=parameters()
+    key=spec['profile']
+    pairs=clocks()
+    guide=read(ROOT/'config/coordination.json')[key]
+    if guide['sha256']!=c['sha256']:
+        raise ValueError('Take changed')
+    hz=settings['profiles'][key]['gait']['trotHz']
+    def samples(phases):
+        frames=[]
+        for i,phase in enumerate(phases):
+            a=max(0,i-1)
+            b=min(len(phases)-1,i+1)
+            rate=c['fps']*(phases[b]-phases[a])/(b-a)
+            frames.append(dict(phase=phase,rate=rate,energy=1,clock=phase/hz,activity='Source frame '+str(spec['first']+i)))
+        return frames
+    clips=[]
+    for index,(clip,title,about) in enumerate([
+        (spec['review']['baseline'],'Fixed pace','The same interval repeats for all five swings.'),
+        (spec['review']['candidate'],'Image timing','Later swings are matched in the HD recording. Timing blends those matches with the initial interval. It uses footage during the measured strides.')]):
+        frames=samples([p[index] for p in pairs])
+        clips.append(dict(id=clip,title='Five swings · '+title,short=title,action=c['action'],species=key,
+              travel=path,guide=guide,frames=frames,start=spec['first'],fps=c['fps'],take=c['sha256'],url=c['source'],
+              detail=about+' Only the clock changes. Both replays keep the same wrist, back and hock curves. This take appears slowed.'))
+    from .patches import controls
+    values,driver=controls()
+    original=next(v for v in clips if v['id']==driver['baseline'])
+    frames=[{**v,**({'paw':values[k]} if k in values else {})} for k,v in enumerate(original['frames'],spec['first'])]
+    clips.append({**original,'frames':frames,'id':driver['clip'],'driver':driver,
+        'short':'Tracked paw','title':'Five swings · Tracked paw',
+        'detail':'Image patches from the first two strides locate the near front wrist and toe in later swings. '
+                 'The wrist follows the image only during swing. Loss of tracking returns control to the rig. '
+                 'This is a reconstruction using later frames, with no measured depth.'})
+    from .outline import controls as edge_controls
+    phases,values,driver=edge_controls()
+    # The first rate after fitting uses a new clock. At the boundary
+    # keep the original derivative instead of averaging with that rate.
+    count=spec['trainingThrough']-spec['first']+1
+    source=clips[0]['frames'][:count]+samples(phases)[count:]
+    frames=[{**v,**({'paw':values[k]} if k in values else {})} for k,v in enumerate(source,spec['first'])]
+    clips.append({**original,'frames':frames,'id':driver['clip'],'driver':driver,
+        'short':'Toe edge','title':'Five swings · Toe edge',
+        'detail':'Experimental. Each swing uses the median timing from local paw matches. '
+                 'A fan of rays follows the visible end of the toes. The last two swings informed the design. '
+                 'Only the near forepaw uses these image measurements.'})
+    from .axis import replay as orient
+    from .coupling import replay as couple
+    base=clips[-1]
+    clips.extend((orient(base),couple(base)))
+    from .lever import replay as distal
+    clips.append(distal(clips[-1]))
+    return clips
+
+
+def crossings(settings):
+    from .stripe import combine
+    spec=configure('stripe')[1]['stripe']
+    c,m=spec['take'],spec['model']
+    selected=read(ROOT/'studies'/m['result'])
+    guide=read(ROOT/'config/coordination.json')[c['profile']]
+    early=[r for r in combine(spec) if r['frame']<=c['fitThrough']]
+    if (selected['from']!=guide['sha256'] or selected['sha256']!=c['sha256']
+        or selected['fitThrough']!=c['fitThrough'] or len(early)!=selected['fit']['count']
+        or selected['sha256']==selected['from']):
+        raise ValueError('Changed recording, fit or partition')
+    clips=[]
+    hz=settings['profiles'][c['profile']]['gait']['trotHz']
+    for key,path,short,about in [
+        (c['id'],selected['transfer'],'Transfer',
+         'The first fox supplies the leg motion and stride length. The new clip supplies cadence and phase.'),
+        (m['name'],selected['choice']['path'],'Local stride',
+         'The distance that a front paw travels relative to the body during the first three visible crossings also sets the stride length.')]:
+        frames=[]
+        for i in range(c['first'],c['last']+1):
+            phase=path['origin']+(i-c['first'])/path['cycle']
+            frames.append(dict(phase=phase,energy=1,clock=phase/hz,activity='Source frame '+str(i)))
+        clips.append(dict(id=key,title='Road · '+short,short=short,action=c['gait'],species=c['profile'],
+            travel=path,guide=guide,frames=frames,start=c['first'],fps=c['fps'],take=c['sha256'],url=c['source'],
+            detail=about+' A white line helps correct the camera angle. Only the near front paw has a measured position in this take.'))
+    return clips
+
+
 def walks(settings):
     spec=settings['footfalls']
     key=spec['profile']
@@ -201,7 +284,7 @@ def export(research=False):
             support.solve(clip,settings,'activity')
     for clip in recordings:
         support.solve(clip,settings,'capture')
-    return rounded(dict(clips=stride(settings)+actions+recordings+walks(settings),summary=summary),settings['replay']['digits'])
+    return rounded(dict(clips=stride(settings)+actions+recordings+walks(settings)+crossings(settings)+timed(settings),summary=summary),settings['replay']['digits'])
 
 
 if __name__=='__main__':

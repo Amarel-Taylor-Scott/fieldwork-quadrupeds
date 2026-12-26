@@ -1,0 +1,129 @@
+{
+  "file": "Fieldwork-4.1.html",
+  "bytes": 8594008,
+  "sha256": "b272506cbeb8d33a7ced90ceb921663700d425c69df59666f2555a11e4b5897b",
+  "browser": "158.0.8127.107",
+  "story": {
+    "offline": true,
+    "cacheDisabled": true,
+    "blocked": [],
+    "advance": {
+      "meanAbsLuma": 14.600694444444445,
+      "changedFraction": 0.47632575757575757,
+      "range": 182,
+      "size": [
+        1152,
+        648
+      ]
+    },
+    "changeShot": {
+      "meanAbsLuma": 41.414351851851855,
+      "changedFraction": 0.86489898989899,
+      "range": 203,
+      "size": [
+        1152,
+        648
+      ]
+    },
+    "orbit": {
+      "meanAbsLuma": 69.68707912457913,
+      "changedFraction": 0.8660563973063973,
+      "range": 196,
+      "size": [
+        1152,
+        648
+      ]
+    },
+    "phone": {
+      "overlap": -0.1875,
+      "overflow": 0,
+      "width": 389.328125,
+      "height": 219
+    }
+  },
+  "motion": {
+    "offline": true,
+    "cacheDisabled": true,
+    "blocked": [],
+    "advance": {
+      "meanAbsLuma": 10.905723905723907,
+      "changedFraction": 0.36426767676767674,
+      "range": 228,
+      "size": [
+        1366,
+        564
+      ]
+    },
+    "muscle": {
+      "meanAbsLuma": 7.715277777777778,
+      "changedFraction": 0.17066498316498316,
+      "range": 167,
+      "size": [
+        1366,
+        564
+      ]
+    },
+    "cat": {
+      "meanAbsLuma": 15.527777777777779,
+      "changedFraction": 0.44160353535353536,
+      "range": 162,
+      "size": [
+        1366,
+        564
+      ]
+    },
+    "phoneOverflow": 0
+  },
+  "compare": {
+    "offline": true,
+    "cacheDisabled": true,
+    "blocked": [],
+    "advance": {
+      "meanAbsLuma": 9.017887205387206,
+      "changedFraction": 0.21601430976430977,
+      "range": 223,
+      "size": [
+        800,
+        460
+      ]
+    },
+    "changeAnimal": {
+      "meanAbsLuma": 14.041982323232324,
+      "changedFraction": 0.3771043771043771,
+      "range": 179,
+      "size": [
+        800,
+        460
+      ]
+    },
+    "timing": {
+      "meanAbsLuma": 2.627946127946128,
+      "changedFraction": 0.09175084175084175,
+      "range": 162,
+      "size": [
+        800,
+        460
+      ]
+    },
+    "csvRows": 84,
+    "phoneOverflow": 0,
+    "closeUp": {
+      "meanAbsLuma": 21.223484848484848,
+      "changedFraction": 0.3843644781144781,
+      "range": 131,
+      "size": [
+        800,
+        460
+      ]
+    },
+    "frameLink": {
+      "frame": 774,
+      "readings": [
+        "18.97\u00b0",
+        "36.01\u00b0",
+        "43.60\u00b0"
+      ]
+    }
+  },
+  "passed": true
+}

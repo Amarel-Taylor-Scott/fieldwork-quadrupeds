@@ -1,0 +1,35 @@
+{
+  "take": "18aea1f052f3c21e18c2d25fd16ecf49efff360b6363ec26914193d565602303",
+  "hd": "52106ad562019afa22c034f2a49d6aec7283190dd119e007ad641f9488554f9a",
+  "through": 740,
+  "fitThrough": 709,
+  "review": [
+    742,
+    804
+  ],
+  "step": 2,
+  "metrics": [
+    "back",
+    "muzzle",
+    "hock",
+    "hockHeight",
+    "rearAngle",
+    "frontAngle",
+    "reach",
+    "wristHeight"
+  ],
+  "records": [
+    {
+      "name": "outline",
+      "input": "14fb46842beaadd3c1aeef80244c8b39982330e5e4da83651a775bdd7edfa7bc",
+      "output": "182b8b61c1c0ab6130d6f96e4dbd0e62521ee6beba5a48a0f8038d750dfadcc6",
+      "samples": 159
+    },
+    {
+      "name": "posture",
+      "input": "a1cd91cfea932db44ae4cde2a13f2d8426e647cdf3092fc5691ddbdc20ecdb55",
+      "output": "8693507aae3a49e72fc0aa000025b38cfe1904a6ce5996772c7781a93b91782b",
+      "samples": 159
+    }
+  ]
+}

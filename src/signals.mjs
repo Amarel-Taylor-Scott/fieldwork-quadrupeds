@@ -9,7 +9,7 @@ export function travelAt(t,p){
 export function withTravel(s,p){
  const length=lerp(p.a,p.b,clamp((s.phase-p.start)/(p.end-p.start)));
  return Object.assign(s,{distance:travelAt(s.phase,p)-travelAt(p.origin,p),
-   travel:p,step:length,speed:length*p.rate,duty:p.duty});
+   travel:p,step:length,speed:length*(s.rate??p.rate),duty:p.duty});
 }
 
 export function signalAt(clip,time){
@@ -22,9 +22,23 @@ export function signalAt(clip,time){
  for(const key of ['walk','energy','speed','step','phase','duty','distance','pitch','neck','bob','spine']){
    s[key]=lerp(a[key]??0,b[key]??0,q);
  }
+ if(clip.axial)s.axial=true;
  if(clip.arrival!=null)s.arrival=clip.arrival;
  if(a.cycle!=null)s.cycle=lerp(a.cycle,b.cycle,q);
+ if(a.rate!=null)s.rate=lerp(a.rate,b.rate,q);
  if(a.clock!=null)s.clock=lerp(a.clock,b.clock,q);
+ if(clip.driver&&(a.paw||b.paw)){
+   const x=a.paw??b.paw,y=b.paw??a.paw;
+   const weight=lerp(a.paw?.weight??0,b.paw?.weight??0,q);
+   if(weight>0)s.paw={driver:clip.driver,weight,angle:lerp(x.angle,y.angle,q),
+      drop:lerp(x.drop,y.drop,q),reach:lerp(x.reach,y.reach,q)};
+ }
+ if(clip.rear&&(a.hind||b.hind)){
+   const x=a.hind??b.hind,y=b.hind??a.hind;
+   const weight=lerp(a.hind?.weight??0,b.hind?.weight??0,q);
+   if(weight>0)s.hind={driver:clip.rear,weight,extension:lerp(x.extension,y.extension,q),
+                       drop:lerp(x.drop,y.drop,q),change:lerp(x.change??0,y.change??0,q)};
+ }
  s.activity=a.activity;
  if(clip.support)s.support=clip.support.kind;
  if(clip.guide)s.guide=clip.guide;

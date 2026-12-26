@@ -1,0 +1,4 @@
+interface:
+  display_name: "Fieldwork Comparison"
+  short_description: "Compare filmed and rendered joints at the same instant"
+  default_prompt: "Use $fieldwork-comparison to compare a Fieldwork motion change at matched times, check the lens and contacts, and save the readings and a shareable view."

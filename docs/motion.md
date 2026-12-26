@@ -2,7 +2,9 @@
 
 Open [Compare](../compare.html) through the local server or use Compare in the single-file viewer. Pause, drag the time ruler and switch variants at the same frame. Choose a bone view to see why two similar-looking feet can have different wrist angles. The dots are marks from the recording. Blank readings mean the landmark was obscured or omitted. The CSV export keeps each frame, including missing measurements.
 
-The comparison works without any videos. To add video to the page, select the exact file locally. The browser checks the SHA-256 in the study before using the file. Another encode of the same scene may have a different time origin or crop. The page cannot attach a different encode to old marks. To use new footage follow [the footage guide](../.agents/skills/fieldwork-footage/SKILL.md) and define a new study.
+The comparison works without any videos. To add video to the page, select the exact file locally. The browser checks the SHA-256 in the study before using the file. Another encode of the same scene may have a different time origin or crop. The five-swing study accepts a second verified HD encode with a known mapping to the original frames. To use new footage follow [the footage guide](../.agents/skills/fieldwork-footage/SKILL.md) and define a new study.
+
+See [Five swings](five-swings.md) for the extended trot, local image tracking, close-up cameras and a second fox recording on a road. The original shorter study is preserved below.
 
 ## A trotting fox
 

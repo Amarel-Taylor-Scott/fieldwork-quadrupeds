@@ -29,6 +29,7 @@ node tools/audit-face.mjs --refined fox
 | Animal shape or anatomy | [Rig skill](.agents/skills/fieldwork-rig/SKILL.md) | Compare front, side, belly and crouch. Check all three continuous surfaces. |
 | Fur, eyes, material or camera | [Coat skill](.agents/skills/fieldwork-coat/SKILL.md) | Keep camera settings fixed across the before and after. Also test a moving view. |
 | New observations | [Footage skill](.agents/skills/fieldwork-footage/SKILL.md) | Record frame numbers, source identity and missing points. |
+| Compare two versions | [Comparison skill](.agents/skills/fieldwork-comparison/SKILL.md) | Preserve the model signatures. Test the same instant with both cameras, export the raw readings and report regressions. |
 | Training or model selection | [Model review skill](.agents/skills/fieldwork-model-review/SKILL.md) | Keep the prior and verify the evaluation split before inspecting results. |
 | Actor, prop or edit | [Film skill](.agents/skills/fieldwork-film/SKILL.md) | Review the shot on both sides of each cut. |
 | Use the rig elsewhere | [Embed skill](.agents/skills/fieldwork-embed/SKILL.md) | Test resize, teardown, remount and independent players. |

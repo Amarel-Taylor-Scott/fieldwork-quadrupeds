@@ -8,6 +8,8 @@ A fox, a squirrel and one very small prop. **[Watch A Small Return](https://amar
 
 Fieldwork is a Three.js animation project with seven editable animal profiles. The film, motion lab and examples share a rig. Pick a fox, dog, cat, bear, squirrel, otter or capybara. Watch a foot leave the ground, isolate a tissue, inspect an eye in close-up, then use that actor in a scene of your own.
 
+Play the rendered film in [HD](https://github.com/Amarel-Taylor-Scott/fieldwork-quadrupeds/releases/download/v4.0.0/A-Small-Return-HD.mp4) or [4K](https://github.com/Amarel-Taylor-Scott/fieldwork-quadrupeds/releases/download/v4.0.0/A-Small-Return-UHD.mp4). Both are silent MP4 files. The [interactive story](https://amarel-taylor-scott.github.io/fieldwork-quadrupeds/story.html) lets you change the shot.
+
 ## Run it
 
 Use a recent browser with WebGL 2. The standalone HTML in [Releases](https://github.com/Amarel-Taylor-Scott/fieldwork-quadrupeds/releases) includes all three studios, generated geometry, measurements and Three.js. Download it and open it locally. No internet connection is required. If live playback is slow, choose compact detail or play the rendered film.
@@ -36,7 +38,11 @@ The base mesh has 24,720 triangles per animal. The finer surface has 98,880. Lay
 
 ### 2. Check the stride against observations
 
-[![Two fox gaits on the same frame, with projected landmarks, a measured curve and errors](media/stride.webp)](https://amarel-taylor-scott.github.io/fieldwork-quadrupeds/compare.html)
+[![A hind leg folds up under the fox. The second pose is closer to the filmed marks.](media/stride-detail.webp)](https://amarel-taylor-scott.github.io/fieldwork-quadrupeds/compare.html?take=posture&axis=rearAngle&lens=follow&frame=776)
+
+**[Follow the hock at frame 776](https://amarel-taylor-scott.github.io/fieldwork-quadrupeds/compare.html?take=posture&axis=rearAngle&lens=follow&frame=776)**. A fox can keep a foot still while the joint above it turns. In the last two swings of one recording, the average angle error fell from 9.32° to 3.94° on the 16 frames with a visible lower leg. The design used those swings during development. [Five swings](docs/five-swings.md) also covers a second recording, the changes that made things worse and how to repeat the comparison.
+
+Switch to **Muscle** or **Bone**, change the measurement, or use **Frame link** to send the same pose to a collaborator.
 
 The comparison reads the actual rig at each study time. Select *Fox · Front reach* to see why matching the angle of a folding paw can still put it in the wrong place. On *Cat · Second walk*, switch from *Transfer* to *Timed step* to see the difference a measured landing can make. Export a CSV to repeat the calculation.
 
@@ -60,7 +66,7 @@ Place this example in a page at the root of the checkout. For a complete HTML ex
                   stage="grove" rate="0.5"></fieldwork-animal>
 ```
 
-Start with [CONTRIBUTING.md](CONTRIBUTING.md). It includes tests and six focused [agent skills](.agents/skills). A useful contribution can be one measured paw landing, a material that reads better in motion or a small story with a visible cause and effect.
+Start with [CONTRIBUTING.md](CONTRIBUTING.md). It includes tests and seven focused [agent skills](.agents/skills). A useful contribution can be one measured paw landing, a material that reads better in motion or a small story with a visible cause and effect.
 
 ## Credits
 

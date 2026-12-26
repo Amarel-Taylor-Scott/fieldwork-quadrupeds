@@ -4,7 +4,18 @@ import {vec,TAU} from './common.mjs';
 const degrees=(y,x)=>Math.atan2(y,x)*360/TAU;
 const tip=link=>link.paw.digits[Math.floor(link.paw.digits.length/2)].tip;
 
+// Direction cosines along the stripe. The common projection factor
+// cancels when the two lengths are divided.
+export function along(r,c){
+ const at=k=>c.carry*(r[k+'_x']+r.slope*r[k+'_y']);
+ const a=at('tail'),b=at('nose'),p=at('fore');
+ const length=b-a;
+ if(![p,length].every(Number.isFinite)||length<c.minBody||length>c.maxBody)throw Error('Uncertain projected body axis');
+ return {position:(p-(a+b)/2)/length,length};
+}
+
 export function recorded(r,c){
+ if(c.kind==='stripe')return {crossing:along(r,c).position};
  const h=c.carry,span=h*(r.nose_x-r.tail_x);
  if(!(span>0))throw Error('Check facing direction and head markers');
  if(c.kind==='travel'){
@@ -16,8 +27,10 @@ export function recorded(r,c){
    }
    return values;
  }
- const data={back:degrees(r.withers_y-r.back_y,-h*(r.back_x-r.withers_x)),
-             hock:-h*(r.hock_x-r.tail_x)/span,muzzle:(r.nose_y-r.withers_y)/span};
+ const data={muzzle:(r.nose_y-r.withers_y)/span};
+ if(r.back_x!=null)data.back=degrees(r.withers_y-r.back_y,-h*(r.back_x-r.withers_x));
+ if(r.hock_x!=null)data.hock=-h*(r.hock_x-r.tail_x)/span;
+ if(r.hock_y!=null&&r.back_y!=null)data.hockHeight=(r.hock_y-r.back_y)/span;
  if(r.end_x!=null)data.rearAngle=degrees(h*(r.end_x-r.hock_x),r.end_y-r.hock_y);
  if(r.toe_x!=null){
    data.frontAngle=degrees(r.toe_y-r.carpus_y,h*(r.toe_x-r.carpus_x));
@@ -36,12 +49,18 @@ export function projected(p,s,c){
    return {metrics:{front:(center-f.z)/span,hind:(center-r.z)/span,liftFront:f.y/span,liftHind:r.y/span},
     points:{fore:[f],hind:[r]}};
  }
+ if(c.kind==='stripe'){
+   const digits=front.paw.digits;
+   const pad=digits[Math.floor(digits.length/2)].pad;
+   const center=front.foot.clone().lerp(pad,c.padFraction);
+   return {metrics:{crossing:((nose.z+tail.z)/2-center.z)/span},points:{fore:[center]}};
+ }
  const back=vec(...c.back).applyMatrix4(p.drive[c.spine]),collar=vec(...c.withers).applyMatrix4(p.drive[c.neck]);
  return {metrics:{
    frontAngle:degrees(w.y-f.y,w.z-f.z),rearAngle:degrees(h.z-e.z,h.y-e.y),
    back:degrees(back.y-collar.y,back.z-collar.z),reach:(collar.z-f.z)/span,
-   hock:(h.z-tail.z)/span,wristHeight:(collar.y-w.y)/span,muzzle:(collar.y-nose.y)/span},
-   points:{fore:[w,f],hind:[h,e],back:[back,collar],head:[collar,nose]}};
+   hock:(h.z-tail.z)/span,hockHeight:(back.y-h.y)/span,wristHeight:(collar.y-w.y)/span,muzzle:(collar.y-nose.y)/span},
+   points:{fore:[w,f],hind:[h,e],extension:[h,tail],drop:[h,back],back:[back,collar],head:[collar,nose]}};
 }
 
 export function setup(data,clips,id,index=0){

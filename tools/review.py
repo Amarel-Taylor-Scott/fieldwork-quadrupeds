@@ -38,10 +38,12 @@ def summarize(rows):
         runtime=all(r['passed'] for r in rows['runtime'].values()),
         face=all(all(r['gates'].values()) for r in rows['visage'].values()),
         framing=framing['passed'],
+        projection=rows['projection']['passed'],
         contact=bool(contact) and all(v['passed'] for v in contact.values()),
         story=all(story['gates'].values()),
         replay=all(all(v is True for v in r['gates'].values()) for r in playback.values()))
     result=dict(gates=gates,
+        projection=rows['projection']['stats'],
         poseSamples=sum(m['poses']['poses'] for m in motion.values()),
         supportSlipFraction={k:{g:c['supportSlipFraction'] for g,c in m['contact'].items()} for k,m in motion.items()},
         tissue=dict(poses=sum(t['skin']['surfaces'] for t in tissues.values()),
