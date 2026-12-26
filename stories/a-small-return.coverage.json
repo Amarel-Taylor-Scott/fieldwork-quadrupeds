@@ -1,0 +1,21 @@
+{
+ "fps":30,"inset":0.039,"error":0.00002,
+ "match":[{"from":"push","to":"roll","part":"gold","limit":0.068}],
+ "subjects":{
+    "listen":["bramble.ears","bramble.nose","bramble.paws"],
+    "drop":["gold"],
+    "dash":["bramble.ears","bramble.paws"],
+    "visitor":["fern.ears","fern.nose","fern.paws","fern.tail"],
+    "near":["gold","fern.fore"],
+    "catch":["fern.ears","fern.nose"],
+    "answer":["bramble.ears","bramble.eyes","bramble.nose"],
+    "decision":["bramble.ears","bramble.paws","fern.ears","fern.nose","fern.paws","fern.tail","gold"],
+    "push":["fern.nose","gold"],
+    "roll":["gold"],
+    "take":["bramble.nose","bramble.ears","gold"],
+    "nod":["fern.ears","fern.nose"],
+    "home":["bramble.ears","bramble.nose"],
+    "encore":["fern.ears","fern.paws","fern.tail","fern.nose"],
+    "end":["fern.nose","fern.ears"]
+ }
+}

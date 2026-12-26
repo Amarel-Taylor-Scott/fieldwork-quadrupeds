@@ -1,0 +1,4 @@
+interface:
+  display_name: "Fieldwork Footage"
+  short_description: "Match paws and gait timing to recorded landmarks"
+  default_prompt: "Use $fieldwork-footage to compare a rig to a real side view, show where timing helps, and preserve measurements that get worse."

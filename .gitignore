@@ -1,0 +1,16 @@
+.private/
+.run-cache/
+.env*
+.venv/
+node_modules/
+dist/
+__pycache__/
+*.pyc
+*.bvh
+*.avi
+*.webm
+*.mov
+*.mp4
+*.npz
+*.log
+.DS_Store

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Fieldwork Rig"
+  short_description: "Fit a species and audit joint and skin motion"
+  default_prompt: "Use $fieldwork-rig to add a species profile or repair a joint in Fieldwork. Check the skin, support and muscle attachments at several poses."

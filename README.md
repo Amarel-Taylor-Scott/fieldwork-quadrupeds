@@ -1,0 +1,67 @@
+# Fieldwork
+
+A fox, a squirrel and one very small prop. **[Watch A Small Return](https://amarel-taylor-scott.github.io/fieldwork-quadrupeds/story.html)**, then stop the shot, move the camera or change what the fox does next.
+
+[![A fox bends to nudge an acorn back across a woodland clearing](media/return.webp)](https://amarel-taylor-scott.github.io/fieldwork-quadrupeds/story.html)
+
+**[Motion lab](https://amarel-taylor-scott.github.io/fieldwork-quadrupeds/)** · **[Stride comparison](https://amarel-taylor-scott.github.io/fieldwork-quadrupeds/compare.html)** · **[Anatomy slider](https://amarel-taylor-scott.github.io/fieldwork-quadrupeds/examples/sections.html)** · **[Downloads](https://github.com/Amarel-Taylor-Scott/fieldwork-quadrupeds/releases)**
+
+Fieldwork is a Three.js animation project with seven editable animal profiles. The film, motion lab and examples share a rig. Pick a fox, dog, cat, bear, squirrel, otter or capybara. Watch a foot leave the ground, isolate a tissue, inspect an eye in close-up, then use that actor in a scene of your own.
+
+## Run it
+
+Use a recent browser with WebGL 2. The standalone HTML in [Releases](https://github.com/Amarel-Taylor-Scott/fieldwork-quadrupeds/releases) includes all three studios, generated geometry, measurements and Three.js. Download it and open it locally. No internet connection is required. If live playback is slow, choose compact detail or play the rendered film.
+
+To change the source, use Python 3.11 or newer in a local checkout.
+
+```sh
+git clone https://github.com/Amarel-Taylor-Scott/fieldwork-quadrupeds.git
+cd fieldwork-quadrupeds
+python3 -m tools.site
+```
+
+Open [localhost on port 8404](http://127.0.0.1:8404/). The supplied server serves the studio and its assets on loopback. The viewer uses no package manager, API key or external asset service. To build an offline copy run `python3 -m tools.bundle --story --output dist/MyStudio.html`.
+
+## Three ways to explore
+
+### 1. Look beneath the coat
+
+[![A single running fox with muscle on one side of a movable divider and fur on the other](media/layers.webp)](https://amarel-taylor-scott.github.io/fieldwork-quadrupeds/examples/sections.html)
+
+Use the slider to reveal the moving muscle surface. In the lab, switch between bone, ligament, muscle, fat, skin, fur and organs. Inspect the abdominal wall and facial attachments, compare paw roll with a rigid control or move the estimated mass center by changing digestive load. The tissue model is an animation approximation. It has no veterinary or diagnostic use.
+
+The base mesh has 24,720 triangles per animal. The finer surface has 98,880. Layer thickness decreases at tight bends. A separate coat volume lets the living tail taper inside the brush. Short hair, guard hair, whiskers and eyes have independent camera masks. Optional short rays estimate nearby occlusion while paused or rendering.
+
+[How the rig works](docs/rig.md) · [First embedded animal](examples/starter.html) · [Profile settings](config/profiles.json)
+
+### 2. Check the stride against observations
+
+[![Two fox gaits on the same frame, with projected landmarks, a measured curve and errors](media/stride.webp)](https://amarel-taylor-scott.github.io/fieldwork-quadrupeds/compare.html)
+
+The comparison reads the actual rig at each study time. Select *Fox · Front reach* to see why matching the angle of a folding paw can still put it in the wrong place. On *Cat · Second walk*, switch from *Transfer* to *Timed step* to see the difference a measured landing can make. Export a CSV to repeat the calculation.
+
+The fox trot and cat walk use recorded landmarks. A separate dog experiment forecasts eight paw coordinates 100 ms ahead. A fox classifier estimates activity from existing tracks. The bear, squirrel, otter and capybara use hand-authored motion. The public viewer works without original footage or training files.
+
+[Measurements and regressions](docs/motion.md) · [Training and rollback](docs/training.md) · [Checks and limits](docs/checks.md)
+
+### 3. Direct a short film
+
+*A Small Return* runs for just under 49 seconds across 15 shots. Scrub to the nudge, adjust Fern’s gaze and follow the acorn from her nose to Bramble’s paws. Export a new timeline as JSON. A separate renderer can make a still, a single shot or a complete silent MP4. Long renders can resume from verified segments.
+
+[Directing guide](docs/film.md) · [Editable story](stories/a-small-return.json) · [Camera and performance code](src/sequence.mjs)
+
+## Build on it
+
+Place this example in a page at the root of the checkout. For a complete HTML example see [starter.html](examples/starter.html).
+
+```html
+<script type="module" src="./examples/animal-stage.mjs"></script>
+<fieldwork-animal species="fox" view="side" action="trot"
+                  stage="grove" rate="0.5"></fieldwork-animal>
+```
+
+Start with [CONTRIBUTING.md](CONTRIBUTING.md). It includes tests and six focused [agent skills](.agents/skills). A useful contribution can be one measured paw landing, a material that reads better in motion or a small story with a visible cause and effect.
+
+## Credits
+
+Original implementation and procedural animation under the [MIT License](LICENSE). Three.js r187 is included under its [MIT license](vendor/THREE-LICENSE.txt). The dog demonstration uses transformed coordinates from [Lifelike](https://github.com/Tencent-RoboticsX/lifelike-agility-and-play#motion-capture-data) with the [upstream notice](vendor/LIFELIKE-NOTICE.txt). External references and optional research datasets have their own terms. [Motion](docs/motion.md), [training](docs/training.md), [anatomy](docs/rig.md) and [film](docs/film.md) list sources and how each was used.

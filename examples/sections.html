@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Under the coat · Fieldwork</title>
+<link rel="stylesheet" href="./sections.css">
+<script type="module" src="./sections.mjs"></script>
+</head>
+<body>
+<header><a href="../index.html"><svg width="30" height="28" viewBox="0 0 30 28" aria-hidden="true"><path fill="#fe944a" d="M1 1 11 7h8l10-6-3 16-11 10-11-10z"/><path fill="#fff1d9" d="m3 11 9 5 3 10 3-10 9-5-2 6-10 10-10-10z"/></svg>Fieldwork</a><span>ANATOMY PLATE · 01</span></header>
+<main>
+ <div class="title"><h1>Under the coat</h1><label>Animal<select id="species"></select></label></div>
+ <div id="viewport">
+  <fieldwork-animal species="fox" layer="muscle" action="trot" rate="0.34" reveal="0.5"></fieldwork-animal>
+  <span id="tissue">Muscle</span><span class="right">Fur</span>
+  <div id="seam" aria-hidden="true"><b>‹ ›</b></div>
+  <input id="reveal" type="range" min="0" max="100" step="0.1" value="50" aria-label="Position of the cut between anatomy and the coat">
+ </div>
+ <div class="controls">
+  <button type="button" id="play" disabled>Play</button>
+  <label>Layer<select id="layer">
+    <option value="muscle">Muscle</option><option value="bundles">Muscle groups</option>
+    <option value="deep">Deep muscle</option><option value="bone">Bone</option>
+    <option value="ligament">Ligaments</option><option value="organs">Organs</option>
+    <option value="fat">Fat</option><option value="skin">Skin</option><option value="pins">Skin attachment</option>
+  </select></label>
+  <label>Action<select id="action"></select></label>
+  <label>Camera<select id="view"><option value="side">Profile</option><option value="study">Three-quarter</option>
+    <option value="portrait">Face</option><option value="paws">Forepaws</option><option value="hocks">Hocks</option>
+    <option value="belly">Abdomen</option><option value="ventral">Underside</option></select></label>
+  <label>Speed<select id="rate"><option value="0.15">0.15×</option><option value="0.34" selected>0.34×</option>
+    <option value="0.5">0.50×</option><option value="1">1.00×</option></select></label>
+ </div>
+ <footer><span>Drag across the animal to compare one pose. The anatomy is an animation model.</span><a href="./starter.html">Basic example ↗</a></footer>
+</main>
+</body>
+</html>

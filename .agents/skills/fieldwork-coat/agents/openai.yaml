@@ -1,0 +1,4 @@
+interface:
+  display_name: "Fieldwork Coat"
+  short_description: "Tune the face, hair, light and camera passes"
+  default_prompt: "Use $fieldwork-coat to improve fur, eyes and material response across a walking profile and a stationary close-up."

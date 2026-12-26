@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>A trotting fox · Fieldwork</title>
+<style>
+  body{max-width:62rem;margin:6vh auto;padding:0 4vw;background:#10251e;color:#fff3e1;font:1rem system-ui}
+  h1{font:normal clamp(2rem,5vw,4rem) Georgia,serif;margin:.4em 0}
+  a{color:#ffc18f}
+  fieldwork-animal{border-radius:.55em;display:block;aspect-ratio:16/9}
+  button{font:inherit;background:#ffb978;color:#122420;padding:.5em 1em;border:0;border-radius:2em;margin:1em 1em 1em 0;cursor:pointer}
+</style>
+<script type="module" src="./animal-stage.mjs"></script>
+<h1>A trotting fox</h1>
+<fieldwork-animal species="fox" view="side" action="trot" rate="0.5" stage="grove"></fieldwork-animal>
+<button type="button" disabled>Play</button><a href="./sections.html">See the muscle underneath</a>
+<script type="module">
+ const animal=document.querySelector('fieldwork-animal');
+ const toggle=document.querySelector('button');
+ const update=()=>{toggle.disabled=false;toggle.textContent=animal.paused?'Play':'Pause'};
+ animal.addEventListener('animalframe',update,{once:true});
+ toggle.addEventListener('click',()=>{animal.paused?animal.play():animal.pause();update()});
+</script>
+</html>

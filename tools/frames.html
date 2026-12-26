@@ -1,0 +1,78 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<title>Fieldwork | Film frames</title>
+<style>body{margin:0;background:#132924}canvas{position:absolute;inset:0}</style>
+<script type="module">
+import {openLibrary} from '../src/index.mjs';
+import {cinema} from '../src/cinema.mjs';
+const lib=await openLibrary();
+window.prepare=async ([doc,quality])=>{
+ const film=window.film=await cinema(lib,doc,{quality,width:innerWidth,height:innerHeight});
+ document.body.append(film.canvas,film.labels);
+ return {duration:film.clock.duration,shots:film.clock.shots};
+};
+const exposure=document.createElement('canvas'),ink=exposure.getContext('2d',{alpha:false});
+function still([time,options]){
+ const count=options.samples??1;
+ if(count===1){
+   film.frame(time,{finish:true,...options});
+   return film.combine();
+ }
+ const item=film.clock.sample(time),stop=item.end-Number.EPSILON*Math.max(1,item.end);
+ if(exposure.width!==film.master.width||exposure.height!==film.master.height){
+   exposure.width=film.master.width;exposure.height=film.master.height;
+ }
+ // Integrate actual subframe poses at a fixed shutter angle. Never sample
+ // across an edit, and composite type only once to keep glyphs crisp.
+ for(let k=0;k<count;k++){
+   const t=time+((k+.5)/count-.5)*options.shutter/options.fps;
+   film.frame(Math.min(stop,Math.max(t,item.start)),{finish:true,...options});
+   ink.globalAlpha=1/(k+1);ink.drawImage(film.canvas,0,0);
+ }
+ ink.globalAlpha=1;ink.drawImage(film.labels,0,0);
+ return exposure;
+}
+window.show=sample=>still(sample).toDataURL();
+// The transfer happens only between local render segments. Keep the raw
+// Float32 bits so a saved velocity cannot drift through decimal conversion.
+function serialize(array){
+ const bytes=new Uint8Array(array.buffer,array.byteOffset,array.byteLength);
+ let value='';
+ for(let i=0;i<bytes.length;i+=8192)value+=String.fromCharCode(...bytes.subarray(i,i+8192));
+ return btoa(value);
+}
+window.capture=()=>{
+ const cast=[];
+ for(const [key,actor] of film.map){
+   const saved=actor.solver.capture();
+   for(const k of Object.keys(saved.fields))saved.fields[k]=serialize(saved.fields[k]);
+   cast.push({key,saved});
+ }
+ return {seconds:film.now.t,cast};
+};
+window.restore=([state,options])=>{
+ if(!state||state.cast.length!==film.map.size)throw Error('Unknown cast');
+ // Prime camera, rig mode and prefiltered environment at the last
+ // shutter sample. Restore all time-dependent fields after drawing.
+ film.frame(state.seconds,{...options,continuous:false,finish:true});
+ for(const {key,saved} of state.cast){
+   const actor=film.map.get(key);
+   if(!actor||actor.solver.capture().at!==saved.at)throw Error('Resumed actor clock differs');
+   for(const k of Object.keys(saved.fields)){
+     const bytes=Uint8Array.from(atob(saved.fields[k]),c=>c.charCodeAt(0));
+     saved.fields[k]=new Float32Array(bytes.buffer);
+   }
+   actor.solver.resume(saved);
+ }
+};
+// Transfer long takes as binary files. A base64 string for every frame can
+// stay alive in the protocol client for the length of a many-shot film.
+window.saveFrame=async sample=>{
+ const image=still(sample);
+ const png=await new Promise(resolve=>image.toBlob(resolve,'image/png'));
+ if(!png)throw Error('No image bytes');
+ const a=document.createElement('a');
+ const uri=URL.createObjectURL(png);
+ a.href=uri;a.download='pose.png';a.click();
+ return uri;
+};
+</script></html>

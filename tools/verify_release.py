@@ -1,0 +1,195 @@
+"""Test the exact local release bytes offline and measure changes in the WebGL canvas."""
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from argparse import ArgumentParser
+from urllib.parse import urlsplit
+import io
+import json
+import os
+import shutil
+from .settings import configure, file_hash
+
+SAMPLE = """([w,h,which])=>{
+ const src=which==='story'?storyStudio.film.canvas:which==='compare'?compare.surface:study.canvas;
+ const out=document.createElement('canvas');out.width=w;out.height=h;
+ const ctx=out.getContext('2d');ctx.drawImage(src,0,0,w,h);
+ const rgb=ctx.getImageData(0,0,w,h).data;
+ // Ignore the HTML title and controls. Sample rendered pixels only.
+ let Y=[],n=0;
+ for(let i=0;i<rgb.length;i+=4){
+   const y=Math.round(.213*rgb[i]+.715*rgb[i+1]+.072*rgb[i+2]);
+   Y.push(y);if(rgb[i+3])n++;
+ }
+ return {pixels:Y,opaque:n,range:Math.max(...Y)-Math.min(...Y),
+   size:[src.width,src.height],webgl:!!src.getContext('webgl2')};
+}"""
+
+
+def compare(a,b,c):
+    assert a['webgl'] and b['webgl'] and min(a['range'],b['range'])>=c['contrast'], 'No visible 3D frame'
+    assert min(a['opaque'],b['opaque'])>0, 'Transparent'
+    changes=[abs(i-j) for i,j in zip(a['pixels'],b['pixels'])]
+    fraction=sum(x>=c['level'] for x in changes)/len(changes)
+    average=sum(changes)/len(changes)
+    if fraction<c['changed'] or average<c['minimumDelta']:
+        raise AssertionError(f'Scene did not visibly change ({average}, {fraction})')
+    return {'meanAbsLuma':average,'changedFraction':fraction,'range':b['range'],'size':b['size']}
+
+
+def check(filename,images=None):
+    from playwright.sync_api import sync_playwright
+    c=configure('audit')[1]['audit']['browser']
+    exe=os.environ.get('FIELDWORK_CHROME') or shutil.which('google-chrome') or shutil.which('chromium')
+    args=['--disable-background-networking','--disable-sync','--disable-extensions','--enable-webgl','--no-first-run']
+    if os.environ.get('FIELDWORK_GL')=='desktop':
+        args+=['--use-gl=angle','--use-angle=gl','--ozone-platform=x11','--enable-gpu']
+    elif os.environ.get('FIELDWORK_GL')=='software':
+        args+=['--use-angle=swiftshader']
+    report={'file':filename.name,'bytes':filename.stat().st_size,'sha256':file_hash(filename)}
+    if images:
+        images.mkdir(exist_ok=True,parents=True)
+    with TemporaryDirectory() as temp,sync_playwright() as pw:
+        exact=Path(temp)/filename.name
+        shutil.copyfile(filename,exact)
+        assert file_hash(exact)==report['sha256']
+        browser=pw.chromium.launch(executable_path=exe,args=args)
+        report['browser']=browser.version
+        try:
+            url=exact.resolve().as_uri()
+            for studio in ['story','motion','compare']:
+                ctx=browser.new_context(offline=True,service_workers='block',viewport={'width':c['width'],'height':c['height']})
+                errors=[];others=[];documents=[]
+                def restrict(route):
+                    req=route.request
+                    if req.url.split('#')[0]==url and req.is_navigation_request() and req.method=='GET' and not documents:
+                        documents.append(True)
+                        return route.continue_()
+                    others.append(urlsplit(req.url).scheme)
+                    return route.abort()
+                ctx.route('**/*',restrict)
+                page=ctx.new_page()
+                page.on('pageerror',lambda e:errors.append(str(e)))
+                page.on('console',lambda msg:errors.append(msg.text) if msg.type=='error' else None)
+                page.set_default_timeout(c['timeout'])
+                cdp=ctx.new_cdp_session(page)
+                cdp.send('Network.enable')
+                cdp.send('Network.emulateNetworkConditions',{'offline':True,'latency':0,'downloadThroughput':0,'uploadThroughput':0})
+                cdp.send('Network.setCacheDisabled',{'cacheDisabled':True})
+                cdp.send('Network.setBypassServiceWorker',{'bypass':True})
+                cdp.send('Network.setBlockedURLs',{'urls':['http://*','https://*','ws://*','wss://*','ftp://*']})
+                def shot(label):
+                    if not images:return
+                    page.screenshot(path=images/(studio+'-'+label+'.png'),animations='disabled')
+                def pixels():
+                    page.evaluate('()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))')
+                    return page.evaluate(SAMPLE,[*c['probe'],studio])
+                def visible():
+                    return page.evaluate('''()=>{
+                      const r=id=>document.getElementById(id).getBoundingClientRect();
+                      return {overlap:r('screen').bottom-r('player').top,
+                        overflow:document.body.scrollWidth-innerWidth,
+                        width:r('screen').width,height:r('screen').height};
+                    }''')
+                page.goto(url+'#'+studio)
+                try:
+                    page.wait_for_function({'story':'!!window.storyStudio','motion':'!!window.study','compare':'!!window.compare'}[studio])
+                except Exception:
+                    if errors: raise RuntimeError(errors[:2])
+                    raise
+                result={'offline':not page.evaluate('navigator.onLine'),'cacheDisabled':True,'blocked':others}
+                assert result['offline']
+                if studio=='story':
+                    page.evaluate('()=>{storyStudio.play(false);storyStudio.seek(.49)}')
+                    a=pixels()
+                    page.locator('#toggle').click()
+                    page.wait_for_function('min=>storyStudio.time>min',arg=.49+c['rate'])
+                    page.locator('#toggle').click()
+                    b=pixels()
+                    result['advance']=compare(a,b,c)
+                    page.locator('.thumb').nth(c['scene']).click()
+                    assert page.evaluate('storyStudio.film.now.index')==c['scene']
+                    q=pixels();result['changeShot']=compare(b,q,c)
+                    shot('player')
+                    page.locator('#showEditor').click();page.locator('[data-tab="camera"]').click()
+                    m=page.locator('#screen').bounding_box()
+                    x,y=m['x']+.5*m['width'],m['y']+.5*m['height']
+                    page.mouse.move(x,y);page.mouse.down();page.mouse.move(x+m['width']*.14,y-25,steps=2);page.mouse.up()
+                    result['orbit']=compare(q,pixels(),c)
+                    shot('camera')
+                    page.locator('#resetCamera').click()
+                    page.locator('#hideEditor').click()
+                    button=page.locator('#captions');button.click()
+                    assert button.get_attribute('aria-pressed')=='true'
+                    button.click()
+                    page.set_viewport_size(dict(zip(['width','height'],c['mobile'])))
+                    page.evaluate('()=>storyStudio.seek(1.47)')
+                    pixels()
+                    shot('phone')
+                    result['phone']=visible()
+                    assert result['phone']['overlap']<1 and result['phone']['overflow']<=0
+                elif studio=='compare':
+                    shot('open')
+                    start=page.evaluate('compare.frame')
+                    a=pixels()
+                    page.locator('#play').click()
+                    page.wait_for_function('n=>compare.frame!==n',arg=start)
+                    page.locator('#play').click()
+                    page.evaluate('()=>compare.seek(compare.study.start)')
+                    result['advance']=compare(a,pixels(),c)
+                    page.locator('#take').select_option('crossing')
+                    page.wait_for_function("()=>compare.ready&&compare.study.sequence.species==='cat'")
+                    q=pixels()
+                    result['changeAnimal']=compare(a,q,c)
+                    start=page.evaluate('compare.frame')
+                    page.locator('#model').select_option('1')
+                    assert page.evaluate('compare.frame')==start
+                    result['timing']=compare(q,pixels(),c)
+                    page.locator('#axis').select_option('hind')
+                    with page.expect_download() as event:
+                        page.locator('#csv').click()
+                    rows=Path(event.value.path()).read_text(encoding='utf-8').splitlines()
+                    assert len(rows)==page.evaluate('1+compare.study.sequence.metrics.length*(compare.study.end-compare.study.start+1)')
+                    result['csvRows']=len(rows)-1
+                    page.set_viewport_size(dict(zip(['width','height'],c['mobile'])))
+                    page.locator('#view').select_option('bone')
+                    result['phoneOverflow']=page.evaluate('document.body.scrollWidth-innerWidth')
+                    assert result['phoneOverflow']<=0
+                    pixels();shot('phone')
+                else:
+                    page.evaluate('()=>{study.toggle(false);study.seek(0)}')
+                    a=pixels()
+                    page.locator('#toggle').click()
+                    page.wait_for_function('n=>study.frame>n',arg=c['frames'])
+                    page.locator('#toggle').click()
+                    b=pixels();result['advance']=compare(a,b,c)
+                    shot('player')
+                    page.locator('#layer-muscle').click()
+                    result['muscle']=compare(b,pixels(),c)
+                    shot('muscle')
+                    page.locator('#species').select_option('cat')
+                    page.wait_for_function("()=>!study.busy&&study.animal.asset.id==='cat'")
+                    result['cat']=compare(b,pixels(),c)
+                    page.set_viewport_size(dict(zip(['width','height'],c['mobile'])))
+                    page.locator('#layer-fur').click()
+                    page.locator('#source').select_option('sampled')
+                    assert page.evaluate("study.animal.mode==='walk'&&study.animal.pose.state.walk.lag>0")
+                    pixels()
+                    result['phoneOverflow']=page.evaluate('document.body.scrollWidth-innerWidth')
+                    assert result['phoneOverflow']<=0
+                    shot('phone')
+                if errors or others:
+                    raise RuntimeError(str((errors[:3],others)))
+                report[studio]=result
+                ctx.close()
+        finally:
+            browser.close()
+    report['passed']=True
+    return report
+
+
+if __name__=='__main__':
+    p=ArgumentParser(description=__doc__)
+    p.add_argument('filename',type=Path)
+    p.add_argument('--images',type=Path)
+    a=p.parse_args()
+    print(json.dumps(check(a.filename,a.images),indent=2))

@@ -1,0 +1,8 @@
+# Optional numerical and browser tooling. The web viewer needs none of these.
+numpy==2.4.6
+scipy==1.18.0
+scikit-learn==1.9.0
+scikit-image==0.26.0
+opencv-python-headless==5.1.0.95
+fast-simplification==0.2.0
+playwright==1.62.0

@@ -1,0 +1,51 @@
+{
+ "view":{"width":800,"height":460,"zoom":1.09,"pose":"side","tilt":0.016,"stage":"studio","quality":"compact",
+         "rate":0.25,"maxFile":64000000,"sampleOffset":0.34,"digits":2,"axisPadding":0.12,"heightLimit":0.000001},
+ "sequences":{
+   "red":{
+     "title":"Fox · Trot","species":"fox","at":730,"foot":2,
+     "baseline":{"clip":"tuned","title":"Front only","weight":1},
+     "variants":[{"clip":"guided","title":"Full stride","weight":1,"note":"Two strides guide the back and legs. The shaded third stride comes from the same take and has been reviewed during development."}],
+     "metrics":["rearAngle","hock","back"],
+     "summary":"Third stride"
+   },
+   "reach":{
+     "title":"Fox · Front reach","species":"fox","at":720,"foot":0,
+     "baseline":{"clip":"marked","title":"Original","weight":0},
+     "variants":[{"clip":"guided","title":"Full stride","weight":1,"note":"A closer wrist angle can come with a larger error in forward reach. These curves use the same source frames."},
+                 {"clip":"marked","title":"First stride","weight":1,"note":"The first stride supplies the wrist and head curves. Timing repeats every 32 frames."},
+                 {"clip":"aligned","title":"Timed trot","weight":1,"note":"Two strides set the clock. The body and rear legs still use the authored trot."}],
+     "metrics":["frontAngle","reach","wristHeight","muzzle"],
+     "summary":"Third stride"
+   },
+   "profile":{
+     "title":"Cat · First walk","species":"cat","at":36,"foot":0,
+     "baseline":{"clip":"profile","title":"Original","weight":0},
+     "variants":[{"clip":"profile","title":"Fitted walk","weight":1,"note":"One repeating side view guides stride length, support time and swing. These are the marks used during fitting."}],
+     "metrics":["front","hind","liftFront","liftHind"],
+     "summary":"Fit cycle"
+   },
+   "crossing":{
+     "title":"Cat · Second walk","species":"cat","at":48,"foot":0,
+     "baseline":{"clip":"crossing","title":"Original","weight":0},
+     "variants":[{"clip":"sampled","title":"Timed step","weight":1,"note":"Image changes around three hand-selected planted toes in this clip set the clock. Compare with Transfer to see the effect of that correction."},
+                 {"clip":"crossing","title":"Transfer","weight":1,"note":"Only the hind contact and stride interval set the clock. The first walk guides the front landing. Here the front paw gets worse as the hind paw improves."},
+                 {"clip":"labeled","title":"Marked step","weight":1,"note":"Both landings are marked on this video. This measures the benefit of supplying front foot timing."}],
+     "metrics":["front","hind","liftFront","liftHind"],
+     "summary":"Other take"
+   }
+ },
+ "metrics":{
+   "rearAngle":{"title":"Hock to foot","unit":"°","label":"Angle from vertical","part":"hind"},
+   "frontAngle":{"title":"Wrist to toe","unit":"°","label":"Angle from forward horizontal","part":"fore"},
+   "back":{"title":"Back tilt","unit":"°","label":"Angle from horizontal","part":"back"},
+   "hock":{"title":"Hock travel","unit":"%","label":"Rearward from the tail base","part":"hind"},
+   "reach":{"title":"Forward reach","unit":"%","label":"Forward from the withers","part":"fore"},
+   "wristHeight":{"title":"Wrist drop","unit":"%","label":"Distance below the withers","part":"fore"},
+   "muzzle":{"title":"Muzzle drop","unit":"%","label":"Distance below the withers","part":"head"},
+   "front":{"title":"Front paw","unit":"%","label":"Forward from the body midpoint","part":"fore"},
+   "hind":{"title":"Rear paw","unit":"%","label":"Forward from the body midpoint","part":"hind"},
+   "liftFront":{"title":"Front paw lift","unit":"%","label":"Height above the floor","part":"fore"},
+   "liftHind":{"title":"Rear paw lift","unit":"%","label":"Height above the floor","part":"hind"}
+ }
+}

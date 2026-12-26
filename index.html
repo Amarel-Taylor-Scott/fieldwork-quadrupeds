@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#14241e">
+<title>Fieldwork · Animal motion studio</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath fill='%23f79248' d='M3 2l12 9h10L37 2l-4 22-13 13L7 24z'/%3E%3Cpath fill='%23fff4dd' d='M4 16l13 8 3 11 3-11 13-8-4 11-12 10L8 27z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="./studio.css">
+</head>
+<body>
+<svg aria-hidden="true" class="defs" xmlns="http://www.w3.org/2000/svg">
+ <symbol id="chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+ <symbol id="play" viewBox="0 0 24 24"><path d="m7 4 13 8-13 8Z" fill="currentColor"/></symbol>
+ <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></symbol>
+ <symbol id="skip" viewBox="0 0 24 24"><path d="M19 5v14M5 5l10 7-10 7Z" fill="currentColor"/></symbol>
+ <symbol id="expand" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></symbol>
+ <symbol id="photo" viewBox="0 0 24 24"><path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="4"/></symbol>
+ <symbol id="info" viewBox="0 0 24 24"><path d="M12 11v6m0-10h.01"/><circle cx="12" cy="12" r="9"/></symbol>
+ <symbol id="close" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol>
+ <symbol id="orbit" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="10" ry="4"/><path d="M12 2v20m-3-3 3 3 3-3"/></symbol>
+ <symbol id="reset" viewBox="0 0 24 24"><path d="M3 4v6h6M3.4 10A9 9 0 1 1 5 18"/></symbol>
+ <symbol id="zoom" viewBox="0 0 24 24"><path d="M17 17l5 5M6 10h8m-4-4v8"/><circle cx="10" cy="10" r="7"/></symbol>
+ <symbol id="track" viewBox="0 0 24 24"><path d="M2 13h3l3-9 4 16 4-13 3 6h3"/></symbol>
+ <symbol id="frame" viewBox="0 0 24 24"><path d="M4 4h16v16H4zM2 7h4m12 0h4M2 17h4m12 0h4"/></symbol>
+</svg>
+<header>
+ <div class="brand">
+  <svg viewBox="0 0 46 42" fill="none" class="mark" aria-hidden="true">
+   <path fill="#f78e46" d="M1 1l16 10h12L45 1l-5 23-17 16L6 24z"/>
+   <path fill="#c45826" d="M1 1l16 10-9 4zm44 0L29 11l9 4z"/>
+   <path fill="#fff3d7" d="M4 15l15 10 4 13 4-13 15-10-4 13-15 12L8 28z"/>
+   <path fill="#17261f" d="M10 17l8 4v3zm26 0-8 4v3zM19 35h8l-4 6z"/>
+  </svg>
+  <strong>Fieldwork</strong><span class="edition">ANIMAL MOTION <b>04</b></span>
+ </div>
+ <div class="toolbar">
+  <a href="./story.html" id="other" aria-label="Story studio" title="Story studio"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m10 9 5 3-5 3Z" fill="currentColor"/></svg><span>Story studio</span></a>
+  <a href="./compare.html" id="match" aria-label="Stride comparison" title="Compare strides with measured points"><svg viewBox="0 0 24 24"><path d="M2 18h20M3 14l5-7 6 6 7-8M3 8l5 5 6-5 7 6"/></svg><span>Compare</span></a>
+  <button id="mechanics" aria-controls="mechanicsPanel" aria-expanded="false" aria-label="Mechanics" title="Mechanics and center of mass"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg><span>Mechanics</span></button>
+  <button id="surface" aria-label="Materials and detail" title="Materials and detail"><svg viewBox="0 0 24 24"><path d="M4 6h5m4 0h7M4 12h10m4 0h2M4 18h2m4 0h10"/><circle cx="11" cy="6" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="8" cy="18" r="2"/></svg><span>Materials</span></button>
+  <button id="guide" title="Study notes and controls"><svg><use href="#info"/></svg><span>Field notes</span></button>
+  <button id="export" title="Save this view as a PNG image" aria-label="Save frame"><svg><use href="#photo"/></svg><span>Save frame</span></button>
+  <button id="full" title="Full screen" aria-label="Full screen"><svg><use href="#expand"/></svg></button>
+ </div>
+</header>
+<main id="stage">
+ <div class="loading" id="loading" role="status">Preparing the rig…</div>
+ <div id="selection">
+  <label class="pickTitle"><span id="label">Red fox</span><svg><use href="#chevron"/></svg>
+   <select aria-label="Animal" id="species"></select>
+  </label>
+  <div class="latin" id="latin"></div>
+ </div>
+ <div id="options">
+  <label class="pick"><span id="environmentName">Woodland</span><svg><use href="#chevron"/></svg><select aria-label="Setting" id="environment"></select></label>
+  <label class="pick"><i id="swatch"></i><span id="coatName">Russet</span><svg><use href="#chevron"/></svg><select aria-label="Coat" id="coat"></select></label>
+ </div>
+ <label class="pick" id="muscleView" hidden><span>Muscle depth</span><svg><use href="#chevron"/></svg><select id="dissection" aria-label="Muscle depth"><option value="surface">Superficial</option><option value="bundles">Individual muscles</option><option value="deep">Deep wall</option></select></label>
+ <div class="caption" id="caption" aria-live="polite"></div>
+ <div class="viewTools">
+  <div class="views" id="views">
+   <button data-angle="study" aria-pressed="true">Body</button><button data-angle="portrait" title="Close-up of the eyes and muzzle">Face</button><button data-angle="side">Side</button><button data-angle="paws" title="Watch the front paw roll and land">Paws</button>
+   <label class="selectMore"><span id="angleName">More</span><svg><use href="#chevron"/></svg>
+   <select id="camera" aria-label="Camera angle"><option value="study">Body</option><option value="portrait">Face</option><option value="side">Side</option><option value="paws">Paws</option><option value="hocks">Hind paws</option><option value="belly">Abdomen</option><option value="ventral">Underside</option><option value="front">Front</option><option value="above">Above</option><option value="follow">Rear</option><option value="orbit">Orbit</option></select></label>
+  </div>
+  <button class="iconBtn" id="resetView" title="Reset view" aria-label="Reset view"><svg><use href="#reset"/></svg></button>
+ </div>
+ <div id="hint"><svg><use href="#orbit"/></svg>Drag to orbit <span>·</span> Scroll to zoom</div>
+ <button id="clean" title="Hide tools or press H" aria-label="Hide or show tools"><svg><use href="#frame"/></svg></button>
+</main>
+<footer>
+ <div id="tissues" class="row">
+  <div class="rowname">Anatomy</div>
+  <nav class="strip" id="layers" aria-label="Anatomical layers"></nav>
+  <label class="isolate"><input type="checkbox" id="solo">Isolate</label>
+  <div class="gap"></div>
+  <div id="pads" aria-label="Feet touching the ground"><span>Contact</span><b title="Front left">FL</b><b title="Front right">FR</b><b title="Hind left">HL</b><b title="Hind right">HR</b></div>
+ </div>
+ <div id="actions" class="row">
+  <div class="rowname">Motion</div>
+  <nav class="strip" id="modes" aria-label="Motion studies"></nav>
+  <label class="pick signals" id="learned"><svg><use href="#track"/></svg><span id="sourceName">From data</span><svg><use href="#chevron"/></svg><select id="source" aria-label="Recorded and learned studies"></select></label>
+ </div>
+ <div id="transport">
+  <button class="previous" id="back" aria-label="Previous frame" title="Previous frame"><svg><use href="#skip"/></svg></button>
+  <button id="toggle" aria-label="Pause" title="Play or pause"><svg><use id="actionGlyph" href="#pause"/></svg></button>
+  <button id="next" aria-label="Next frame" title="Next frame"><svg><use href="#skip"/></svg></button>
+  <output id="time" for="seek">0.00 <span>/ 8.00 s</span></output>
+  <div class="timeline"><div id="ticks"></div><input type="range" min="0" max="480" step="1" id="seek" value="0" aria-label="Frame"></div>
+  <label class="pick rate"><span id="speedName">1×</span><svg><use href="#chevron"/></svg><select aria-label="Playback speed" id="speed"></select></label>
+ </div>
+</footer>
+<aside id="mechanicsPanel" class="drawer" hidden>
+ <button id="closeMechanics" aria-label="Close mechanics"><svg><use href="#close"/></svg></button>
+ <div class="rowname">Motion study</div><h2>Mechanics</h2>
+ <label class="bar"><span>Joint yield</span><input id="yield" type="range" min="0" max="1.5" step="0.01" value="1"><output id="yieldValue"></output></label>
+ <label class="bar"><span>Paw roll</span><input id="roll" type="range" min="0" max="1" step="0.01" value="1"><output id="rollValue"></output></label>
+ <label class="bar" title="Additional jaw opening over breathing and sniffing"><span>Jaw opening</span><input id="jaw" type="range" min="0" max="1" step="0.01" value="0"><output id="jawValue"></output></label>
+ <label class="bar" id="transferRow" title="Blend measured movement with the original animation"><span>Film fit</span><input id="transfer" type="range" min="0" max="1" step="0.01" value="1"><output id="transferValue"></output></label>
+ <div class="surfaceActions"><button id="rigid" title="Hold to compare the same frame without yield or roll">Hold rigid</button><button id="restore">Reset</button></div>
+ <div class="readout" id="elasticStats"></div>
+ <div class="scales">
+  <label class="check"><input type="checkbox" id="balance"> Show center of mass</label>
+  <p class="explain">The gold line follows gravity. The mint outline joins the paws in contact. It disappears in flight.</p>
+  <div class="readout" id="balanceStats"></div>
+ </div>
+ <details open>
+  <summary>Mass distribution</summary>
+  <div id="massControls"></div>
+  <label class="bar"><span>Gut fill</span><input id="fill" type="range" min="0.2" max="1.8" step="0.01" value="1"><output id="fillValue"></output></label>
+  <p class="explain">Percentages show the current share of total mass. These are editable animation estimates. Body length, loads and tissue response use relative units.</p>
+ </details>
+ <details>
+  <summary>Inside the body</summary>
+  <div class="surfaceActions"><button id="organFocus">Organs</button><button id="abFocus">Abdominal wall</button></div>
+  <p class="explain">The organ view shows simplified volumes. Isolate removes the skeleton. The load estimate includes all seven tissue groups, even when hidden.</p>
+  <div id="organControls"></div>
+ </details>
+</aside>
+<aside id="surfacePanel" class="drawer" hidden>
+ <button id="closeSurface" aria-label="Close materials"><svg><use href="#close"/></svg></button>
+ <div class="rowname">Surface study</div><h2>Materials</h2>
+ <label>Coat finish <select id="finish"></select></label>
+ <label>Mesh detail <select id="quality"><option value="compact">Compact</option><option value="studio" selected>Studio</option><option value="cinema">Cinema</option></select></label>
+ <div class="scales">
+  <label><input type="checkbox" id="micro" checked><b>Fine</b> Hair grain</label>
+  <label><input type="checkbox" id="meso" checked><b>Medium</b> Fur clumps</label>
+  <label><input type="checkbox" id="macro" checked><b>Large</b> Coat shading</label>
+ </div>
+ <p id="surfaceInfo"></p>
+ <details id="cameraOptions" open>
+  <summary>Camera filters</summary>
+  <label>Rays on pause <select id="rayMode"></select></label>
+  <p class="explain" id="rayInfo"></p>
+  <div id="passes"></div>
+ </details>
+ <div class="surfaceActions"><button id="before">Hold to compare</button><button id="undo">Reset</button></div>
+</aside>
+<dialog id="notes">
+ <button id="closeNotes" aria-label="Close notes"><svg><use href="#close"/></svg></button>
+ <div class="rowname">Field notes</div><h2 id="noteHeading">Red fox</h2>
+ <p id="details"></p>
+ <h3 id="studyHeading"></h3><p id="evidence"></p>
+ <h3 id="layerHeading"></h3><p id="anatomyNote"></p>
+ <h3>Inspect mechanics</h3><p>In Muscle, change depth under the animal’s name. In Mechanics, show the center of mass and adjust tissue shares. Hold rigid freezes the same pose with paw roll and joint yield off. Choose Paws or More → Hind paws for a close-up.</p>
+ <p><a class="review" href="./compare.html">Compare measured strides and animated paws →</a></p>
+ <h3>Move the camera</h3>
+ <p>Drag to turn. Pinch or scroll to zoom. In the face view, move the pointer above the animal to guide its gaze. Double-click the stage to reset.</p>
+ <p class="shortcuts"><kbd>Space</kbd> Play or pause <kbd>←</kbd><kbd>→</kbd> Step <kbd>H</kbd> Hide tools</p>
+ <div id="noteLinks"></div><p id="noteNumbers"></p>
+</dialog>
+<script type="module" src="./src/studio.mjs"></script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102320">
+<title>Fieldwork · Stride comparison</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath fill='%23f79248' d='M3 2l12 9h10L37 2l-4 22-13 13L7 24z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="./compare.css">
+</head>
+<body>
+<header><div class="inner">
+ <a class="word" href="./index.html" aria-label="Fieldwork motion lab">
+ <svg viewBox="0 0 46 42" fill="none" aria-hidden="true"><path fill="#f78e46" d="M1 1l16 10h12L45 1l-5 23-17 16L6 24z"/><path fill="#c45826" d="M1 1l16 10-9 4zm44 0L29 11l9 4z"/><path fill="#fff3d7" d="M4 15l15 10 4 13 4-13 15-10-4 13-15 12L8 28z"/><path fill="#17261f" d="M10 17l8 4v3zm26 0-8 4v3zM19 35h8l-4 6z"/></svg>Fieldwork</a>
+ <nav><a href="./index.html">Motion lab</a><a href="./story.html">Story studio</a></nav>
+</div></header>
+<main class="inner">
+ <div class="heading"><h1>Stride comparison</h1>
+ <div class="buttons">
+  <select id="take" aria-label="Recording" disabled></select>
+  <select id="view" aria-label="Surface" disabled><option value="fur">Coat</option><option value="skin">Skin</option><option value="muscle">Muscle</option><option value="bone">Bone</option></select>
+  <label class="upload" title="Use the matching reference clip on this device"><input type="file" id="reference" accept="video/*" disabled><svg viewBox="0 0 24 24"><path d="M12 17V4m-6 6 6-6 6 6M4 15v5h16v-5"/></svg>Local video</label>
+ </div></div>
+ <div role="status" id="loading">Preparing the two poses…</div>
+ <section id="stage" aria-label="Synchronized poses">
+  <figure><canvas id="before" aria-label="Baseline"></canvas><figcaption class="before" id="early"></figcaption></figure>
+  <figure><canvas id="after" aria-label="Revised animation"></canvas><figcaption class="after"><select aria-label="Timing model" id="model"></select><span id="single"></span></figcaption></figure>
+  <figure id="film" hidden><canvas id="clip" aria-label="Local video"></canvas><figcaption id="filmTitle">Local reference</figcaption><button id="detach" aria-label="Remove local reference">×</button></figure>
+ </section>
+ <div class="transport">
+  <button id="play" aria-label="Play" title="Play or pause"><svg viewBox="0 0 24 24"><path id="symbol" d="M7 3v18l14-9z"/></svg></button>
+  <button id="prev" title="Previous frame" aria-label="Previous frame"><svg viewBox="0 0 24 24"><path d="M18 5 7 12l11 7zM4 5h2v14H4z"/></svg></button>
+  <button id="next" title="Next frame" aria-label="Next frame"><svg viewBox="0 0 24 24"><path d="M6 5 17 12 6 19zM18 5h2v14h-2z"/></svg></button>
+  <label class="track"><input type="range" id="scrub" aria-label="Source frame" min="0" max="1" value="0" step="1"></label>
+  <output id="clock"></output><select aria-label="Playback speed" id="speed"><option value="0.125">⅛×</option><option value="0.25" selected>¼×</option><option value="0.5">½×</option><option value="1">1×</option></select>
+ </div>
+ <section class="data">
+  <div class="plot">
+   <div class="charthead"><select id="axis" aria-label="Quantity"></select>
+   <div class="key"><span class="reference">Observed</span><span class="before" id="left"></span><span class="after" id="right"></span></div></div>
+   <canvas id="chart" aria-label="Measurements and motion across source frames"></canvas>
+   <p id="unit"></p>
+  </div>
+  <div class="scores">
+   <h2>Mean absolute error</h2>
+   <table><thead><tr><th id="interval"></th><th>Marks</th><th id="a0" class="before"></th><th id="a1" class="after"></th></tr></thead>
+   <tbody id="metrics"></tbody></table>
+   <p id="note"></p>
+  </div>
+ </section>
+ <footer><p><a href="#" id="source" target="_blank" rel="noopener noreferrer"></a><span id="summary"></span></p>
+ <button id="csv">Save measurements ↓</button></footer>
+ <details id="help"><summary>How to read the comparison</summary><p>The chart follows the selected limb. Each white point represents a visible landmark in the video. Hidden landmarks stay blank. Use the table to switch measurements and the plot to choose a frame. Press Space to play and the arrow keys to step.</p><p>The optional video stays on your device. Only a matching copy works because a different crop or frame rate can move the marks. The local player seeks to a sample inside each frame. Its decoder can round to a neighboring frame. The calculations always use the recorded frame numbers.</p>
+ <p>Matching file SHA-256 <code id="fingerprint"></code></p></details>
+</main>
+<script type="module" src="./src/compare.mjs"></script>
+</body>
+</html>

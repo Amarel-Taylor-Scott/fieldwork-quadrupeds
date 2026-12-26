@@ -1,0 +1,14 @@
+{
+  "source":["src/*.mjs","tools/*.mjs","tools/*.py","tools/frames.html","native/*","config/*.json","studies/*.json","studies/marks/*.csv","stories/*.json","assets/*.json","assets/*.mesh","assets/*.bin","assets/*.wasm","vendor/*.js","tests/*.mjs","tests/*.py","*.html","*.css","examples/*"],
+  "checks":{
+    "motion":["tools/audit.mjs"],
+    "tissue":["tools/audit-tissue.mjs"],
+    "runtime":["tools/audit-runtime.mjs"],
+    "clock":["tools/audit-clock.mjs"],
+    "visage":["tools/audit-face.mjs","--refined"],
+    "framing":["tools/audit-framing.mjs"],
+    "props":["tools/audit-object.mjs","stories/a-small-return.json","{\"fps\":120}"],
+    "story":["tools/audit-story.mjs","stories/a-small-return.json","{\"fps\":30,\"detail\":1}"],
+    "replay":["tools/audit-replay.mjs","--dense"]
+  }
+}

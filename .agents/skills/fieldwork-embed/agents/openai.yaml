@@ -1,0 +1,4 @@
+interface:
+  display_name: "Fieldwork Embed"
+  short_description: "Integrate and verify the Three.js animal viewer"
+  default_prompt: "Use $fieldwork-embed to put the Fieldwork animal component on a page and verify motion, offline use and remounting."

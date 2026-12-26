@@ -1,0 +1,4 @@
+interface:
+  display_name: "Fieldwork Model Review"
+  short_description: "Review real motion data and frozen model results"
+  default_prompt: "Use $fieldwork-model-review to verify the Fieldwork data and evaluate one motion model against its prior checkpoint."

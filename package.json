@@ -1,0 +1,23 @@
+{
+  "name": "fieldwork-quadrupeds",
+  "version": "4.0.0",
+  "description": "A layered quadruped rig, motion studies and Three.js viewer",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "exports": "./src/index.mjs",
+  "scripts": {
+    "start": "python3 -m tools.site",
+    "test": "node --test --test-concurrency=1 tests/*.test.mjs && python3 -m unittest discover tests",
+    "audit:tissue": "node tools/audit-tissue.mjs",
+    "audit:motion": "node tools/audit.mjs",
+    "audit:replay": "node tools/audit-replay.mjs --dense",
+    "audit:runtime": "node tools/audit-runtime.mjs",
+    "audit:clock": "node tools/audit-clock.mjs",
+    "audit:story": "node tools/audit-story.mjs",
+    "audit:face": "node tools/audit-face.mjs --refined",
+    "audit:framing": "node tools/audit-framing.mjs",
+    "audit:contact": "node tools/audit-object.mjs",
+    "build": "python3 -m tools.bundle"
+  }
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Fieldwork Film"
+  short_description: "Block a cast, check contact and render a story"
+  default_prompt: "Use $fieldwork-film to direct a new Fieldwork scene, check the edit and contact, and render a preview to an unused path."

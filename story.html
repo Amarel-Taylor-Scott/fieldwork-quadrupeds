@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#102320">
+<title>Fieldwork · Story studio</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath fill='%23f79248' d='M3 2l12 9h10L37 2l-4 22-13 13L7 24z'/%3E%3Cpath fill='%23fff4dd' d='M4 16l13 8 3 11 3-11 13-8-4 11-12 10L8 27z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="./story.css">
+</head>
+<body>
+<svg aria-hidden="true" class="defs">
+ <symbol id="play" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8Z" fill="currentColor"/></symbol>
+ <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></symbol>
+ <symbol id="skip" viewBox="0 0 24 24"><path d="M19 5v14M5 5l10 7-10 7Z" fill="currentColor"/></symbol>
+ <symbol id="arrow" viewBox="0 0 24 24"><path d="m8 4 8 8-8 8"/></symbol>
+ <symbol id="expand" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></symbol>
+ <symbol id="photo" viewBox="0 0 24 24"><path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="4"/></symbol>
+ <symbol id="help" viewBox="0 0 24 24"><path d="M12 11v6m0-10h.01"/><circle cx="12" cy="12" r="9"/></symbol>
+ <symbol id="close" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol>
+ <symbol id="edit" viewBox="0 0 24 24"><path d="m5 15 11-11a2 2 0 0 1 3 0l1 1a2 2 0 0 1 0 3L9 19l-5 1zM14 6l5 5"/></symbol>
+ <symbol id="import" viewBox="0 0 24 24"><path d="M3 19V5h6l3 3h9v3H7l-4 9h16l3-9h-2"/></symbol>
+ <symbol id="export" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+ <symbol id="undo" viewBox="0 0 24 24"><path d="M9 4 3 10l6 6M3 10h11a6 6 0 0 1 6 6v3"/></symbol>
+ <symbol id="loop" viewBox="0 0 24 24"><path d="M3 11V9a3 3 0 0 1 3-3h14l-3-4m3 4-3 4M21 13v2a3 3 0 0 1-3 3H4l3 4m-3-4 3-4"/></symbol>
+ <symbol id="book" viewBox="0 0 24 24"><path d="M2 5a18 18 0 0 1 10 1 18 18 0 0 1 10-1v14a18 18 0 0 0-10 1 18 18 0 0 0-10-1ZM12 6v14"/></symbol>
+ <symbol id="track" viewBox="0 0 24 24"><path d="M2 13h3l3-9 4 16 4-13 3 6h3"/></symbol>
+</svg>
+<header>
+ <div class="brand">
+  <svg viewBox="0 0 46 42" fill="none" class="mark" aria-hidden="true">
+   <path fill="#f78e46" d="M1 1l16 10h12L45 1l-5 23-17 16L6 24z"/>
+   <path fill="#c45826" d="M1 1l16 10-9 4zm44 0L29 11l9 4z"/>
+   <path fill="#fff3d7" d="M4 15l15 10 4 13 4-13 15-10-4 13-15 12L8 28z"/>
+   <path fill="#17261f" d="M10 17l8 4v3zm26 0-8 4v3zM19 35h8l-4 6z"/>
+  </svg>
+  <strong>Fieldwork</strong><span class="edition">STORY STUDIO</span>
+ </div>
+ <div class="toolbar">
+  <a href="./index.html" id="other" aria-label="Animal motion studio" title="Animal motion studio"><svg><use href="#track"/></svg><span>Motion lab</span></a>
+  <button id="open" aria-label="Open a story" title="Open a story"><svg><use href="#import"/></svg><span>Open</span></button>
+  <button id="save" aria-label="Export" title="Export"><svg><use href="#export"/></svg><span>Export</span></button>
+  <button id="showEditor" class="primary" aria-label="Edit story" aria-controls="panel" aria-expanded="false"><svg><use href="#edit"/></svg><span>Edit story</span></button>
+ </div>
+</header>
+<main>
+ <section id="viewer" aria-label="Film player">
+  <div id="matte">
+   <div id="screen" aria-label="Scene. Drag to orbit, Shift and drag to pan, or scroll to zoom.">
+    <div id="loading" role="status"><b></b><span>Preparing the clearing…</span></div>
+   </div>
+   <button id="resetCamera" hidden>Return to shot</button>
+   <button id="exit" title="Show controls" aria-label="Show controls"><svg><use href="#close"/></svg></button>
+  </div>
+  <div id="player">
+   <div id="seekline">
+    <div id="progress"><div id="played"></div></div>
+    <div id="cuts"></div>
+    <input id="seek" type="range" min="0" max="1" step="0.001" value="0" aria-label="Film time">
+   </div>
+   <div id="controls">
+    <div class="left inline">
+     <button id="prev" title="Previous shot" aria-label="Previous shot"><svg class="mirror"><use href="#skip"/></svg></button>
+     <button id="toggle" class="primary" title="Play or pause" aria-label="Play"><svg><use href="#play"/></svg></button>
+     <button id="next" title="Next shot" aria-label="Next shot"><svg><use href="#skip"/></svg></button>
+     <span class="clock"><output id="time">00:00</output><span id="duration"></span></span>
+    </div>
+    <div id="slate"><span id="shotNumber"></span><strong id="shotTitle"></strong></div>
+    <div class="right inline">
+     <select id="rate" title="Playback speed" aria-label="Playback speed">
+       <option value=".25">¼×</option><option value=".5">½×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option>
+     </select>
+     <button id="captions" title="Scene captions" aria-label="Scene captions" aria-pressed="false"><span>CC</span></button>
+     <button id="repeat" title="Loop film" aria-label="Loop film" aria-pressed="true"><svg><use href="#loop"/></svg></button>
+     <button id="snapshot" title="Save frame" aria-label="Save frame"><svg><use href="#photo"/></svg></button>
+     <button id="full" title="Full screen" aria-label="Full screen"><svg><use href="#expand"/></svg></button>
+    </div>
+   </div>
+  </div>
+  <div id="board">
+   <div id="titleBar"><h1 id="filmTitle"></h1><span id="total"></span><div class="push"></div>
+    <button id="about" aria-label="Shortcuts and help" title="Shortcuts and help"><svg><use href="#help"/></svg></button>
+    <button id="scrollLeft" aria-label="Scroll back" title="Scroll back"><svg class="mirror"><use href="#arrow"/></svg></button>
+    <button id="scrollRight" aria-label="Scroll forward" title="Scroll forward"><svg><use href="#arrow"/></svg></button>
+   </div>
+   <nav id="strip" aria-label="Shots"></nav>
+  </div>
+ </section>
+ <aside id="panel" aria-label="Story editor" hidden>
+  <div class="bar"><strong>Edit story</strong><div class="push"></div>
+    <button id="back" title="Undo" aria-label="Undo"><svg><use href="#undo"/></svg></button>
+    <button id="ahead" title="Redo" aria-label="Redo"><svg class="mirror"><use href="#undo"/></svg></button>
+    <button id="hideEditor" title="Close editor" aria-label="Close editor"><svg><use href="#close"/></svg></button>
+  </div>
+  <div id="tools"><button data-tab="shot" aria-pressed="true">Shot</button><button data-tab="camera">Camera</button><button data-tab="cast">Cast</button><button data-tab="film">Film</button></div>
+  <div id="inspector"></div>
+ </aside>
+</main>
+<output id="message" hidden aria-live="polite"></output>
+<input id="file" type="file" accept=".json,application/json" hidden>
+<dialog id="files">
+ <form method="dialog"><button title="Close" aria-label="Close"><svg><use href="#close"/></svg></button></form>
+ <h2>Open a story</h2>
+ <p>You can reopen a saved JSON file, start a new story or return to the original film. Undo restores your previous version in this tab.</p>
+ <div class="choices">
+  <button id="importStory" class="primary">Choose a JSON file</button><button id="newStory">New story</button>
+  <button id="restore">A Small Return</button>
+ </div>
+</dialog>
+<dialog id="exports">
+ <form method="dialog"><button title="Close" aria-label="Close"><svg><use href="#close"/></svg></button></form>
+ <h2>Export</h2>
+ <p>Keep an editable copy of the whole film or render a video from the current scene.</p>
+ <div class="choices">
+  <button id="saveStory" class="primary">Save story · JSON</button>
+  <button id="saveStill">Save frame · PNG</button>
+  <button id="saveVideo">Render video · WebM</button>
+ </div>
+ <p id="exportHelp"></p>
+</dialog>
+<dialog id="encode">
+ <h2>Render video</h2>
+ <div id="videoOptions">
+  <label>Range<select id="portion"><option value="shot">Selected shot</option><option value="all">Entire film</option></select></label>
+  <label>Size<select id="videoSize"><option value="960">960 × 540</option><option value="1280" selected>1280 × 720</option><option value="1920">1920 × 1080</option></select></label>
+  <label>Frame rate<select id="videoFps"><option>24</option><option>30</option><option>12</option></select></label>
+  <label>Occlusion rays<select id="videoRays"><option value="off">Off</option><option value="face">Face</option><option value="near">Face and joints</option></select></label>
+ </div>
+ <p id="encodeStatus" role="status">Uses the saved cameras, the selected detail and the caption switch. Each frame is rendered in order. Keep this tab open until the download begins.</p>
+ <progress id="encodeProgress" value="0" max="1" hidden></progress>
+ <div class="choices"><button id="begin" class="primary">Start render</button><button id="cancel">Cancel</button></div>
+</dialog>
+<dialog id="source">
+ <form method="dialog"><button title="Close" aria-label="Close"><svg><use href="#close"/></svg></button></form>
+ <h2>Edit story JSON</h2>
+ <p>Times in actor and prop cues refer to the story clock. Each shot maps that clock to the film timeline.</p>
+ <textarea spellcheck="false" id="json" aria-label="Story JSON"></textarea>
+ <button id="apply" class="primary">Apply changes</button>
+ <output id="sourceWarning" aria-live="polite"></output>
+</dialog>
+<dialog id="info">
+ <form method="dialog"><button title="Close" aria-label="Close"><svg><use href="#close"/></svg></button></form>
+ <h2>In the clearing</h2>
+ <p>Drag to orbit. Hold Shift and drag to pan. Scroll or pinch to zoom. Double-click to return to the filmed angle.</p>
+ <p>Space plays or pauses. Use the arrows to step a frame, or hold Shift to skip a shot. F opens full screen. Escape brings the controls back.</p>
+ <p>To keep your angle, choose Edit story and Camera. Set a start or end view. Choose Cast to change an animal’s timing, gaze or path.</p>
+ <p>Save a JSON copy to keep your edits. They stay in memory until you close or reload this tab.</p>
+</dialog>
+<script type="module" src="./src/editor.mjs"></script>
+</body>
+</html>
