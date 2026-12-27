@@ -1,0 +1,19 @@
+{
+  "units": [
+    {"name":"km","distance":1000,"height":1,"elevation":"m","scale":[100,200,500,1000,2000,5000]},
+    {"name":"mi","distance":1609.344,"height":0.3048,"elevation":"ft","scale":[201.168,402.336,804.672,1609.344,3218.688]}
+  ],
+  "geodesy": {
+    "meanRadius":6371008.8, "mercatorRadius":6378137, "maxLatitude":85.05112878,
+    "semicircle":180,"circle":360,"coordinates":5,"digits":2
+  },
+  "bounds": {
+    "maxErrorPx":0.75,"maxLengthLoss":0.0025,
+    "widths":[360,840,1366],"heights":[365,768,900],
+    "reason":"The line should stay within three quarters of a CSS pixel of the original at the tested scale. Cap the relative length loss at a quarter percent to protect switchbacks. The viewer always samples the full line."
+  },
+  "animation":{"start":0.41,"duration":18,"speeds":[1,2,0.5],"ms":1000},
+  "frame":{"padding":0.17,"maxPadding":94,"scaleWidth":102,"zoom":1.5,"maxZoom":32,"gridPx":86,"dpr":2,"note":"Fit labels inside narrow maps. Bound zoom and device scale to limit raster blur and mobile canvas memory."},
+  "movie":{"width":1280,"height":720,"fps":24,"seconds":14,"poster":0.625,"holdFrames":12,"crf":19,"preset":"medium","threads":2,"quality":95},
+  "modes":{"idle":{"play":"running","seek":"idle","end":"idle"},"running":{"seek":"idle","pause":"idle","end":"idle"}}
+}

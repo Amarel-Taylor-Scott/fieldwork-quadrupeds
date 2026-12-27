@@ -1,0 +1,10 @@
+{
+  "projects": {
+    "garden":{"silent":"garden/plan.mp4","musicGain":0.84,"effectGain":0.61,"fade":0.62},
+    "trail":{"silent":"trails/replay.mp4","musicGain":0.84,"effectGain":0.40,"fade":0.88}
+  },
+  "stemSeconds":24,
+  "bitrate":"192k",
+  "sampleRate":48000,
+  "notes":"Keep the original music prominent. Allow more room for quiet watering than gravel. Use a fade for the shorter video excerpts."
+}

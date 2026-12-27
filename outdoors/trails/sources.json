@@ -1,0 +1,41 @@
+{
+  "accessed": "2026-12-27",
+  "lines": {
+    "credit": "National Park Service, Grand Canyon National Park GIS, 2015",
+    "catalog": "https://catalog.data.gov/dataset/grand-canyon-national-park-trail-gis-dataset",
+    "rights": "https://www.nps.gov/subjects/gisandmapping/data-sources-and-accuracy.htm",
+    "url": "https://irma.nps.gov/DataStore/DownloadFile/519272?Reference=2220516",
+    "sha256": "2bb5c72a0309b577a2e920393dbf840acda39167ed7b892d4e338b545e99a482",
+    "file": "tr.zip",
+    "prefix": "GRCA_TRANS_Trail_ln",
+    "projection": 26912,
+    "idField": "FMSS_ID",
+    "nameField": "TrailName",
+    "ids": ["41300", "41325", "41318", "41322"]
+  },
+  "surface": {
+    "credit": "USGS National Map, 3D Elevation Program",
+    "rights": "https://www.usgs.gov/3d-elevation-program/",
+    "catalog": "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer",
+    "url": "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer/exportImage?bbox=-12491337%2C4304191%2C-12469833%2C4318527&bboxSR=3857&size=1536%2C1024&imageSR=3857&format=tiff&pixelType=F32&interpolation=RSP_BilinearInterpolation&renderingRule=%7B%22rasterFunction%22%3A%22None%22%7D&f=image",
+    "sha256": "437ab3a8b4669341120bc592832bc341c04d5a80a717846aa0887804b6f07b0a",
+    "file": "dem.tif",
+    "projection": 3857,
+    "extent": [-12491337,4304191,-12469833,4318527],
+    "pixelMeters": 14,
+    "centerLatitude": 36.078,
+    "meters": [700, 810, 1170, 1550, 1900, 2100, 2250],
+    "palette": ["#455956", "#75554b", "#ac7553", "#cb946b", "#dcb888", "#dae0b0", "#99b193"],
+    "contourMeters": 50,
+    "contourStrength": 0.26,
+    "sun": [-0.62,-0.75,0.62],
+    "shadowColor": [21,39,43],
+    "lightColor": [255,245,213],
+    "ridgeBlur": 4,
+    "valleyBlur": 19,
+    "luminance": [0.5,0.68,0.16,0.07],
+    "highlight": 0.86,
+    "shadow": 0.91,
+    "webpQuality": 94
+  }
+}

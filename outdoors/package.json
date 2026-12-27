@@ -1,0 +1,8 @@
+{
+  "name": "fieldwork-outdoors",
+  "private": true,
+  "type": "commonjs",
+  "scripts": {
+    "test": "node --test trails/check.test.cjs && node garden/check.js && node trails/measure.mjs"
+  }
+}

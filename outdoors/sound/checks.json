@@ -1,0 +1,46 @@
+{
+  "garden_music.m4a": {
+    "seconds": 24.0,
+    "channels": 2,
+    "rate": 48000,
+    "peakDBFS": -2.88,
+    "sha256": "a23469a8d31408de98fed846e6e4f1893c6a846129e5c8a3acd3a5056d310d68"
+  },
+  "garden_fx.m4a": {
+    "seconds": 24.0,
+    "channels": 2,
+    "rate": 48000,
+    "peakDBFS": -3.74,
+    "sha256": "c6d619c7dbf323176476b2aef1cd4e38beedb838e19c9a1a3679e90b86c5d8ba"
+  },
+  "garden.mp4": {
+    "seconds": 9.0,
+    "channels": 2,
+    "rate": 48000,
+    "peakDBFS": -6.89,
+    "sha256": "5143a01a9bdaade01c5b0f80aed01b948e8cfe20896b322730d7702635503a74",
+    "unchangedVideo": true
+  },
+  "trail_music.m4a": {
+    "seconds": 24.0,
+    "channels": 2,
+    "rate": 48000,
+    "peakDBFS": -2.85,
+    "sha256": "05c5fc15573736a68c8fd7b958f86cd00944f91fd7af0101c96bb3b9a911f1c9"
+  },
+  "trail_fx.m4a": {
+    "seconds": 24.0,
+    "channels": 2,
+    "rate": 48000,
+    "peakDBFS": -3.12,
+    "sha256": "600073b1ae9552c0f19fe8f62ae943b1a99776cd507e1ffd12f81081c7307cae"
+  },
+  "trail.mp4": {
+    "seconds": 14.0,
+    "channels": 2,
+    "rate": 48000,
+    "peakDBFS": -3.97,
+    "sha256": "b2b1a20ae6480edf9fadb90100e21f01786003b644b134facae373a90ae98bc3",
+    "unchangedVideo": true
+  }
+}

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fieldwork Outdoors · Trails and raised beds</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#143b32;background:#f8f4e9;font:17px/1.48 system-ui,sans-serif}main,header,footer{width:min(91%,1340px);margin:auto}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+header{padding:24px 0;border-bottom:1px solid #c3cbbf}a{color:#005d49;text-decoration-thickness:1px;text-underline-offset:4px}a:hover{text-decoration-thickness:2px}a:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid #c4682e;outline-offset:4px}a.brand{display:flex;align-items:center;font:600 25px Georgia,serif;text-decoration:none;color:inherit;gap:9px}
+.brand svg{width:43px;fill:none;stroke:currentColor;stroke-width:1.6}nav{display:flex;gap:20px;flex-wrap:wrap;font-size:15px}
+h1,h2,h3,p{margin:0}h1,h2,h3{font-family:Georgia,serif;font-weight:normal;line-height:1.05;letter-spacing:-.045em}h1{font-size:clamp(42px,6.6vw,95px);margin:42px 0 16px}h1 i{color:#906139}h2{font-size:clamp(32px,3vw,47px);margin:10px 0 15px}h3{font-size:31px}p{color:#3d5247}main>p{max-width:64ch;font-size:clamp(17px,1.5vw,21px)}.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px;margin:34px 0 45px}video{display:block;width:100%;aspect-ratio:16/9;background:#15382c;border-radius:6px;overflow:hidden}article{min-width:0}.tag{font:600 12px ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:#915433;margin:24px 0 0}
+.open{display:inline-block;color:#fffdf4;padding:12px 19px;text-decoration:none;background:#124b3d;border-radius:5px;font-weight:550}.open:hover{background:#03654c}.row{margin-top:18px;justify-content:start;font-size:15px}
+audio{width:100%;margin-top:12px}summary{cursor:pointer;font-weight:550}details{margin-top:20px;border-top:1px solid #ccd3c4;padding:16px 0;color:#175342}select{color:inherit;font:inherit;padding:7px;border:1px solid #becabb;background:#fffdf7;border-radius:4px}small,.sub{font-size:14px;color:#586658}.lab{border-top:1px solid #c3cbbf;padding:10px 0 36px}.lab p{max-width:72ch}
+footer{border-top:1px solid #c3cbbf;padding:24px 0 40px;font-size:14px}footer a{font-weight:500}
+@media(max-width:800px){.pair{grid-template-columns:1fr;gap:26px;margin:24px 0}.row{gap:14px}h1{margin-top:30px}header{padding:17px 0;gap:10px}nav{gap:18px;font-size:14px}article p{font-size:16px}footer{gap:10px}}
+</style>
+</head>
+<body>
+<header><a class="brand" href="../"><svg viewBox="0 0 45 36" aria-hidden="true"><path d="M3 25 Q9 18 16 6 Q21 -2 28 10 L41 26 Q44 35 31 32 Q20 29 13 32 Q-1 35 3 25ZM10 24 Q14 20 19 11 Q21 7 25 14 L34 25 Q36 29 26 27 L13 28 Q7 28 10 24ZM17 22 L22 16 L27 23 Z"/></svg>Fieldwork</a>
+<nav><a href="trails/index.html">Trail map</a><a href="garden/index.html">Garden planner</a><a href="motion.html">Animal motion</a></nav></header>
+<main>
+<h1>From canyon to <i>garden.</i></h1>
+<p>Trace a historic trail or plan a raised bed. Watch each short film with sound, then try the tools with your own route or measurements.</p>
+<div class="pair">
+<article>
+<video controls preload="none" playsinline width="1280" height="720" style="height:auto" poster="trails/poster.jpg" src="sound/trail.mp4" aria-label="Bright Angel trail traced over Grand Canyon relief with changing elevation, instrumental music and footfalls"></video>
+<div class="tag">01 &nbsp; Grand Canyon &nbsp; / &nbsp; 14 seconds</div>
+<h2>Follow the switchbacks</h2>
+<p>Scrub the elevation profile, compare four lines from the 2015 National Park Service archive or open a local GPX or GeoJSON file. The archive shows past routes. Check current park information before a hike.</p>
+<div class="row"><a class="open" href="trails/index.html">Explore the map ↗</a><a href="trails/replay.mp4" aria-label="Silent film, trail">Silent film</a><a href="sound/trail.mp4" aria-label="Save MP4, trail film" download>Save MP4</a></div>
+<details data-track="trail"><summary>Hear the music and effects separately</summary><div class="row"><select aria-label="Choose trail audio"><option value="music">Plucked wood</option><option value="fx">Wind, footsteps and birds</option></select><a href="sound/trail_music.m4a" aria-label="Save audio, trail" download>Save audio</a></div><audio aria-label="Trail audio" controls preload="none" src="sound/trail_music.m4a"></audio></details>
+</article>
+<article>
+<video controls preload="none" playsinline width="1440" height="810" style="height:auto" poster="garden/poster.jpg" src="sound/garden.mp4" aria-label="Animated rows of illustrated lettuce with marimba, soil taps and water"></video>
+<div class="tag">02 &nbsp; Leaf lettuce &nbsp; / &nbsp; 9 seconds</div>
+<h2>Leave room to reach</h2>
+<p>Try a square grid and staggered rows. In this example the same bed fits 60 planting spots instead of 50, with the same clear strip. Change the spacing, try two drawing styles or save the coordinates.</p>
+<div class="row"><a class="open" href="garden/index.html">Plan a bed ↗</a><a href="garden/plan.mp4" aria-label="Silent film, garden">Silent film</a><a href="sound/garden.mp4" aria-label="Save MP4, garden film" download>Save MP4</a></div>
+<details data-track="garden"><summary>Hear the music and effects separately</summary><div class="row"><select aria-label="Choose garden audio"><option value="music">Pizzicato and marimba</option><option value="fx">Leaves, soil and water</option></select><a href="sound/garden_music.m4a" aria-label="Save audio, garden" download>Save audio</a></div><audio aria-label="Garden audio" controls preload="none" src="sound/garden_music.m4a"></audio></details>
+</article>
+</div>
+<section class="lab"><h3>Under the surface</h3>
+<p style="margin-top:13px">Pause an otter’s stroke, change its timing and compare paw forces. The companion guide links the experiments to code in 65 repositories.</p>
+<div class="row"><a href="motion.html">Open the motion studio</a><a href="https://github.com/Amarel-Taylor-Scott/awesome-motion-learning-animation-rigging-skills-and-frameworks/tree/main/fieldwork-lab">Run the experiments</a><a href="https://github.com/Amarel-Taylor-Scott/fieldwork-quadrupeds/tree/main/outdoors">View the source</a></div>
+</section>
+</main>
+<footer><span>Original scores and effects written with Gemini in Antigravity.</span><a href="https://github.com/Amarel-Taylor-Scott/fieldwork-quadrupeds/tree/main/outdoors/sound">Rebuild the soundtracks</a></footer>
+<script>
+for(const el of document.querySelectorAll('video,audio'))el.addEventListener('play',()=>{
+ for(const item of document.querySelectorAll('video,audio'))if(el!==item)item.pause()
+});
+for(const d of document.querySelectorAll('[data-track]')){
+ const audio=d.querySelector('audio'),a=d.querySelector('a');
+ d.querySelector('select').onchange=e=>{
+   const play=!audio.paused;
+   a.href=audio.src='sound/'+d.dataset.track+'_'+e.target.value+'.m4a';
+   if(play)audio.play().catch(()=>{});
+ };
+ d.ontoggle=()=>{if(!d.open)audio.pause()}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bed planner · Fieldwork</title>
+<style>
+:root{--ink:#153e30;--rust:#9a3b24;--paper:#f6f0e1;--rule:#a9ad97;--mono:'Courier New',monospace}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font:16px/1.45 system-ui,sans-serif;margin:0}
+main{max-width:1460px;margin:auto;padding:24px 4vw}
+header,.line,.toolbar,.action{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{border-bottom:2px solid;padding-bottom:16px;margin-bottom:24px}
+header svg{width:42px;vertical-align:middle;margin-right:10px}
+header strong{font:700 24px Georgia,serif;letter-spacing:-1px}
+a{color:var(--ink);text-underline-offset:4px}
+header a{font-weight:650;font-size:14px}
+article{display:grid;grid-template-columns:minmax(0,1fr) 315px;gap:3.5vw}
+h1,h2,p{margin:0}
+h1{font:normal clamp(30px,3.6vw,56px)/1.12 Georgia,serif;letter-spacing:-1.5px}
+h1 b{font-weight:400;color:var(--rust)}
+h2{font:normal 30px Georgia,serif;letter-spacing:-.5px}
+small,.cap{font:700 13px/1.5 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.cap{color:var(--rust);margin-bottom:6px}
+#gain{margin-top:6px}
+canvas{display:block;width:100%;margin:0 auto}
+#wrap{background-image:radial-gradient(#7b826336 1px,transparent 1px);background-size:18px 18px;margin:16px 0 0;border-top:1px solid var(--rule)}
+button,input,select{font:inherit;accent-color:var(--ink);color:var(--ink);cursor:pointer;border:1px solid var(--rule);background:transparent;border-radius:6px;padding:8px 10px;min-width:0}
+button{font-size:14px;font-weight:600}
+button[aria-pressed=true],#download{background:var(--ink);border-color:var(--ink);color:#fff}
+button:hover{box-shadow:0 0 0 2px var(--rule)}
+.toolbar{margin-bottom:14px;flex-wrap:wrap}
+.toolbar div{display:flex;align-items:center;gap:6px}
+.toolbar label{font-size:14px}
+.toolbar select{padding:7px;font-size:14px}
+#growth{flex:1 1 0;width:0;padding:0}
+#animate{white-space:nowrap;flex:none}
+.line{border-top:1px solid var(--rule);padding:16px 0}
+aside{border-left:1px solid var(--rule);padding-left:28px}
+#inputs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+#inputs label{min-width:0;font-size:14px;font-weight:550}
+#inputs input,#inputs select{display:block;width:100%;margin-top:3px;background:#fffaf0;font-weight:500;font-size:16px}
+#inputs input{cursor:text}
+#inputs label:last-child{grid-column:1/-1}
+#download{width:100%;padding:12px}
+#reset{border:0;text-decoration:underline;font-weight:400}
+#issue{color:var(--rust);margin-bottom:10px}
+aside p,details,#legend{font-size:14px}
+aside p{margin:14px 0}
+details{margin-top:10px;padding:14px 0;border-top:1px solid var(--rule)}
+summary{cursor:pointer;font-weight:650}
+details p{margin:10px 0}
+#legend{padding-bottom:12px}
+#legend span{display:inline-block;margin:0 6px 0 0;width:13px;height:13px;border:1px solid #786952;background:repeating-linear-gradient(45deg,#d6ae72,#d6ae72 2px,#e3c38e 2px,#e3c38e 5px)}
+#legend .grey{background:repeating-linear-gradient(45deg,#444342,#444342 2px,#636062 2px,#636062 5px);margin-left:18px}
+@media(max-width:900px){
+  main{padding:16px 5vw}article{grid-template-columns:1fr;gap:12px}
+  aside{border:0;padding:0}#inputs{grid-template-columns:repeat(3,1fr)}
+  #inputs label:last-child{grid-column:auto}
+}
+@media(max-width:360px){.line small{display:none}header a{max-width:145px;text-align:right}}
+@media(max-width:540px){
+  header strong{font-size:22px}header svg{width:32px}#inputs{grid-template-columns:1fr 1fr}#inputs label:last-child{grid-column:1/-1}
+  .line small{font-size:11px}#legend{font-size:12px}.toolbar{gap:8px}#growth{min-width:40px}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+<strong><svg aria-hidden="true" viewBox="0 0 54 46"><g fill="#315c3a"><path d="M25 30C5 32 3 19 2 9Q27 11 25 30Z"/><path d="M29 28C27 5 42 6 51 1Q51 24 29 28Z"/></g><path d="M27 42V30L11 16M27 31 43 11" stroke="#bdc885" fill="none" stroke-width="3"/><path d="M8 42Q27 37 46 42" stroke="#965e32" fill="none" stroke-width="4"/></svg>Fieldwork</strong>
+<a href="plan.mp4">Watch the planting study ↗</a>
+</header>
+<article>
+<section>
+<p class="cap">Raised bed planner</p>
+<div aria-live="polite">
+<h1><b id="count"></b> planting spots</h1>
+<p id="gain"></p>
+</div>
+<div id="wrap"><canvas id="drawing" role="img" aria-label="Planting plan"></canvas></div>
+<p id="legend"><span></span>Clear strip<span class="grey"></span>Beyond reach</p>
+<div class="toolbar">
+<div><button id="baseline" aria-pressed="false">Starting grid</button><button id="best" aria-pressed="true">Best found</button></div>
+<div><label for="style">Print</label><select id="style"><option value="woodcut">Woodcut</option><option value="print">Blue ink</option></select>
+<label><input id="show" type="checkbox" checked> Spacing</label></div>
+</div>
+<div class="line"><button id="animate">Play growth</button><small>Seed</small><input type="range" id="growth" aria-label="Illustrated growth stage"><small>Leaves</small></div>
+<details>
+<summary>How the search works</summary>
+<p id="report"></p>
+<p>The starting grid begins half a spacing from the top and left edges. We shift square grids and try alternating rows and columns. Every other row moves half a spacing. A shorter distance between rows keeps diagonal neighbours at least one spacing apart.</p>
+<p>Each circle must stay within the bed and clear of the reserved strip. Each centre must be within your reach from a selected long edge. The strip itself gives no extra reach. Its position runs from the left edge at 0% to the right edge at 100%.</p>
+<p>The search keeps the first layout with the largest count it finds. Other arrangements may fit more. The leaves illustrate growth. The score counts positions and cannot predict harvest size.</p>
+<a href="checks.json">View the example checks</a>
+</details>
+</section>
+<aside>
+<div class="action"><h2>Your bed</h2><button id="reset">Reset</button></div>
+<p>Use the inside dimensions in inches. Set the clear strip to zero for an open bed.</p>
+<form id="inputs"></form>
+<p role="alert" id="issue" hidden></p>
+<button id="download">Save coordinates · CSV</button>
+<p>Measure each spot from the top and left inside edges. The file follows the plan on screen.</p>
+<p><strong>Leaf lettuce example</strong><br><a id="reference" href="#">Colorado State University Extension</a> suggests 7 to 9 inches each way for block planting. The example uses 8 inches. The staggered layout is a geometry experiment.</p>
+</aside>
+</article>
+</main>
+<script src="settings.js"></script>
+<script src="layout.js"></script>
+<script src="illustration.js"></script>
+<script src="view.js"></script>
+</body></html>

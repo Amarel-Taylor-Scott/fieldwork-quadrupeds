@@ -1,0 +1,204 @@
+{
+  "kind": "Internal geometry checks on example inputs",
+  "results": [
+    {
+      "name": "Central strip",
+      "inputs": {
+        "width": 112,
+        "height": 44,
+        "spacing": 8,
+        "reach": 24,
+        "gap": 24,
+        "offset": 50,
+        "access": "both"
+      },
+      "attempts": 80,
+      "baseline": 50,
+      "best": 60,
+      "gain": 10,
+      "maxima": {
+        "Square": 50,
+        "Staggered rows": 60,
+        "Staggered columns": 60
+      },
+      "history": [
+        {
+          "attempt": 1,
+          "name": "Square",
+          "count": 50
+        },
+        {
+          "attempt": 17,
+          "name": "Staggered rows",
+          "count": 60
+        }
+      ],
+      "csvSHA256": "6f7281d3a257445e4f2cd6228ba2c91e740ddb80c69b4e29374b665bc6febc57"
+    },
+    {
+      "name": "Open rectangle",
+      "inputs": {
+        "width": 96,
+        "height": 48,
+        "spacing": 8,
+        "reach": 24,
+        "gap": 0,
+        "offset": 50,
+        "access": "both"
+      },
+      "attempts": 68,
+      "baseline": 72,
+      "best": 72,
+      "gain": 0,
+      "maxima": {
+        "Square": 72,
+        "Staggered rows": 69,
+        "Staggered columns": 72
+      },
+      "history": [
+        {
+          "attempt": 1,
+          "name": "Square",
+          "count": 72
+        }
+      ],
+      "csvSHA256": "5268f3d346539890cbb58ce1793836d69a3535a17b1b1e84745c9c6c38d77a6c"
+    },
+    {
+      "name": "Side access",
+      "inputs": {
+        "width": 112,
+        "height": 44,
+        "spacing": 8,
+        "reach": 21,
+        "gap": 24,
+        "offset": 16,
+        "access": "front"
+      },
+      "attempts": 118,
+      "baseline": 20,
+      "best": 30,
+      "gain": 10,
+      "maxima": {
+        "Square": 30,
+        "Staggered rows": 29,
+        "Staggered columns": 28
+      },
+      "history": [
+        {
+          "attempt": 1,
+          "name": "Square",
+          "count": 20
+        },
+        {
+          "attempt": 6,
+          "name": "Square",
+          "count": 30
+        }
+      ],
+      "csvSHA256": "5eb117803c728d66411068708f9e3dbb9dbd097b801c84da22dd12ac5c578521"
+    },
+    {
+      "name": "Limited reach",
+      "inputs": {
+        "width": 55,
+        "height": 60,
+        "spacing": 11,
+        "reach": 16,
+        "gap": 7,
+        "offset": 0,
+        "access": "both"
+      },
+      "attempts": 131,
+      "baseline": 8,
+      "best": 14,
+      "gain": 6,
+      "maxima": {
+        "Square": 8,
+        "Staggered rows": 14,
+        "Staggered columns": 8
+      },
+      "history": [
+        {
+          "attempt": 1,
+          "name": "Square",
+          "count": 8
+        },
+        {
+          "attempt": 36,
+          "name": "Staggered rows",
+          "count": 10
+        },
+        {
+          "attempt": 37,
+          "name": "Staggered rows",
+          "count": 11
+        },
+        {
+          "attempt": 46,
+          "name": "Staggered rows",
+          "count": 14
+        }
+      ],
+      "csvSHA256": "0a218e0cdee0f0f4d0b8aea98063b0dd29f4a583c5ef8c5bb25dc391eea26ed8"
+    },
+    {
+      "name": "Exact fit",
+      "inputs": {
+        "width": 24,
+        "height": 24,
+        "spacing": 8,
+        "reach": 24,
+        "gap": 0,
+        "offset": 50,
+        "access": "both"
+      },
+      "attempts": 72,
+      "baseline": 9,
+      "best": 9,
+      "gain": 0,
+      "maxima": {
+        "Square": 9,
+        "Staggered rows": 8,
+        "Staggered columns": 8
+      },
+      "history": [
+        {
+          "attempt": 1,
+          "name": "Square",
+          "count": 9
+        }
+      ],
+      "csvSHA256": "28ca5ff36e8b096f4b88511141dc36cf87a1dd1295a07a5e4eef116ca1435c49"
+    },
+    {
+      "name": "Fully reserved",
+      "inputs": {
+        "width": 32,
+        "height": 44,
+        "spacing": 8,
+        "reach": 24,
+        "gap": 32,
+        "offset": 50,
+        "access": "both"
+      },
+      "attempts": 80,
+      "baseline": 0,
+      "best": 0,
+      "gain": 0,
+      "maxima": {
+        "Square": 0,
+        "Staggered rows": 0,
+        "Staggered columns": 0
+      },
+      "history": [
+        {
+          "attempt": 1,
+          "name": "Square",
+          "count": 0
+        }
+      ],
+      "csvSHA256": "f693b442018a9f95ccf0352f05c70109dfa554fcc7edac9a38466eb3baee0b8f"
+    }
+  ]
+}

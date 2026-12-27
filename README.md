@@ -6,6 +6,8 @@
 
 [Watch the 1080p film](https://github.com/Amarel-Taylor-Scott/fieldwork-quadrupeds/releases/download/current-v1/Below-the-Current.mp4) · [Watch the layers change](https://github.com/Amarel-Taylor-Scott/fieldwork-quadrupeds/releases/download/current-v1/Otter-Layers.mp4) · [Open a cutaway](https://amarel-taylor-scott.github.io/fieldwork-quadrupeds/current.html?mode=Paddle&layer=cut&at=6.44) · [Download the offline viewer](https://github.com/Amarel-Taylor-Scott/fieldwork-quadrupeds/releases/download/current-v1/Fieldwork-Current.html)
 
+[Trail map and garden planner](https://amarel-taylor-scott.github.io/fieldwork-quadrupeds/outdoors/) · [Experiment kit](https://github.com/Amarel-Taylor-Scott/awesome-motion-learning-animation-rigging-skills-and-frameworks/tree/main/fieldwork-lab) · [Compare motion models](https://amarel-taylor-scott.github.io/fieldwork-quadrupeds/outdoors/motion.html)
+
 **[Where will the fox put its paw?](https://amarel-taylor-scott.github.io/fieldwork-quadrupeds/forecast.html)** Compare a prediction with hand-marked toe positions in snow. At 100 ms, try **Biggest miss**. Then open **Edit the model weights** and set all three inputs to zero. The prediction becomes the average displacement observed during training.
 
 **[Motion lab](https://amarel-taylor-scott.github.io/fieldwork-quadrupeds/)** · **[Stride comparison](https://amarel-taylor-scott.github.io/fieldwork-quadrupeds/compare.html)** · **[Anatomy slider](https://amarel-taylor-scott.github.io/fieldwork-quadrupeds/examples/sections.html)** · **[Downloads](https://github.com/Amarel-Taylor-Scott/fieldwork-quadrupeds/releases)**

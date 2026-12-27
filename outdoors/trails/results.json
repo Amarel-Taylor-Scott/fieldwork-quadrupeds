@@ -1,0 +1,1674 @@
+{
+  "inputSha256": "b114631d56359222a92babba88d6d5911590695eae18bbb45016856b270aa563",
+  "kernelSha256": "dfd0b36adf840fd0bf0df9a35282aeee8f91ca55a6ac683f56e9c040f433820b",
+  "settingsSha256": "acb3cca28c75b7c365e8591b068db075e863a0fafd7a115037b874b7e8b659b2",
+  "bounds": {
+    "maxErrorPx": 0.75,
+    "maxLengthLoss": 0.0025,
+    "widths": [
+      360,
+      840,
+      1366
+    ],
+    "heights": [
+      365,
+      768,
+      900
+    ],
+    "reason": "The line should stay within three quarters of a CSS pixel of the original at the tested scale. Cap the relative length loss at a quarter percent to protect switchbacks. The viewer always samples the full line."
+  },
+  "summary": {
+    "lines": 4,
+    "cases": 36,
+    "initialWithinBounds": 0,
+    "uniformWithinBounds": 0,
+    "selectedWithinBounds": 36,
+    "maximumErrorPx": 0.36588292333383027,
+    "maximumLoss": 0.0021039622202487784,
+    "uniformMaximumErrorPx": 1.9291935334952273,
+    "totalOriginalVertices": 43785,
+    "totalDrawnVertices": 23906
+  },
+  "runs": [
+    {
+      "line": "Bright Angel",
+      "width": 360,
+      "height": 365,
+      "original": 1991,
+      "meters": 12669.894023954126,
+      "trials": [
+        {
+          "px": 0.75,
+          "count": 146,
+          "errorPx": 0.7475446431471758,
+          "loss": 0.05084470846215716,
+          "verified": false
+        },
+        {
+          "px": 0.375,
+          "count": 233,
+          "errorPx": 0.3619457136147739,
+          "loss": 0.02846698941550907,
+          "verified": false
+        },
+        {
+          "px": 0.1875,
+          "count": 351,
+          "errorPx": 0.1872794766195625,
+          "loss": 0.017792724625955714,
+          "verified": false
+        },
+        {
+          "px": 0.09375,
+          "count": 574,
+          "errorPx": 0.0929083295407944,
+          "loss": 0.008439935068321747,
+          "verified": false
+        },
+        {
+          "px": 0.046875,
+          "count": 917,
+          "errorPx": 0.04661293531745726,
+          "loss": 0.0026243703962208764,
+          "verified": false
+        },
+        {
+          "px": 0.0234375,
+          "count": 1290,
+          "errorPx": 0.023430835690738713,
+          "loss": 0.000563393775065868,
+          "verified": true
+        }
+      ],
+      "uniform": {
+        "count": 1290,
+        "errorPx": 0.3004928206191212,
+        "loss": 0.00929405197528832,
+        "verified": false
+      },
+      "chosen": 5
+    },
+    {
+      "line": "Bright Angel",
+      "width": 360,
+      "height": 768,
+      "original": 1991,
+      "meters": 12669.894023954126,
+      "trials": [
+        {
+          "px": 0.75,
+          "count": 184,
+          "errorPx": 0.7345264629338767,
+          "loss": 0.038225817403374385,
+          "verified": false
+        },
+        {
+          "px": 0.375,
+          "count": 268,
+          "errorPx": 0.36972470223527776,
+          "loss": 0.02500269809525324,
+          "verified": false
+        },
+        {
+          "px": 0.1875,
+          "count": 440,
+          "errorPx": 0.18659798625723187,
+          "loss": 0.012502072287351895,
+          "verified": false
+        },
+        {
+          "px": 0.09375,
+          "count": 717,
+          "errorPx": 0.0936971661189078,
+          "loss": 0.005213518653420013,
+          "verified": false
+        },
+        {
+          "px": 0.046875,
+          "count": 1093,
+          "errorPx": 0.04676804691122745,
+          "loss": 0.001338955878992354,
+          "verified": true
+        }
+      ],
+      "uniform": {
+        "count": 1093,
+        "errorPx": 0.44655428647129936,
+        "loss": 0.010488811899944772,
+        "verified": false
+      },
+      "chosen": 4
+    },
+    {
+      "line": "Bright Angel",
+      "width": 360,
+      "height": 900,
+      "original": 1991,
+      "meters": 12669.894023954126,
+      "trials": [
+        {
+          "px": 0.75,
+          "count": 184,
+          "errorPx": 0.7345264629338767,
+          "loss": 0.038225817403374385,
+          "verified": false
+        },
+        {
+          "px": 0.375,
+          "count": 268,
+          "errorPx": 0.36972470223527776,
+          "loss": 0.02500269809525324,
+          "verified": false
+        },
+        {
+          "px": 0.1875,
+          "count": 440,
+          "errorPx": 0.18659798625723187,
+          "loss": 0.012502072287351895,
+          "verified": false
+        },
+        {
+          "px": 0.09375,
+          "count": 717,
+          "errorPx": 0.0936971661189078,
+          "loss": 0.005213518653420013,
+          "verified": false
+        },
+        {
+          "px": 0.046875,
+          "count": 1093,
+          "errorPx": 0.04676804691122745,
+          "loss": 0.001338955878992354,
+          "verified": true
+        }
+      ],
+      "uniform": {
+        "count": 1093,
+        "errorPx": 0.44655428647129936,
+        "loss": 0.010488811899944772,
+        "verified": false
+      },
+      "chosen": 4
+    },
+    {
+      "line": "Bright Angel",
+      "width": 840,
+      "height": 365,
+      "original": 1991,
+      "meters": 12669.894023954126,
+      "trials": [
+        {
+          "px": 0.75,
+          "count": 146,
+          "errorPx": 0.7423062841473811,
+          "loss": 0.05084470846215716,
+          "verified": false
+        },
+        {
+          "px": 0.375,
+          "count": 232,
+          "errorPx": 0.37472857117831504,
+          "loss": 0.028625745579125783,
+          "verified": false
+        },
+        {
+          "px": 0.1875,
+          "count": 349,
+          "errorPx": 0.18671859700369114,
+          "loss": 0.01787396071494185,
+          "verified": false
+        },
+        {
+          "px": 0.09375,
+          "count": 571,
+          "errorPx": 0.093369235179501,
+          "loss": 0.00853034623936988,
+          "verified": false
+        },
+        {
+          "px": 0.046875,
+          "count": 913,
+          "errorPx": 0.04686089076176956,
+          "loss": 0.0026704589371985277,
+          "verified": false
+        },
+        {
+          "px": 0.0234375,
+          "count": 1282,
+          "errorPx": 0.02341944314397844,
+          "loss": 0.0005766995864300295,
+          "verified": true
+        }
+      ],
+      "uniform": {
+        "count": 1282,
+        "errorPx": 0.3182498564911222,
+        "loss": 0.008075224192050312,
+        "verified": false
+      },
+      "chosen": 5
+    },
+    {
+      "line": "Bright Angel",
+      "width": 840,
+      "height": 768,
+      "original": 1991,
+      "meters": 12669.894023954126,
+      "trials": [
+        {
+          "px": 0.75,
+          "count": 248,
+          "errorPx": 0.7483772977215738,
+          "loss": 0.027002665171780738,
+          "verified": false
+        },
+        {
+          "px": 0.375,
+          "count": 410,
+          "errorPx": 0.3747049667377783,
+          "loss": 0.013906860415981215,
+          "verified": false
+        },
+        {
+          "px": 0.1875,
+          "count": 645,
+          "errorPx": 0.18707380037331423,
+          "loss": 0.00660185762077703,
+          "verified": false
+        },
+        {
+          "px": 0.09375,
+          "count": 1011,
+          "errorPx": 0.09362486613134595,
+          "loss": 0.0018632249416843383,
+          "verified": true
+        }
+      ],
+      "uniform": {
+        "count": 1011,
+        "errorPx": 0.7662304556448771,
+        "loss": 0.01307190281602122,
+        "verified": false
+      },
+      "chosen": 3
+    },
+    {
+      "line": "Bright Angel",
+      "width": 840,
+      "height": 900,
+      "original": 1991,
+      "meters": 12669.894023954126,
+      "trials": [
+        {
+          "px": 0.75,
+          "count": 282,
+          "errorPx": 0.7470748011223521,
+          "loss": 0.02343006325343977,
+          "verified": false
+        },
+        {
+          "px": 0.375,
+          "count": 463,
+          "errorPx": 0.3722042349591654,
+          "loss": 0.0116213831924189,
+          "verified": false
+        },
+        {
+          "px": 0.1875,
+          "count": 744,
+          "errorPx": 0.18636222050719847,
+          "loss": 0.004775857620589075,
+          "verified": false
+        },
+        {
+          "px": 0.09375,
+          "count": 1129,
+          "errorPx": 0.0934209890127159,
+          "loss": 0.0011315775877778211,
+          "verified": true
+        }
+      ],
+      "uniform": {
+        "count": 1129,
+        "errorPx": 0.9571880045234481,
+        "loss": 0.012942002818890463,
+        "verified": false
+      },
+      "chosen": 3
+    },
+    {
+      "line": "Bright Angel",
+      "width": 1366,
+      "height": 365,
+      "original": 1991,
+      "meters": 12669.894023954126,
+      "trials": [
+        {
+          "px": 0.75,
+          "count": 146,
+          "errorPx": 0.7423062841473811,
+          "loss": 0.05084470846215716,
+          "verified": false
+        },
+        {
+          "px": 0.375,
+          "count": 232,
+          "errorPx": 0.37472857117831504,
+          "loss": 0.028625745579125783,
+          "verified": false
+        },
+        {
+          "px": 0.1875,
+          "count": 349,
+          "errorPx": 0.18671859700369114,
+          "loss": 0.01787396071494185,
+          "verified": false
+        },
+        {
+          "px": 0.09375,
+          "count": 571,
+          "errorPx": 0.093369235179501,
+          "loss": 0.00853034623936988,
+          "verified": false
+        },
+        {
+          "px": 0.046875,
+          "count": 913,
+          "errorPx": 0.04686089076176956,
+          "loss": 0.0026704589371985277,
+          "verified": false
+        },
+        {
+          "px": 0.0234375,
+          "count": 1282,
+          "errorPx": 0.02341944314397844,
+          "loss": 0.0005766995864300295,
+          "verified": true
+        }
+      ],
+      "uniform": {
+        "count": 1282,
+        "errorPx": 0.3182498564911222,
+        "loss": 0.008075224192050312,
+        "verified": false
+      },
+      "chosen": 5
+    },
+    {
+      "line": "Bright Angel",
+      "width": 1366,
+      "height": 768,
+      "original": 1991,
+      "meters": 12669.894023954126,
+      "trials": [
+        {
+          "px": 0.75,
+          "count": 248,
+          "errorPx": 0.7483772977215738,
+          "loss": 0.027002665171780738,
+          "verified": false
+        },
+        {
+          "px": 0.375,
+          "count": 410,
+          "errorPx": 0.3747049667377783,
+          "loss": 0.013906860415981215,
+          "verified": false
+        },
+        {
+          "px": 0.1875,
+          "count": 645,
+          "errorPx": 0.18707380037331423,
+          "loss": 0.00660185762077703,
+          "verified": false
+        },
+        {
+          "px": 0.09375,
+          "count": 1011,
+          "errorPx": 0.09362486613134595,
+          "loss": 0.0018632249416843383,
+          "verified": true
+        }
+      ],
+      "uniform": {
+        "count": 1011,
+        "errorPx": 0.7662304556448771,
+        "loss": 0.01307190281602122,
+        "verified": false
+      },
+      "chosen": 3
+    },
+    {
+      "line": "Bright Angel",
+      "width": 1366,
+      "height": 900,
+      "original": 1991,
+      "meters": 12669.894023954126,
+      "trials": [
+        {
+          "px": 0.75,
+          "count": 282,
+          "errorPx": 0.7470748011223521,
+          "loss": 0.02343006325343977,
+          "verified": false
+        },
+        {
+          "px": 0.375,
+          "count": 463,
+          "errorPx": 0.3722042349591654,
+          "loss": 0.0116213831924189,
+          "verified": false
+        },
+        {
+          "px": 0.1875,
+          "count": 744,
+          "errorPx": 0.18636222050719847,
+          "loss": 0.004775857620589075,
+          "verified": false
+        },
+        {
+          "px": 0.09375,
+          "count": 1129,
+          "errorPx": 0.0934209890127159,
+          "loss": 0.0011315775877778211,
+          "verified": true
+        }
+      ],
+      "uniform": {
+        "count": 1129,
+        "errorPx": 0.9571880045234481,
+        "loss": 0.012942002818890463,
+        "verified": false
+      },
+      "chosen": 3
+    },
+    {
+      "line": "South Kaibab",
+      "width": 360,
+      "height": 365,
+      "original": 1706,
+      "meters": 10455.254173369585,
+      "trials": [
+        {
+          "px": 0.75,
+          "count": 107,
+          "errorPx": 0.7470717006377294,
+          "loss": 0.06711680252714136,
+          "verified": false
+        },
+        {
+          "px": 0.375,
+          "count": 168,
+          "errorPx": 0.371481844373492,
+          "loss": 0.030687666576034833,
+          "verified": false
+        },
+        {
+          "px": 0.1875,
+          "count": 246,
+          "errorPx": 0.18690332053715253,
+          "loss": 0.019761230608132063,
+          "verified": false
+        },
+        {
+          "px": 0.09375,
+          "count": 407,
+          "errorPx": 0.09357259781294296,
+          "loss": 0.009172741859483913,
+          "verified": false
+        },
+        {
+          "px": 0.046875,
+          "count": 629,
+          "errorPx": 0.046862488264183086,
+          "loss": 0.0035411881164724157,
+          "verified": false
+        },
+        {
+          "px": 0.0234375,
+          "count": 913,
+          "errorPx": 0.023263610738411822,
+          "loss": 0.0010165855313173378,
+          "verified": true
+        }
+      ],
+      "uniform": {
+        "count": 913,
+        "errorPx": 0.3995715587233933,
+        "loss": 0.014373871201645572,
+        "verified": false
+      },
+      "chosen": 5
+    },
+    {
+      "line": "South Kaibab",
+      "width": 360,
+      "height": 768,
+      "original": 1706,
+      "meters": 10455.254173369585,
+      "trials": [
+        {
+          "px": 0.75,
+          "count": 202,
+          "errorPx": 0.7320772012246054,
+          "loss": 0.025331633858960312,
+          "verified": false
+        },
+        {
+          "px": 0.375,
+          "count": 311,
+          "errorPx": 0.3736582098140572,
+          "loss": 0.014754429090521048,
+          "verified": false
+        },
+        {
+          "px": 0.1875,
+          "count": 495,
+          "errorPx": 0.18572115787152854,
+          "loss": 0.0064416483689139215,
+          "verified": false
+        },
+        {
+          "px": 0.09375,
+          "count": 757,
+          "errorPx": 0.09284041488885811,
+          "loss": 0.00200348420256502,
+          "verified": true
+        }
+      ],
+      "uniform": {
+        "count": 757,
+        "errorPx": 1.0633281051600276,
+        "loss": 0.01735033374722028,
+        "verified": false
+      },
+      "chosen": 3
+    },
+    {
+      "line": "South Kaibab",
+      "width": 360,
+      "height": 900,
+      "original": 1706,
+      "meters": 10455.254173369585,
+      "trials": [
+        {
+          "px": 0.75,
+          "count": 221,
+          "errorPx": 0.7363125402777041,
+          "loss": 0.022380005555283966,
+          "verified": false
+        },
+        {
+          "px": 0.375,
+          "count": 360,
+          "errorPx": 0.37490428702193895,
+          "loss": 0.011906534437806204,
+          "verified": false
+        },
+        {
+          "px": 0.1875,
+          "count": 548,
+          "errorPx": 0.18745311899798617,
+          "loss": 0.005090441251438982,
+          "verified": false
+        },
+        {
+          "px": 0.09375,
+          "count": 830,
+          "errorPx": 0.09329199468196031,
+          "loss": 0.0014504344856384188,
+          "verified": true
+        }
+      ],
+      "uniform": {
+        "count": 830,
+        "errorPx": 1.2807371972931187,
+        "loss": 0.016851562339517012,
+        "verified": false
+      },
+      "chosen": 3
+    },
+    {
+      "line": "South Kaibab",
+      "width": 840,
+      "height": 365,
+      "original": 1706,
+      "meters": 10455.254173369585,
+      "trials": [
+        {
+          "px": 0.75,
+          "count": 107,
+          "errorPx": 0.7418366557445548,
+          "loss": 0.06711680252714136,
+          "verified": false
+        },
+        {
+          "px": 0.375,
+          "count": 165,
+          "errorPx": 0.3746962887752014,
+          "loss": 0.03107422874124166,
+          "verified": false
+        },
+        {
+          "px": 0.1875,
+          "count": 246,
+          "errorPx": 0.18559361054163248,
+          "loss": 0.019761230608132063,
+          "verified": false
+        },
+        {
+          "px": 0.09375,
+          "count": 403,
+          "errorPx": 0.0934517430204274,
+          "loss": 0.00932300681560283,
+          "verified": false
+        },
+        {
+          "px": 0.046875,
+          "count": 627,
+          "errorPx": 0.04684741600397226,
+          "loss": 0.0035783440703360814,
+          "verified": false
+        },
+        {
+          "px": 0.0234375,
+          "count": 911,
+          "errorPx": 0.023372428841622626,
+          "loss": 0.0010230128788957238,
+          "verified": true
+        }
+      ],
+      "uniform": {
+        "count": 911,
+        "errorPx": 0.3967715931428913,
+        "loss": 0.014122111299454843,
+        "verified": false
+      },
+      "chosen": 5
+    },
+    {
+      "line": "South Kaibab",
+      "width": 840,
+      "height": 768,
+      "original": 1706,
+      "meters": 10455.254173369585,
+      "trials": [
+        {
+          "px": 0.75,
+          "count": 182,
+          "errorPx": 0.7441706637915491,
+          "loss": 0.028585760030674146,
+          "verified": false
+        },
+        {
+          "px": 0.375,
+          "count": 283,
+          "errorPx": 0.37265831769113833,
+          "loss": 0.016433553356820396,
+          "verified": false
+        },
+        {
+          "px": 0.1875,
+          "count": 458,
+          "errorPx": 0.18710682901070919,
+          "loss": 0.007564868116886947,
+          "verified": false
+        },
+        {
+          "px": 0.09375,
+          "count": 707,
+          "errorPx": 0.0934956248832254,
+          "loss": 0.002553532988938567,
+          "verified": false
+        },
+        {
+          "px": 0.046875,
+          "count": 1000,
+          "errorPx": 0.046771330128220566,
+          "loss": 0.0006587327833641465,
+          "verified": true
+        }
+      ],
+      "uniform": {
+        "count": 1000,
+        "errorPx": 0.8333426933479139,
+        "loss": 0.01147915420751977,
+        "verified": false
+      },
+      "chosen": 4
+    },
+    {
+      "line": "South Kaibab",
+      "width": 840,
+      "height": 900,
+      "original": 1706,
+      "meters": 10455.254173369585,
+      "trials": [
+        {
+          "px": 0.75,
+          "count": 210,
+          "errorPx": 0.7485543215394682,
+          "loss": 0.02405502812346849,
+          "verified": false
+        },
+        {
+          "px": 0.375,
+          "count": 329,
+          "errorPx": 0.374591477654953,
+          "loss": 0.013653584389396678,
+          "verified": false
+        },
+        {
+          "px": 0.1875,
+          "count": 520,
+          "errorPx": 0.187157496163452,
+          "loss": 0.005686434410624441,
+          "verified": false
+        },
+        {
+          "px": 0.09375,
+          "count": 792,
+          "errorPx": 0.09368370418072502,
+          "loss": 0.0017338319995017226,
+          "verified": true
+        }
+      ],
+      "uniform": {
+        "count": 792,
+        "errorPx": 1.9291935334952273,
+        "loss": 0.017315833671560532,
+        "verified": false
+      },
+      "chosen": 3
+    },
+    {
+      "line": "South Kaibab",
+      "width": 1366,
+      "height": 365,
+      "original": 1706,
+      "meters": 10455.254173369585,
+      "trials": [
+        {
+          "px": 0.75,
+          "count": 107,
+          "errorPx": 0.7418366557445548,
+          "loss": 0.06711680252714136,
+          "verified": false
+        },
+        {
+          "px": 0.375,
+          "count": 165,
+          "errorPx": 0.3746962887752014,
+          "loss": 0.03107422874124166,
+          "verified": false
+        },
+        {
+          "px": 0.1875,
+          "count": 246,
+          "errorPx": 0.18559361054163248,
+          "loss": 0.019761230608132063,
+          "verified": false
+        },
+        {
+          "px": 0.09375,
+          "count": 403,
+          "errorPx": 0.0934517430204274,
+          "loss": 0.00932300681560283,
+          "verified": false
+        },
+        {
+          "px": 0.046875,
+          "count": 627,
+          "errorPx": 0.04684741600397226,
+          "loss": 0.0035783440703360814,
+          "verified": false
+        },
+        {
+          "px": 0.0234375,
+          "count": 911,
+          "errorPx": 0.023372428841622626,
+          "loss": 0.0010230128788957238,
+          "verified": true
+        }
+      ],
+      "uniform": {
+        "count": 911,
+        "errorPx": 0.3967715931428913,
+        "loss": 0.014122111299454843,
+        "verified": false
+      },
+      "chosen": 5
+    },
+    {
+      "line": "South Kaibab",
+      "width": 1366,
+      "height": 768,
+      "original": 1706,
+      "meters": 10455.254173369585,
+      "trials": [
+        {
+          "px": 0.75,
+          "count": 182,
+          "errorPx": 0.7441706637915491,
+          "loss": 0.028585760030674146,
+          "verified": false
+        },
+        {
+          "px": 0.375,
+          "count": 283,
+          "errorPx": 0.37265831769113833,
+          "loss": 0.016433553356820396,
+          "verified": false
+        },
+        {
+          "px": 0.1875,
+          "count": 458,
+          "errorPx": 0.18710682901070919,
+          "loss": 0.007564868116886947,
+          "verified": false
+        },
+        {
+          "px": 0.09375,
+          "count": 707,
+          "errorPx": 0.0934956248832254,
+          "loss": 0.002553532988938567,
+          "verified": false
+        },
+        {
+          "px": 0.046875,
+          "count": 1000,
+          "errorPx": 0.046771330128220566,
+          "loss": 0.0006587327833641465,
+          "verified": true
+        }
+      ],
+      "uniform": {
+        "count": 1000,
+        "errorPx": 0.8333426933479139,
+        "loss": 0.01147915420751977,
+        "verified": false
+      },
+      "chosen": 4
+    },
+    {
+      "line": "South Kaibab",
+      "width": 1366,
+      "height": 900,
+      "original": 1706,
+      "meters": 10455.254173369585,
+      "trials": [
+        {
+          "px": 0.75,
+          "count": 210,
+          "errorPx": 0.7485543215394682,
+          "loss": 0.02405502812346849,
+          "verified": false
+        },
+        {
+          "px": 0.375,
+          "count": 329,
+          "errorPx": 0.374591477654953,
+          "loss": 0.013653584389396678,
+          "verified": false
+        },
+        {
+          "px": 0.1875,
+          "count": 520,
+          "errorPx": 0.187157496163452,
+          "loss": 0.005686434410624441,
+          "verified": false
+        },
+        {
+          "px": 0.09375,
+          "count": 792,
+          "errorPx": 0.09368370418072502,
+          "loss": 0.0017338319995017226,
+          "verified": true
+        }
+      ],
+      "uniform": {
+        "count": 792,
+        "errorPx": 1.9291935334952273,
+        "loss": 0.017315833671560532,
+        "verified": false
+      },
+      "chosen": 3
+    },
+    {
+      "line": "Plateau Point",
+      "width": 360,
+      "height": 365,
+      "original": 292,
+      "meters": 2335.2075906309115,
+      "trials": [
+        {
+          "px": 0.75,
+          "count": 42,
+          "errorPx": 0.7442828505312268,
+          "loss": 0.021740227889865293,
+          "verified": false
+        },
+        {
+          "px": 0.375,
+          "count": 76,
+          "errorPx": 0.3716696178730528,
+          "loss": 0.00901103730277475,
+          "verified": false
+        },
+        {
+          "px": 0.1875,
+          "count": 117,
+          "errorPx": 0.18190506933491318,
+          "loss": 0.0038060667223457356,
+          "verified": false
+        },
+        {
+          "px": 0.09375,
+          "count": 174,
+          "errorPx": 0.09145129744511346,
+          "loss": 0.0010173977239082976,
+          "verified": true
+        }
+      ],
+      "uniform": {
+        "count": 174,
+        "errorPx": 0.30897177733469366,
+        "loss": 0.006059754108085791,
+        "verified": false
+      },
+      "chosen": 3
+    },
+    {
+      "line": "Plateau Point",
+      "width": 360,
+      "height": 768,
+      "original": 292,
+      "meters": 2335.2075906309115,
+      "trials": [
+        {
+          "px": 0.75,
+          "count": 69,
+          "errorPx": 0.7148221363151838,
+          "loss": 0.011223318619787759,
+          "verified": false
+        },
+        {
+          "px": 0.375,
+          "count": 102,
+          "errorPx": 0.37380182026175324,
+          "loss": 0.0052186758072675365,
+          "verified": false
+        },
+        {
+          "px": 0.1875,
+          "count": 155,
+          "errorPx": 0.1855794603798364,
+          "loss": 0.0016616201502326344,
+          "verified": true
+        }
+      ],
+      "uniform": {
+        "count": 155,
+        "errorPx": 0.5241204612267276,
+        "loss": 0.007335215983995225,
+        "verified": false
+      },
+      "chosen": 2
+    },
+    {
+      "line": "Plateau Point",
+      "width": 360,
+      "height": 900,
+      "original": 292,
+      "meters": 2335.2075906309115,
+      "trials": [
+        {
+          "px": 0.75,
+          "count": 69,
+          "errorPx": 0.7148221363151838,
+          "loss": 0.011223318619787759,
+          "verified": false
+        },
+        {
+          "px": 0.375,
+          "count": 102,
+          "errorPx": 0.37380182026175324,
+          "loss": 0.0052186758072675365,
+          "verified": false
+        },
+        {
+          "px": 0.1875,
+          "count": 155,
+          "errorPx": 0.1855794603798364,
+          "loss": 0.0016616201502326344,
+          "verified": true
+        }
+      ],
+      "uniform": {
+        "count": 155,
+        "errorPx": 0.5241204612267276,
+        "loss": 0.007335215983995225,
+        "verified": false
+      },
+      "chosen": 2
+    },
+    {
+      "line": "Plateau Point",
+      "width": 840,
+      "height": 365,
+      "original": 292,
+      "meters": 2335.2075906309115,
+      "trials": [
+        {
+          "px": 0.75,
+          "count": 42,
+          "errorPx": 0.7390673482810078,
+          "loss": 0.021740227889865293,
+          "verified": false
+        },
+        {
+          "px": 0.375,
+          "count": 76,
+          "errorPx": 0.3690651729003232,
+          "loss": 0.00901103730277475,
+          "verified": false
+        },
+        {
+          "px": 0.1875,
+          "count": 116,
+          "errorPx": 0.18697180658368837,
+          "loss": 0.003881275505950188,
+          "verified": false
+        },
+        {
+          "px": 0.09375,
+          "count": 173,
+          "errorPx": 0.09357801547477561,
+          "loss": 0.0010346395177674994,
+          "verified": true
+        }
+      ],
+      "uniform": {
+        "count": 173,
+        "errorPx": 0.3216375986766006,
+        "loss": 0.006578169511555099,
+        "verified": false
+      },
+      "chosen": 3
+    },
+    {
+      "line": "Plateau Point",
+      "width": 840,
+      "height": 768,
+      "original": 292,
+      "meters": 2335.2075906309115,
+      "trials": [
+        {
+          "px": 0.75,
+          "count": 83,
+          "errorPx": 0.7290710063370102,
+          "loss": 0.007875907552990613,
+          "verified": false
+        },
+        {
+          "px": 0.375,
+          "count": 126,
+          "errorPx": 0.37452830268457427,
+          "loss": 0.002892464943523909,
+          "verified": false
+        },
+        {
+          "px": 0.1875,
+          "count": 185,
+          "errorPx": 0.1834045808556288,
+          "loss": 0.0008480225078282277,
+          "verified": true
+        }
+      ],
+      "uniform": {
+        "count": 185,
+        "errorPx": 0.7448556595614162,
+        "loss": 0.004471338870714048,
+        "verified": false
+      },
+      "chosen": 2
+    },
+    {
+      "line": "Plateau Point",
+      "width": 840,
+      "height": 900,
+      "original": 292,
+      "meters": 2335.2075906309115,
+      "trials": [
+        {
+          "px": 0.75,
+          "count": 93,
+          "errorPx": 0.7420599953411597,
+          "loss": 0.006191685789781354,
+          "verified": false
+        },
+        {
+          "px": 0.375,
+          "count": 143,
+          "errorPx": 0.36588292333383027,
+          "loss": 0.0021039622202487784,
+          "verified": true
+        }
+      ],
+      "uniform": {
+        "count": 143,
+        "errorPx": 1.0277399109207215,
+        "loss": 0.008164318537634996,
+        "verified": false
+      },
+      "chosen": 1
+    },
+    {
+      "line": "Plateau Point",
+      "width": 1366,
+      "height": 365,
+      "original": 292,
+      "meters": 2335.2075906309115,
+      "trials": [
+        {
+          "px": 0.75,
+          "count": 42,
+          "errorPx": 0.7390673482810078,
+          "loss": 0.021740227889865293,
+          "verified": false
+        },
+        {
+          "px": 0.375,
+          "count": 76,
+          "errorPx": 0.3690651729003232,
+          "loss": 0.00901103730277475,
+          "verified": false
+        },
+        {
+          "px": 0.1875,
+          "count": 116,
+          "errorPx": 0.18697180658368837,
+          "loss": 0.003881275505950188,
+          "verified": false
+        },
+        {
+          "px": 0.09375,
+          "count": 173,
+          "errorPx": 0.09357801547477561,
+          "loss": 0.0010346395177674994,
+          "verified": true
+        }
+      ],
+      "uniform": {
+        "count": 173,
+        "errorPx": 0.3216375986766006,
+        "loss": 0.006578169511555099,
+        "verified": false
+      },
+      "chosen": 3
+    },
+    {
+      "line": "Plateau Point",
+      "width": 1366,
+      "height": 768,
+      "original": 292,
+      "meters": 2335.2075906309115,
+      "trials": [
+        {
+          "px": 0.75,
+          "count": 83,
+          "errorPx": 0.7290710063370102,
+          "loss": 0.007875907552990613,
+          "verified": false
+        },
+        {
+          "px": 0.375,
+          "count": 126,
+          "errorPx": 0.37452830268457427,
+          "loss": 0.002892464943523909,
+          "verified": false
+        },
+        {
+          "px": 0.1875,
+          "count": 185,
+          "errorPx": 0.1834045808556288,
+          "loss": 0.0008480225078282277,
+          "verified": true
+        }
+      ],
+      "uniform": {
+        "count": 185,
+        "errorPx": 0.7448556595614162,
+        "loss": 0.004471338870714048,
+        "verified": false
+      },
+      "chosen": 2
+    },
+    {
+      "line": "Plateau Point",
+      "width": 1366,
+      "height": 900,
+      "original": 292,
+      "meters": 2335.2075906309115,
+      "trials": [
+        {
+          "px": 0.75,
+          "count": 93,
+          "errorPx": 0.7420599953411597,
+          "loss": 0.006191685789781354,
+          "verified": false
+        },
+        {
+          "px": 0.375,
+          "count": 143,
+          "errorPx": 0.36588292333383027,
+          "loss": 0.0021039622202487784,
+          "verified": true
+        }
+      ],
+      "uniform": {
+        "count": 143,
+        "errorPx": 1.0277399109207215,
+        "loss": 0.008164318537634996,
+        "verified": false
+      },
+      "chosen": 1
+    },
+    {
+      "line": "River",
+      "width": 360,
+      "height": 365,
+      "original": 876,
+      "meters": 2930.465381674989,
+      "trials": [
+        {
+          "px": 0.75,
+          "count": 73,
+          "errorPx": 0.737857587073445,
+          "loss": 0.04406898817413196,
+          "verified": false
+        },
+        {
+          "px": 0.375,
+          "count": 122,
+          "errorPx": 0.36858289240509756,
+          "loss": 0.02292841181081884,
+          "verified": false
+        },
+        {
+          "px": 0.1875,
+          "count": 188,
+          "errorPx": 0.18638091509176358,
+          "loss": 0.012865655476180238,
+          "verified": false
+        },
+        {
+          "px": 0.09375,
+          "count": 286,
+          "errorPx": 0.09299494479201074,
+          "loss": 0.005609459882561008,
+          "verified": false
+        },
+        {
+          "px": 0.046875,
+          "count": 425,
+          "errorPx": 0.04685923615343161,
+          "loss": 0.0017437644136506503,
+          "verified": true
+        }
+      ],
+      "uniform": {
+        "count": 425,
+        "errorPx": 0.22299029363762282,
+        "loss": 0.007959251308573556,
+        "verified": false
+      },
+      "chosen": 4
+    },
+    {
+      "line": "River",
+      "width": 360,
+      "height": 768,
+      "original": 876,
+      "meters": 2930.465381674989,
+      "trials": [
+        {
+          "px": 0.75,
+          "count": 73,
+          "errorPx": 0.737857587073445,
+          "loss": 0.04406898817413196,
+          "verified": false
+        },
+        {
+          "px": 0.375,
+          "count": 122,
+          "errorPx": 0.36858289240509756,
+          "loss": 0.02292841181081884,
+          "verified": false
+        },
+        {
+          "px": 0.1875,
+          "count": 188,
+          "errorPx": 0.18638091509176358,
+          "loss": 0.012865655476180238,
+          "verified": false
+        },
+        {
+          "px": 0.09375,
+          "count": 286,
+          "errorPx": 0.09299494479201074,
+          "loss": 0.005609459882561008,
+          "verified": false
+        },
+        {
+          "px": 0.046875,
+          "count": 425,
+          "errorPx": 0.04685923615343161,
+          "loss": 0.0017437644136506503,
+          "verified": true
+        }
+      ],
+      "uniform": {
+        "count": 425,
+        "errorPx": 0.22299029363762282,
+        "loss": 0.007959251308573556,
+        "verified": false
+      },
+      "chosen": 4
+    },
+    {
+      "line": "River",
+      "width": 360,
+      "height": 900,
+      "original": 876,
+      "meters": 2930.465381674989,
+      "trials": [
+        {
+          "px": 0.75,
+          "count": 73,
+          "errorPx": 0.737857587073445,
+          "loss": 0.04406898817413196,
+          "verified": false
+        },
+        {
+          "px": 0.375,
+          "count": 122,
+          "errorPx": 0.36858289240509756,
+          "loss": 0.02292841181081884,
+          "verified": false
+        },
+        {
+          "px": 0.1875,
+          "count": 188,
+          "errorPx": 0.18638091509176358,
+          "loss": 0.012865655476180238,
+          "verified": false
+        },
+        {
+          "px": 0.09375,
+          "count": 286,
+          "errorPx": 0.09299494479201074,
+          "loss": 0.005609459882561008,
+          "verified": false
+        },
+        {
+          "px": 0.046875,
+          "count": 425,
+          "errorPx": 0.04685923615343161,
+          "loss": 0.0017437644136506503,
+          "verified": true
+        }
+      ],
+      "uniform": {
+        "count": 425,
+        "errorPx": 0.22299029363762282,
+        "loss": 0.007959251308573556,
+        "verified": false
+      },
+      "chosen": 4
+    },
+    {
+      "line": "River",
+      "width": 840,
+      "height": 365,
+      "original": 876,
+      "meters": 2930.465381674989,
+      "trials": [
+        {
+          "px": 0.75,
+          "count": 152,
+          "errorPx": 0.7386287811762603,
+          "loss": 0.017101915309444493,
+          "verified": false
+        },
+        {
+          "px": 0.375,
+          "count": 251,
+          "errorPx": 0.37490322656702985,
+          "loss": 0.007284438299752893,
+          "verified": false
+        },
+        {
+          "px": 0.1875,
+          "count": 359,
+          "errorPx": 0.18565388163763497,
+          "loss": 0.0029650988353635555,
+          "verified": false
+        },
+        {
+          "px": 0.09375,
+          "count": 525,
+          "errorPx": 0.0922748985879592,
+          "loss": 0.0007533948738127627,
+          "verified": true
+        }
+      ],
+      "uniform": {
+        "count": 525,
+        "errorPx": 0.6015385725638472,
+        "loss": 0.006260900224993704,
+        "verified": false
+      },
+      "chosen": 3
+    },
+    {
+      "line": "River",
+      "width": 840,
+      "height": 768,
+      "original": 876,
+      "meters": 2930.465381674989,
+      "trials": [
+        {
+          "px": 0.75,
+          "count": 142,
+          "errorPx": 0.7468654885720285,
+          "loss": 0.018299542751365805,
+          "verified": false
+        },
+        {
+          "px": 0.375,
+          "count": 234,
+          "errorPx": 0.37218493402515385,
+          "loss": 0.008616184467376553,
+          "verified": false
+        },
+        {
+          "px": 0.1875,
+          "count": 347,
+          "errorPx": 0.1860097157873347,
+          "loss": 0.003350298400926155,
+          "verified": false
+        },
+        {
+          "px": 0.09375,
+          "count": 496,
+          "errorPx": 0.09372955580882643,
+          "loss": 0.0009562924871707734,
+          "verified": true
+        }
+      ],
+      "uniform": {
+        "count": 496,
+        "errorPx": 0.38259020405061794,
+        "loss": 0.0065177081460504604,
+        "verified": false
+      },
+      "chosen": 3
+    },
+    {
+      "line": "River",
+      "width": 840,
+      "height": 900,
+      "original": 876,
+      "meters": 2930.465381674989,
+      "trials": [
+        {
+          "px": 0.75,
+          "count": 142,
+          "errorPx": 0.7468654885720285,
+          "loss": 0.018299542751365805,
+          "verified": false
+        },
+        {
+          "px": 0.375,
+          "count": 234,
+          "errorPx": 0.37218493402515385,
+          "loss": 0.008616184467376553,
+          "verified": false
+        },
+        {
+          "px": 0.1875,
+          "count": 347,
+          "errorPx": 0.1860097157873347,
+          "loss": 0.003350298400926155,
+          "verified": false
+        },
+        {
+          "px": 0.09375,
+          "count": 496,
+          "errorPx": 0.09372955580882643,
+          "loss": 0.0009562924871707734,
+          "verified": true
+        }
+      ],
+      "uniform": {
+        "count": 496,
+        "errorPx": 0.38259020405061794,
+        "loss": 0.0065177081460504604,
+        "verified": false
+      },
+      "chosen": 3
+    },
+    {
+      "line": "River",
+      "width": 1366,
+      "height": 365,
+      "original": 876,
+      "meters": 2930.465381674989,
+      "trials": [
+        {
+          "px": 0.75,
+          "count": 202,
+          "errorPx": 0.7374568897326521,
+          "loss": 0.011326705881003263,
+          "verified": false
+        },
+        {
+          "px": 0.375,
+          "count": 307,
+          "errorPx": 0.37423383116654757,
+          "loss": 0.004766929352113092,
+          "verified": false
+        },
+        {
+          "px": 0.1875,
+          "count": 452,
+          "errorPx": 0.18537279624914976,
+          "loss": 0.0014232670391617352,
+          "verified": true
+        }
+      ],
+      "uniform": {
+        "count": 452,
+        "errorPx": 0.7572545568755755,
+        "loss": 0.006562459063968462,
+        "verified": false
+      },
+      "chosen": 2
+    },
+    {
+      "line": "River",
+      "width": 1366,
+      "height": 768,
+      "original": 876,
+      "meters": 2930.465381674989,
+      "trials": [
+        {
+          "px": 0.75,
+          "count": 214,
+          "errorPx": 0.7394716406598738,
+          "loss": 0.010125701059689018,
+          "verified": false
+        },
+        {
+          "px": 0.375,
+          "count": 325,
+          "errorPx": 0.373446379195412,
+          "loss": 0.00406727076000879,
+          "verified": false
+        },
+        {
+          "px": 0.1875,
+          "count": 475,
+          "errorPx": 0.18658301859060442,
+          "loss": 0.0011911974929442737,
+          "verified": true
+        }
+      ],
+      "uniform": {
+        "count": 475,
+        "errorPx": 0.8349882606502474,
+        "loss": 0.006307317363727805,
+        "verified": false
+      },
+      "chosen": 2
+    },
+    {
+      "line": "River",
+      "width": 1366,
+      "height": 900,
+      "original": 876,
+      "meters": 2930.465381674989,
+      "trials": [
+        {
+          "px": 0.75,
+          "count": 214,
+          "errorPx": 0.7394716406598738,
+          "loss": 0.010125701059689018,
+          "verified": false
+        },
+        {
+          "px": 0.375,
+          "count": 325,
+          "errorPx": 0.373446379195412,
+          "loss": 0.00406727076000879,
+          "verified": false
+        },
+        {
+          "px": 0.1875,
+          "count": 475,
+          "errorPx": 0.18658301859060442,
+          "loss": 0.0011911974929442737,
+          "verified": true
+        }
+      ],
+      "uniform": {
+        "count": 475,
+        "errorPx": 0.8349882606502474,
+        "loss": 0.006307317363727805,
+        "verified": false
+      },
+      "chosen": 2
+    }
+  ]
+}
