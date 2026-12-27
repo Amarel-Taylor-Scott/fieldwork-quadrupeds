@@ -12,6 +12,15 @@ export function withTravel(s,p){
    travel:p,step:length,speed:length*(s.rate??p.rate),duty:p.duty});
 }
 
+// Monotone cubic in world space. A flat secant on either side of a
+// contact gives zero endpoint speed. Midair height cannot overshoot the
+// interval. Linear travel of the trunk therefore cannot drag a planted toe.
+export function smoothInterval(a,b,c,d,t){
+ const slope=(p,q)=>p*q>0?2*p*q/(p+q):0;
+ const dx=c-b;
+ return b+t*t*(3-2*t)*dx+t*(1-t)*((1-t)*slope(b-a,dx)-t*slope(dx,d-c));
+}
+
 export function signalAt(clip,time){
  const v=clamp(time*clip.fps,0,clip.frames.length-1);
  const t=Math.abs(v-Math.round(v))<=Number.EPSILON*Math.max(1,v)?Math.round(v):v;
@@ -21,6 +30,17 @@ export function signalAt(clip,time){
  const s={};
  for(const key of ['walk','energy','speed','step','phase','duty','distance','pitch','neck','bob','spine']){
    s[key]=lerp(a[key]??0,b[key]??0,q);
+ }
+ if(clip.support?.kind==='trail'){
+   if(clip.support.swing)s.swing=true;
+   if(clip.support.passage)s.passage=clip.support.passage;
+   if(clip.support.bearing){
+     s.bearing=clip.support.bearing;
+     s.seen=lerp(a.seen,b.seen,q);
+     s.drop=lerp(a.drop,b.drop,q);
+     s.ridge=lerp(a.ridge,b.ridge,q);
+   }
+   for(const name of ['turn','eyes','earTurn','prick'])s[name]=lerp(a[name]??0,b[name]??0,q);
  }
  if(clip.axial)s.axial=true;
  if(clip.arrival!=null)s.arrival=clip.arrival;
@@ -49,7 +69,14 @@ export function signalAt(clip,time){
    const progress=during?lerp(x.progress??0,y.progress??0,q):
      x.down?q===0?x.progress:lerp(0,y.progress??0,q):
            q===1?y.progress:lerp(x.progress??0,1,q);
-   return {offset:lerp(x.offset,y.offset,q),height:lerp(x.height,y.height,q),
+   let offset=lerp(x.offset,y.offset,q),height=lerp(x.height,y.height,q);
+   if(clip.support?.smooth&&q>0&&!(x.down&&y.down)){
+     const left=clip.frames[Math.max(0,lower-1)],right=clip.frames[Math.min(upper+1,clip.frames.length-1)];
+     const site=r=>r.distance-r.limbs[i].offset;
+     offset=s.distance-smoothInterval(site(left),site(a),site(b),site(right),q);
+     height=smoothInterval(left.limbs[i].height,x.height,y.height,right.limbs[i].height,q);
+   }
+   return {offset,height,
      down:during?x.down:(q===0?x.down:q===1&&y.down),progress,
      ...(x.pitch!=null?{pitch:lerp(x.pitch,y.pitch,q)}:{}),
      ...(x.bend!=null?{bend:lerp(x.bend,y.bend,q)}:{})};

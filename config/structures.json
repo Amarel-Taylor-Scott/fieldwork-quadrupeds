@@ -1,5 +1,6 @@
 {
  "sections":{
+   "compression":{"capacity":0.35,"share":0.98,"spread":3,"squeeze":[0.48,0.74]},
    "taper":{"start":0.044,"end":0.322,"cap":0.952,"fraction":0.966},
    "curvature":0.696,"smoothing":2,"neighbor":0.542,"keep":0.08,"passes":16,"reduce":0.7
  },

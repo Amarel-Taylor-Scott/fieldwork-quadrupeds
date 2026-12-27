@@ -56,8 +56,12 @@ export function save(study,curves,settings){
    const q=v=>v==null?'':v*(quantity.unit==='%'?100:1);
    list.push([row.frame,key,quantity.unit,q(row.observed[key]),...row.values.map(r=>q(r[key]))]);
  }
- const uri=URL.createObjectURL(new Blob([list.map(line=>line.join(',')).join('\r\n')+'\r\n'],{type:'text/csv;charset=utf-8'}));
+ download(list.map(line=>line.join(',')).join('\r\n')+'\r\n',sequence.species+'-'+targets[1].clip+'.csv');
+}
+
+export function download(body,filename){
+ const uri=URL.createObjectURL(new Blob([body],{type:'text/csv;charset=utf-8'}));
  const link=document.createElement('a');
- link.href=uri;link.download=sequence.species+'-'+targets[1].clip+'.csv';link.click();
+ link.href=uri;link.download=filename;link.click();
  setTimeout(()=>URL.revokeObjectURL(uri),0);
 }

@@ -49,13 +49,48 @@ export function projection(asset,graph,skin,rotation,mass,c,accel){
  };
 }
 
-// Finish only the small set of triangles left with near-zero signed area.
-// Drop out on healthy frames. Recheck neighbors after localized changes.
-export function residual(asset,graph,skin,norm,mass,c){
+// A face can have ample area at the start of a pass and still turn inside
+// out when a neighboring face pushes a shared corner. Keep the incident
+// triangles of every moved corner in the active set until convergence.
+export function residual(asset,graph,skin,norm,mass,c,tangentOnly=false){
  const {triangles:f}=asset,{area}=graph;
  const queue=new Uint32Array(area.length),a=vec(),b=vec(),d=vec(),u=vec(),v=vec(),w=vec(),m=vec();
- return ()=>{
-   let count=0,repair=false;
+ const queued=new Uint8Array(area.length),visited=new Uint8Array(mass.length);
+ const offsets=new Uint32Array(mass.length+1),faces=new Uint32Array(f.length);
+ for(const i of f)offsets[i+1]++;
+ for(let q=1;q<offsets.length;q++)offsets[q]+=offsets[q-1];
+ const cursor=offsets.slice();
+ for(let k=0;k<f.length;k++)faces[cursor[f[k]]++]=k-k%3;
+ let count=0;
+ function move(q,dir,gain){
+   const step=mass[q]*gain;
+   if(!step)return;
+   a.fromArray(skin,q*3).addScaledVector(dir,step).toArray(skin,q*3);
+   if(visited[q])return;
+   visited[q]=1;
+   for(let j=offsets[q];j<offsets[q+1];j++){
+     const k=faces[j];
+     if(queued[k/3])continue;
+     queued[k/3]=1;queue[count++]=k;
+   }
+ }
+ function flatten(v,q){
+   const j=q*3,x=norm[j],y=norm[j+1],z=norm[j+2];
+   const n=x*x+y*y+z*z;
+   if(!n)return;
+   const amount=(v.x*x+v.y*y+v.z*z)/n;
+   v.x-=amount*x;v.y-=amount*y;v.z-=amount*z;
+ }
+ function ratio(k){
+   const i=3*f[k],j=3*f[k+1],h=3*f[k+2];
+   a.fromArray(skin,i);b.fromArray(skin,j).sub(a);d.fromArray(skin,h).sub(a);
+   m.fromArray(norm,i).add(u.fromArray(norm,j)).add(v.fromArray(norm,h)).normalize();
+   return a.crossVectors(b,d).dot(m)/area[k/3];
+ }
+ return (buffer=skin)=>{
+   skin=buffer;
+   count=0;
+   let repair=false;
    for(let k=0;k<f.length;k+=3){
      const i=3*f[k],j=3*f[k+1],h=3*f[k+2];
      const x=norm[i]+norm[j]+norm[h],y=norm[i+1]+norm[j+1]+norm[h+1],z=norm[i+2]+norm[j+2]+norm[h+2];
@@ -67,6 +102,8 @@ export function residual(asset,graph,skin,norm,mass,c){
      queue[count++]=k;
    }
    if(!repair)return 0;
+   queued.fill(0);visited.fill(0);
+   for(let j=0;j<count;j++)queued[queue[j]/3]=1;
    for(let pass=0;pass<c.residualPasses;pass++){
      let lowest=1;
      for(let t=0;t<count;t++){
@@ -77,13 +114,18 @@ export function residual(asset,graph,skin,norm,mass,c){
        if(current>=c.target*target)continue;
        lowest=Math.min(lowest,current/target);
        v.crossVectors(d,m);w.crossVectors(m,b);u.addVectors(v,w).negate();
+       if(tangentOnly){flatten(u,i);flatten(v,j);flatten(w,h)}
        const denom=u.lengthSq()*mass[i]+v.lengthSq()*mass[j]+w.lengthSq()*mass[h];
        if(!denom)continue;
        const gain=c.correction*(c.target*target-current)/denom;
-       for(const [q,dir] of [[i,u],[j,v],[h,w]])
-         a.fromArray(skin,q*3).addScaledVector(dir,mass[q]*gain).toArray(skin,q*3);
+       move(i,u,gain);move(j,v,gain);move(h,w,gain);
      }
-     if(lowest>=c.repairBelow)return pass+1;
+     // The final correction can disturb an earlier face in this sweep.
+     if(lowest>=c.repairBelow){
+       let t=0;
+       while(t<count&&ratio(queue[t])>=c.repairBelow)t++;
+       if(t===count)return pass+1;
+     }
    }
    return c.residualPasses;
  };

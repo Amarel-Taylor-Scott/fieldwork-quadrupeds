@@ -274,6 +274,7 @@ def walks(settings):
 
 
 def export(research=False):
+    from . import footsteps
     settings=configure('replay','tracking','dynamics','profiles','strides','footfalls')[1]
     recordings,model=demonstrations(settings)
     actions=[]
@@ -284,7 +285,7 @@ def export(research=False):
             support.solve(clip,settings,'activity')
     for clip in recordings:
         support.solve(clip,settings,'capture')
-    return rounded(dict(clips=stride(settings)+actions+recordings+walks(settings)+crossings(settings)+timed(settings),summary=summary),settings['replay']['digits'])
+    return rounded(dict(clips=stride(settings)+actions+recordings+walks(settings)+crossings(settings)+timed(settings)+footsteps.clips(),summary=summary),settings['replay']['digits'])
 
 
 if __name__=='__main__':

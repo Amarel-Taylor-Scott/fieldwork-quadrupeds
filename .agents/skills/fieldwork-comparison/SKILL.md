@@ -17,6 +17,12 @@ Start from the Fieldwork root. [Five swings](../../../docs/five-swings.md) conta
 6. Run `npm test`, `npm run audit:projection` and `npm run audit:replay`. Check the lens for cropping and scale changes. Inspect the supporting toe through a stance and compare neighboring frames. Keep the lost measures and worse variants in the report.
 7. Render a public example with `python3 -m tools.plates dist/my-comparison.mp4 --reel`. For an optional local video, keep the export inside `FIELDWORK_DATA`. Use a fresh output name. Inspect the decoded movie at each cut and verify the sample times against the matching local file.
 
+## Check a fold
+
+Use [Following prints](../../../docs/snow-walk.md) for a walk with partial occlusions. `tools/freeze-trail.mjs` checks a preserved same-shot fit. Compare the print gap separately from the location of each foot and compare horizontal travel separately from height. Report which inputs came from the target footage. Test a return from a pause as well as a steady stride.
+
+For an elbow or wrist change, run `npm run audit:passage`, repeat with `staticPose` and with subdivision, then run `npm run audit:layers`. A positive area on one face does not rule out a distant face passing through it. Record the attachment mask, mesh resolution, clock and first failing frame. Keep the images and geometry from the failed model locally. For a long capture use `python3 -m tools.plates dist/prints.mp4 --snow --work dist/frames`. Keep both output and cache in the private data directory when a recording is present.
+
 ## Report
 
 Return the study link, sample count by quantity, errors in degrees or fractions of body length, paired changes, any timing uncertainty and the training boundary. Distinguish position from angle, contact from visibility, and frame count from number of animals. Share only the permitted original rendering, measurements and source links.

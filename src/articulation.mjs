@@ -14,14 +14,34 @@ const sumSq=(a,b)=>a*a+b*b;
 
 // Solve a bilateral hinge from two lengths and a pole. The pose controller
 // lowers the proximal anchor first. No bone is scaled to reach the ground.
-function hinge(a,b,upper,lower,sign,rock=0){
+function hinge(a,b,upper,lower,sign,rock=0,twist=0){
  const dir=line(a,b),d=dir.length();
  const e=dir.multiplyScalar(1/Math.max(d,Number.EPSILON));
  const x=(upper*upper-lower*lower+d*d)/(2*d);
  const h=Math.sqrt(Math.max(0,upper*upper-x*x));
  const tangent=Z.clone().addScaledVector(e,-e.z).normalize();
  if(rock)tangent.lerp(vec(0,e.z,-e.y).normalize(),rock).normalize();
+ if(twist)tangent.applyAxisAngle(e,twist);
  return a.clone().addScaledVector(e,x).addScaledVector(tangent,h*sign);
+}
+
+// A sliding shoulder and rotating metapodial share the last portion of
+// reach. Constrain rotation by the available distance to the wrist. The
+// cap on correction leaves extreme poses to the whole-body support solve.
+export function extendLimb(hip,foot,yaw,distal,reach,limb,rule){
+ const y=hip.y-foot.y,z=hip.z-foot.z,x=hip.x-foot.x;
+ const arm=Math.hypot(y,z);
+ if(arm<=Number.EPSILON)return yaw;
+ const toward=Math.atan2(z,y);
+ const cos=(arm*arm+x*x+distal*distal-(reach-limb.reserve)**2)/(2*distal*arm);
+ // Smooth the distance to the zero-width cone. The full-body solve
+ // retains the strict reach limit where a straight limb is insufficient.
+ const slack=1-cos;
+ const angle=Math.acos(clamp(1-(slack+Math.hypot(slack,rule.edge))/2,-1,1));
+ const delta=Math.atan2(Math.sin(yaw-toward),Math.cos(yaw-toward));
+ const error=Math.abs(delta)-angle;
+ const correction=Math.min(limb.angle,Math.max(0,error)*ramp(0,rule.fade,error));
+ return yaw-Math.sign(delta)*correction;
 }
 
 function restraint(points,k,side,c){
@@ -153,6 +173,15 @@ export function articulation(s,asset,settings){
      const [upper,lower,metapodial]=bendLinks(link,settings);
      const hip=mapPoint(restHip,spineMap(restHip.z));
      hip.z+=(fore?c.scapula:c.pelvis)*phase.dz;
+     const rule=p.signal?.support==='trail'?settings.mechanics.extension:null;
+     const limb=rule?.[link.name];
+     if(limb){
+       const arc=Math.tanh(phase.dz/limb.arc);
+       hip.z+=limb.glide*arc;
+       hip.y-=limb.sink*arc*arc;
+       const sweep=p.signal.passage?.clearance;
+       if(sweep&&fore&&phase.dz>0)hip.z-=sweep.shoulder*phase.fold*arc;
+     }
      const posture=p.posture;
      const neutral=posture?.stance[link.name];
      if(neutral)hip.z+=neutral.shoulder*posture.free;
@@ -201,7 +230,28 @@ export function articulation(s,asset,settings){
        yaw+=a*clamp(delta,-cfg.turn,cfg.turn)*cfg.blend;
        guidedHock={y,z,cfg,a};
      }
+     const recovery=p.signal?.passage&&fore&&!phase.loaded?settings.mechanics.recovery:null;
+     let tuck=0;
+     if(recovery){
+       const q=phase.swing,c=recovery;
+       tuck=ramp(c.enter,c.fold,q)*ramp(c.land,c.reach,q);
+       // Flex through the carpus as the digits point back. The heel and
+       // toes keep their measured path while the wrist travels ahead.
+       const opening=c.open*ramp(...c.unfold,toward);
+       yaw=lerp(yaw,opening-c.tuck,tuck*ramp(c.from,c.to,-phase.ankle));
+     }
+     if(limb)yaw=extendLimb(hip,foot,yaw,metapodial,upper+lower-c.safety,limb,rule);
      const wrist=foot.clone().addScaledVector(vec(0,Math.cos(yaw),Math.sin(yaw)),metapodial);
+     if(tuck>0){
+       // Let the scapula slide up when the forearm would press through
+       // the upper arm. The law of cosines gives the required vertical
+       // span once lateral and forward wrist travel have been accounted for.
+       const c=recovery;
+       const span2=sumSq(upper,lower)-2*upper*lower*Math.cos(c.elbow);
+       const rise=Math.sqrt(Math.max(0,span2-sumSq(hip.z-wrist.z,hip.x-wrist.x)))-(hip.y-wrist.y);
+       const lift=clamp((rise+Math.hypot(rise,c.ease))/2,0,c.lift);
+       hip.y+=lift*tuck;
+     }
      if(guided&&!phase.loaded){
        const {limits:l,curves,gain,back,driver,tail,span}=p.guide;
        const q=phase.swing,w=ramp(0,l.blend,q)*ramp(1,1-l.blend,q)*p.weight;
@@ -250,7 +300,16 @@ export function articulation(s,asset,settings){
      }
      const horizontal=1-(hip.y-wrist.y)/Math.max(nearest,Number.EPSILON);
      const plane=ramp(anatomical.limitStart,anatomical.limitEnd,horizontal);
-     const elbow=hinge(hip,wrist,upper,lower,fore?1:-1,Math.max(plane,fore&&p.rise?ramp(0,balance.elbow,p.rise):0));
+     const clearance=p.signal?.passage?.clearance;
+     let twist=0;
+     if(clearance){
+       // Turn the plane of flexion about the shoulder–wrist or hip–hock
+       // line. This leaves both endpoints and both shaft lengths fixed.
+       const pair=links[fore?id+2:id-2];
+       const gap=Math.abs(link.foot.z-pair.foot.z)/s.pads.length;
+       twist=link.side*(fore?clearance.medial:clearance.lateral)*ramp(clearance.far,clearance.near,gap);
+     }
+     const elbow=hinge(hip,wrist,upper,lower,fore?1:-1,Math.max(plane,fore&&p.rise?ramp(0,balance.elbow,p.rise):0),twist);
      const chain=link.chain=[hip,elbow,wrist,foot];
      curveLinks(link);
      const key='limb'+id;
@@ -343,6 +402,16 @@ export function articulation(s,asset,settings){
        const residual=(pitch-pathAt(tailShape.tangent,t)-p.energy*.224*(1-t))*shape.residual;
        pitch=lerp(pitch,-Math.atan(slope*Math.cos(yaw))+residual,p.weight*shape.flex);
      }
+     const bearing=p.signal?.bearing;
+     if(bearing){
+       // Earlier brush samples set two tangents. Keep each link length
+       // intact and let the distal brush ease up toward its free tip.
+       const [a,b]=bearing.brush;
+       const tangent=lerp(a,b,ramp(0,bearing.extension,t));
+       const limit=lerp(tangent,bearing.tip,ramp(...bearing.taper,t));
+       const wave=pitch-pathAt(tailShape.tangent,t)-p.energy*.224*(1-t);
+       pitch=lerp(pitch,limit+wave*bearing.sway,bearing.brushBlend);
+     }
      const radius=lerp(tailShape.rootWidth,tailShape.tipWidth,t)+tailShape.fullness*Math.sin(Math.PI*Math.pow(t,tailShape.peak));
      const room=center.y+center.z*Math.tan(p.slope)-radius-s.hair.tail*.47-c.tailClearance;
      if(Math.cos(pitch)>0&&pitch<.4)pitch=Math.max(pitch,-Math.atan2(Math.max(0,room),.26)-p.slope*.85);
@@ -359,8 +428,39 @@ export function articulation(s,asset,settings){
    const state=temporal(s,settings,time,mode,{...input,profile:asset.id});
    pose.state=state;
    back(state,0);
+   const bearing=state.signal?.bearing;
+   if(bearing){
+     const origin=vec(...s.tail.base);
+     origin.applyMatrix4(spineMap(origin.z));
+     // Yield toward the measured height only where the posture can
+     // compress. Raising the body can pull an extended paw off its site.
+     const yieldBy=clamp(origin.y-state.signal.ridge,0,bearing.lower)*bearing.supportGain;
+     if(yieldBy>0){state.bob-=yieldBy;back(state,0)}
+   }
    if(state.rise)cervical(state);
    legs(state);cervical(state);extension(state);
+   if(bearing&&state.signal.seen>0){
+     // Distribute the observed nose height error between the articulated
+     // neck and the skull. Tail-relative distances cancel camera pan.
+     const tip=vec(...s.nose.center);
+     const nose=()=>tip.clone().add(headRest).applyMatrix4(drive.head);
+     const current=tail[0].y-nose().y;
+     const goal=lerp(current,state.signal.drop,state.signal.seen*bearing.tracking);
+     state.face.pitch=lerp(state.face.pitch,bearing.skull,state.signal.seen*bearing.skullGain);
+     const initial=state.face.dip;
+     cervical(state);
+     for(let k=0;k<bearing.passes;k++){
+       const muzzle=nose();
+       const reach=collar[0].z-pose.head.z+(pose.head.z-muzzle.z)*bearing.bendShare;
+       if(reach<=Number.EPSILON)break;
+       const applied=state.face.dip-initial;
+       const difference=tail[0].y-muzzle.y-goal;
+       const delta=clamp(applied+difference/reach,-bearing.angle,bearing.angle)-applied;
+       state.face.dip+=delta;
+       state.face.pitch+=bearing.bendShare*delta;
+       cervical(state);
+     }
+   }
    const track=state.signal?.paw;
    if(track&&state.quick&&!state.slope&&!state.controls.plant&&!links[track.driver.leg].phase.loaded){
      const aim=target(track);

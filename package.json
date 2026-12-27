@@ -1,6 +1,6 @@
 {
   "name": "fieldwork-quadrupeds",
-  "version": "4.1.0",
+  "version": "4.2.0",
   "description": "A layered quadruped rig, motion studies and Three.js viewer",
   "license": "MIT",
   "private": true,
@@ -18,6 +18,9 @@
     "audit:face": "node tools/audit-face.mjs --refined",
     "audit:framing": "node tools/audit-framing.mjs",
     "audit:projection": "node tools/audit-projection.mjs",
+    "audit:snow": "node tools/audit-trail.mjs",
+    "audit:layers": "node tools/audit-layers.mjs sighted",
+    "audit:passage": "node tools/audit-passage.mjs sighted '{\"proximal\":true,\"within\":true,\"sections\":true}'",
     "audit:contact": "node tools/audit-object.mjs",
     "build": "python3 -m tools.bundle"
   }

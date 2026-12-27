@@ -1,7 +1,7 @@
 // Audit the same projections and matched camera controls used in the comparison.
 import {readFile} from 'node:fs/promises';
 import {localLibrary} from './local.mjs';
-import {comparisonCamera,planDetail,aimDetail} from '../src/detail.mjs';
+import {comparisonCamera,orientCamera,planDetail,aimDetail} from '../src/detail.mjs';
 import {projected,setup} from '../src/score.mjs';
 import {register} from '../src/registration.mjs';
 
@@ -23,6 +23,7 @@ try{
    const animal=actors.get(key);
    for(const [i,variant] of sequence.variants.entries()){
      const study=setup(data,clips,id,i);
+     orientCamera(cam,lib.settings,v,study.c);
      const records=new Map(study.c.marks.map(m=>[m.frame,m]));
      animal.poseAt(...study.input(study.start,0));
      cam.update(animal,0,true);

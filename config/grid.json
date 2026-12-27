@@ -160,6 +160,13 @@
     }
   ],
   "bounds": {
+    "trail.pawTrack.longest": [3,20,"frames"],
+    "trail.pawTrack.phase": [0.05,0.35,"cycle fraction"],
+    "trail.pawTrack.votes": [2,4,"distinct swings"],
+    "trail.pawTrack.motion.acceleration": [1.0,1.5,"ratio to the fitted arc"],
+    "trail.pawTrack.motion.cap": [0.0,0.36,"rig length"],
+    "trail.pawTrack.motion.edge": [0.05,0.5,"cycle fraction"],
+    "trail.pawTrack.motion.overshoot": [0.0,0.05,"rig length"],
     "material.mesh.pitch": [
       0.009,
       0.024,

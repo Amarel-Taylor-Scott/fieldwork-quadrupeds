@@ -1,0 +1,5621 @@
+{
+  "source": "6f971d24b8dabc95c301eff4cf636b2e45d60fbb76c691aa97b0891548d2ce2e",
+  "first": 2,
+  "last": 148,
+  "fitEnd": 56,
+  "reviewStart": 93,
+  "trail": {
+    "baseline": "separate",
+    "comparisons": {
+      "trace": {
+        "early": {
+          "unit": "px",
+          "ids": [
+            1,
+            2,
+            3,
+            5
+          ],
+          "observed": 5.40061750000001,
+          "observedAbsolute": 5.40061750000001,
+          "lowerAbsolute": 6.864542250000028,
+          "front": {
+            "count": 35,
+            "results": [
+              {
+                "meanAbsolute": 3.6168051438505535,
+                "meanSigned": -0.6437905259111208,
+                "peak": 8.549653711705218
+              },
+              {
+                "meanAbsolute": 2.3415413179354947,
+                "meanSigned": -0.741040605981524,
+                "peak": 7.983927375931671
+              }
+            ]
+          },
+          "hind": {
+            "count": 40,
+            "results": [
+              {
+                "meanAbsolute": 15.289850879391926,
+                "meanSigned": 15.289850879391926,
+                "peak": 32.16200229203855
+              },
+              {
+                "meanAbsolute": 3.426441237301984,
+                "meanSigned": -1.5919184922509402,
+                "peak": 10.879312991389043
+              }
+            ]
+          },
+          "both": {
+            "count": 75,
+            "results": [
+              {
+                "meanAbsolute": 9.842429536139285,
+                "meanSigned": 7.854151556917171,
+                "peak": 32.16200229203855
+              },
+              {
+                "meanAbsolute": 2.920154608264289,
+                "meanSigned": -1.1948421453252127,
+                "peak": 10.879312991389043
+              }
+            ]
+          },
+          "gap": {
+            "count": 4,
+            "results": [
+              {
+                "meanAbsolute": 14.466977940413898,
+                "meanSigned": 14.466977940413898,
+                "peak": 20.851405097585484
+              },
+              {
+                "meanAbsolute": 1.6991527069462222,
+                "meanSigned": -0.5851695153634182,
+                "peak": 4.279224947630951
+              }
+            ]
+          },
+          "alternate": {
+            "count": 4,
+            "results": [
+              {
+                "meanAbsolute": 14.515427977378607,
+                "meanSigned": 14.515427977378607,
+                "peak": 20.73185259692923
+              },
+              {
+                "meanAbsolute": 1.8084588037651486,
+                "meanSigned": -0.5584154450619678,
+                "peak": 4.444329001358938
+              }
+            ]
+          }
+        },
+        "transition": {
+          "unit": "px",
+          "ids": [
+            6,
+            7,
+            8
+          ],
+          "observed": 2.7257174999999734,
+          "observedAbsolute": 2.7257174999999734,
+          "lowerAbsolute": 3.035560499999974,
+          "front": {
+            "count": 33,
+            "results": [
+              {
+                "meanAbsolute": 7.918285208107418,
+                "meanSigned": 1.5509015432235518,
+                "peak": 15.126211704299067
+              },
+              {
+                "meanAbsolute": 2.164587393171056,
+                "meanSigned": -0.9070363174598972,
+                "peak": 7.88250999598381
+              }
+            ]
+          },
+          "hind": {
+            "count": 50,
+            "results": [
+              {
+                "meanAbsolute": 4.995520487126239,
+                "meanSigned": -0.27940901185877237,
+                "peak": 19.443397721085375
+              },
+              {
+                "meanAbsolute": 4.0278551655464385,
+                "meanSigned": 2.164261615241062,
+                "peak": 10.827753074248903
+              }
+            ]
+          },
+          "both": {
+            "count": 83,
+            "results": [
+              {
+                "meanAbsolute": 6.15758356896213,
+                "meanSigned": 0.4483048232944409,
+                "peak": 19.443397721085375
+              },
+              {
+                "meanAbsolute": 3.2870378584574316,
+                "meanSigned": 0.943143160070801,
+                "peak": 10.827753074248903
+              }
+            ]
+          },
+          "gap": {
+            "count": 3,
+            "results": [
+              {
+                "meanAbsolute": 6.215372472483485,
+                "meanSigned": -6.005366951109977,
+                "peak": 9.208763115611987
+              },
+              {
+                "meanAbsolute": 3.5526448463607117,
+                "meanSigned": 1.665911844654526,
+                "peak": 5.175192658681453
+              }
+            ]
+          },
+          "alternate": {
+            "count": 3,
+            "results": [
+              {
+                "meanAbsolute": 6.226764480867625,
+                "meanSigned": -6.220643443229203,
+                "peak": 9.587523116196621
+              },
+              {
+                "meanAbsolute": 3.5368948447199577,
+                "meanSigned": 1.4136844038379575,
+                "peak": 4.796432658096819
+              }
+            ]
+          }
+        },
+        "later": {
+          "unit": "px",
+          "ids": [
+            9,
+            10,
+            11,
+            12,
+            13
+          ],
+          "observed": 3.9668709999998555,
+          "observedAbsolute": 3.9668709999998555,
+          "lowerAbsolute": 4.2751559999999245,
+          "front": {
+            "count": 46,
+            "results": [
+              {
+                "meanAbsolute": 8.346764246109402,
+                "meanSigned": -5.870171521115338,
+                "peak": 17.44768640077018
+              },
+              {
+                "meanAbsolute": 2.3001079375033333,
+                "meanSigned": -1.2273525189371106,
+                "peak": 11.420974703650472
+              }
+            ]
+          },
+          "hind": {
+            "count": 36,
+            "results": [
+              {
+                "meanAbsolute": 9.488117161263808,
+                "meanSigned": 1.7619582656441,
+                "peak": 19.902261766482525
+              },
+              {
+                "meanAbsolute": 3.2440607359593767,
+                "meanSigned": 0.49016531185764556,
+                "peak": 8.427276053167589
+              }
+            ]
+          },
+          "both": {
+            "count": 82,
+            "results": [
+              {
+                "meanAbsolute": 8.847846013738165,
+                "meanSigned": -2.5194803952209504,
+                "peak": 19.902261766482525
+              },
+              {
+                "meanAbsolute": 2.714526239264523,
+                "meanSigned": -0.47332030053941276,
+                "peak": 11.420974703650472
+              }
+            ]
+          },
+          "gap": {
+            "count": 5,
+            "results": [
+              {
+                "meanAbsolute": 11.120734330715049,
+                "meanSigned": 7.204751639024062,
+                "peak": 19.392422716216515
+              },
+              {
+                "meanAbsolute": 2.7249223324775356,
+                "meanSigned": 1.2256866616804019,
+                "peak": 6.256411628797878
+              }
+            ]
+          },
+          "alternate": {
+            "count": 5,
+            "results": [
+              {
+                "meanAbsolute": 11.142850706493254,
+                "meanSigned": 7.240501614802406,
+                "peak": 19.45717250799248
+              },
+              {
+                "meanAbsolute": 2.744205801959379,
+                "meanSigned": 1.240854001747539,
+                "peak": 6.216156152002213
+              }
+            ]
+          }
+        }
+      },
+      "snow": {
+        "early": {
+          "unit": "px",
+          "ids": [
+            1,
+            2,
+            3,
+            5
+          ],
+          "observed": 5.40061750000001,
+          "observedAbsolute": 5.40061750000001,
+          "lowerAbsolute": 6.864542250000028,
+          "front": {
+            "count": 35,
+            "results": [
+              {
+                "meanAbsolute": 3.6168051438505535,
+                "meanSigned": -0.6437905259111208,
+                "peak": 8.549653711705218
+              },
+              {
+                "meanAbsolute": 6.951867649078579,
+                "meanSigned": 6.393480632621228,
+                "peak": 16.961965662655075
+              }
+            ]
+          },
+          "hind": {
+            "count": 40,
+            "results": [
+              {
+                "meanAbsolute": 15.289850879391926,
+                "meanSigned": 15.289850879391926,
+                "peak": 32.16200229203855
+              },
+              {
+                "meanAbsolute": 6.8859480824902635,
+                "meanSigned": 6.262906935111586,
+                "peak": 17.504710685951522
+              }
+            ]
+          },
+          "both": {
+            "count": 75,
+            "results": [
+              {
+                "meanAbsolute": 9.842429536139285,
+                "meanSigned": 7.854151556917171,
+                "peak": 32.16200229203855
+              },
+              {
+                "meanAbsolute": 6.916710546898144,
+                "meanSigned": 6.323841327282752,
+                "peak": 17.504710685951522
+              }
+            ]
+          },
+          "gap": {
+            "count": 4,
+            "results": [
+              {
+                "meanAbsolute": 14.466977940413898,
+                "meanSigned": 14.466977940413898,
+                "peak": 20.851405097585484
+              },
+              {
+                "meanAbsolute": 1.598539403610289,
+                "meanSigned": -0.5103043967380927,
+                "peak": 3.8783104794667906
+              }
+            ]
+          },
+          "alternate": {
+            "count": 4,
+            "results": [
+              {
+                "meanAbsolute": 14.515427977378607,
+                "meanSigned": 14.515427977378607,
+                "peak": 20.73185259692923
+              },
+              {
+                "meanAbsolute": 1.6931379964286037,
+                "meanSigned": -0.4754820583767838,
+                "peak": 3.9978629820111564
+              }
+            ]
+          }
+        },
+        "transition": {
+          "unit": "px",
+          "ids": [
+            6,
+            7,
+            8
+          ],
+          "observed": 2.7257174999999734,
+          "observedAbsolute": 2.7257174999999734,
+          "lowerAbsolute": 3.035560499999974,
+          "front": {
+            "count": 33,
+            "results": [
+              {
+                "meanAbsolute": 7.918285208107418,
+                "meanSigned": 1.5509015432235518,
+                "peak": 15.126211704299067
+              },
+              {
+                "meanAbsolute": 7.980434551021913,
+                "meanSigned": -2.9071745442819292,
+                "peak": 21.221200676038052
+              }
+            ]
+          },
+          "hind": {
+            "count": 50,
+            "results": [
+              {
+                "meanAbsolute": 4.995520487126239,
+                "meanSigned": -0.27940901185877237,
+                "peak": 19.443397721085375
+              },
+              {
+                "meanAbsolute": 7.83400804084012,
+                "meanSigned": 4.534583942558008,
+                "peak": 13.055067034129024
+              }
+            ]
+          },
+          "both": {
+            "count": 83,
+            "results": [
+              {
+                "meanAbsolute": 6.15758356896213,
+                "meanSigned": 0.4483048232944409,
+                "peak": 19.443397721085375
+              },
+              {
+                "meanAbsolute": 7.892225809948544,
+                "meanSigned": 1.5758124959830935,
+                "peak": 21.221200676038052
+              }
+            ]
+          },
+          "gap": {
+            "count": 3,
+            "results": [
+              {
+                "meanAbsolute": 6.215372472483485,
+                "meanSigned": -6.005366951109977,
+                "peak": 9.208763115611987
+              },
+              {
+                "meanAbsolute": 3.805294374742933,
+                "meanSigned": 2.176470522982413,
+                "peak": 5.611673707060163
+              }
+            ]
+          },
+          "alternate": {
+            "count": 3,
+            "results": [
+              {
+                "meanAbsolute": 6.226764480867625,
+                "meanSigned": -6.220643443229203,
+                "peak": 9.587523116196621
+              },
+              {
+                "meanAbsolute": 3.784970961865838,
+                "meanSigned": 1.9407904254463422,
+                "peak": 5.232913706475415
+              }
+            ]
+          }
+        },
+        "later": {
+          "unit": "px",
+          "ids": [
+            9,
+            10,
+            11,
+            12,
+            13
+          ],
+          "observed": 3.9668709999998555,
+          "observedAbsolute": 3.9668709999998555,
+          "lowerAbsolute": 4.2751559999999245,
+          "front": {
+            "count": 46,
+            "results": [
+              {
+                "meanAbsolute": 8.346764246109402,
+                "meanSigned": -5.870171521115338,
+                "peak": 17.44768640077018
+              },
+              {
+                "meanAbsolute": 7.3862514994529365,
+                "meanSigned": -3.0488579214989473,
+                "peak": 16.640553213559542
+              }
+            ]
+          },
+          "hind": {
+            "count": 36,
+            "results": [
+              {
+                "meanAbsolute": 9.488117161263808,
+                "meanSigned": 1.7619582656441,
+                "peak": 19.902261766482525
+              },
+              {
+                "meanAbsolute": 6.107606562865966,
+                "meanSigned": -1.189606943829037,
+                "peak": 15.910126176862832
+              }
+            ]
+          },
+          "both": {
+            "count": 82,
+            "results": [
+              {
+                "meanAbsolute": 8.847846013738165,
+                "meanSigned": -2.5194803952209504,
+                "peak": 19.902261766482525
+              },
+              {
+                "meanAbsolute": 6.824895185829388,
+                "meanSigned": -2.232601394717036,
+                "peak": 16.640553213559542
+              }
+            ]
+          },
+          "gap": {
+            "count": 5,
+            "results": [
+              {
+                "meanAbsolute": 11.120734330715049,
+                "meanSigned": 7.204751639024062,
+                "peak": 19.392422716216515
+              },
+              {
+                "meanAbsolute": 2.7227084500553245,
+                "meanSigned": 2.176663535696389,
+                "peak": 6.785716238236091
+              }
+            ]
+          },
+          "alternate": {
+            "count": 5,
+            "results": [
+              {
+                "meanAbsolute": 11.142850706493254,
+                "meanSigned": 7.240501614802406,
+                "peak": 19.45717250799248
+              },
+              {
+                "meanAbsolute": 2.772251795542661,
+                "meanSigned": 2.21614964309033,
+                "peak": 6.819800238236667
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "flight": {
+    "baseline": "trace",
+    "comparisons": {
+      "sighted": {
+        "unit": "px",
+        "splits": {
+          "early": {
+            "fore": {
+              "swings": 5,
+              "forward": {
+                "count": 31,
+                "closer": 26,
+                "farther": 5,
+                "tied": 0,
+                "results": [
+                  {
+                    "meanAbsolute": 9.670865760749546,
+                    "meanSigned": 6.056593281736386,
+                    "peak": 26.831673432582512
+                  },
+                  {
+                    "meanAbsolute": 3.582348347560209,
+                    "meanSigned": 1.6906194454671133,
+                    "peak": 8.905768339063684
+                  }
+                ]
+              },
+              "up": {
+                "count": 31,
+                "closer": 18,
+                "farther": 13,
+                "tied": 0,
+                "results": [
+                  {
+                    "meanAbsolute": 2.448534567200638,
+                    "meanSigned": -1.1661574073160728,
+                    "peak": 7.694319700789136
+                  },
+                  {
+                    "meanAbsolute": 2.414454431085412,
+                    "meanSigned": -1.1798808172819302,
+                    "peak": 7.6908032845642955
+                  }
+                ]
+              }
+            },
+            "hind": {
+              "swings": 5,
+              "forward": {
+                "count": 28,
+                "closer": 26,
+                "farther": 2,
+                "tied": 0,
+                "results": [
+                  {
+                    "meanAbsolute": 12.641067065240746,
+                    "meanSigned": 11.08283357667109,
+                    "peak": 31.704877689984777
+                  },
+                  {
+                    "meanAbsolute": 1.8837098675772421,
+                    "meanSigned": 0.7229681104331256,
+                    "peak": 5.511697462728297
+                  }
+                ]
+              },
+              "up": {
+                "count": 28,
+                "closer": 17,
+                "farther": 11,
+                "tied": 0,
+                "results": [
+                  {
+                    "meanAbsolute": 1.9655995171854628,
+                    "meanSigned": 1.5542263334504285,
+                    "peak": 5.5023269666255095
+                  },
+                  {
+                    "meanAbsolute": 1.4456798580166292,
+                    "meanSigned": -0.36809258657556654,
+                    "peak": 3.9318092203740234
+                  }
+                ]
+              }
+            }
+          },
+          "later": {
+            "fore": {
+              "swings": 6,
+              "forward": {
+                "count": 36,
+                "closer": 29,
+                "farther": 7,
+                "tied": 0,
+                "results": [
+                  {
+                    "meanAbsolute": 13.581999947514053,
+                    "meanSigned": 8.227493779696616,
+                    "peak": 76.23445572480477
+                  },
+                  {
+                    "meanAbsolute": 5.065373690897417,
+                    "meanSigned": 0.09712134315604068,
+                    "peak": 15.871688280522976
+                  }
+                ]
+              },
+              "up": {
+                "count": 36,
+                "closer": 23,
+                "farther": 13,
+                "tied": 0,
+                "results": [
+                  {
+                    "meanAbsolute": 3.209726771853115,
+                    "meanSigned": 1.4737309651449264,
+                    "peak": 8.90790599254699
+                  },
+                  {
+                    "meanAbsolute": 2.5386737093090197,
+                    "meanSigned": 0.9785124473990623,
+                    "peak": 8.255256694865725
+                  }
+                ]
+              }
+            },
+            "hind": {
+              "swings": 6,
+              "forward": {
+                "count": 41,
+                "closer": 38,
+                "farther": 3,
+                "tied": 0,
+                "results": [
+                  {
+                    "meanAbsolute": 32.00889964946116,
+                    "meanSigned": 31.32867687874486,
+                    "peak": 77.93177851609461
+                  },
+                  {
+                    "meanAbsolute": 3.7562917671169274,
+                    "meanSigned": 1.1951749950705997,
+                    "peak": 11.664239801798802
+                  }
+                ]
+              },
+              "up": {
+                "count": 41,
+                "closer": 29,
+                "farther": 12,
+                "tied": 0,
+                "results": [
+                  {
+                    "meanAbsolute": 4.239462990798652,
+                    "meanSigned": 3.928817385702461,
+                    "peak": 13.213453098917189
+                  },
+                  {
+                    "meanAbsolute": 1.7837125998333674,
+                    "meanSigned": 0.47072916692860367,
+                    "peak": 5.1944402902233
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "swings": [
+          {
+            "phase": "early",
+            "part": "hind",
+            "previous": 5,
+            "next": 12,
+            "forward": {
+              "count": 5,
+              "closer": 5,
+              "farther": 0,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 11.26663176297464,
+                  "meanSigned": 11.26663176297464,
+                  "peak": 15.113365462920205
+                },
+                {
+                  "meanAbsolute": 2.2342700981744037,
+                  "meanSigned": 0.8080777561372143,
+                  "peak": 5.511697462728297
+                }
+              ]
+            },
+            "up": {
+              "count": 5,
+              "closer": 4,
+              "farther": 1,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 2.058246362114038,
+                  "meanSigned": 1.7805848829591109,
+                  "peak": 3.0172102585933187
+                },
+                {
+                  "meanAbsolute": 1.3752965965265598,
+                  "meanSigned": -0.008171646664547439,
+                  "peak": 1.9099066613183748
+                }
+              ]
+            }
+          },
+          {
+            "phase": "early",
+            "part": "fore",
+            "previous": 9,
+            "next": 17,
+            "forward": {
+              "count": 7,
+              "closer": 5,
+              "farther": 2,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 13.560437526220904,
+                  "meanSigned": 11.725538494302068,
+                  "peak": 26.831673432582512
+                },
+                {
+                  "meanAbsolute": 5.273081854945711,
+                  "meanSigned": 3.0385853858309466,
+                  "peak": 8.905768339063684
+                }
+              ]
+            },
+            "up": {
+              "count": 7,
+              "closer": 5,
+              "farther": 2,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 1.3025827506447512,
+                  "meanSigned": 0.4343040799028809,
+                  "peak": 3.1361036497983434
+                },
+                {
+                  "meanAbsolute": 1.1420393078713678,
+                  "meanSigned": 0.43261712385242257,
+                  "peak": 2.592008016227531
+                }
+              ]
+            }
+          },
+          {
+            "phase": "early",
+            "part": "otherHind",
+            "previous": 12,
+            "next": 19,
+            "forward": {
+              "count": 5,
+              "closer": 4,
+              "farther": 1,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 17.424312301302475,
+                  "meanSigned": 16.929043031842795,
+                  "peak": 31.704877689984777
+                },
+                {
+                  "meanAbsolute": 2.3179294677684554,
+                  "meanSigned": 1.454846623062384,
+                  "peak": 5.365036930924111
+                }
+              ]
+            },
+            "up": {
+              "count": 5,
+              "closer": 2,
+              "farther": 3,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 1.3907753245566088,
+                  "meanSigned": -0.11198125187453352,
+                  "peak": 2.8440157510042847
+                },
+                {
+                  "meanAbsolute": 1.9019242662639388,
+                  "meanSigned": -1.9019242662639388,
+                  "peak": 3.9318092203740234
+                }
+              ]
+            }
+          },
+          {
+            "phase": "early",
+            "part": "otherFore",
+            "previous": 17,
+            "next": 24,
+            "forward": {
+              "count": 6,
+              "closer": 6,
+              "farther": 0,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 11.829584705882086,
+                  "meanSigned": 11.298819831022854,
+                  "peak": 22.016777120367532
+                },
+                {
+                  "meanAbsolute": 3.1473627162937974,
+                  "meanSigned": 2.689132930788899,
+                  "peak": 5.49429145421104
+                }
+              ]
+            },
+            "up": {
+              "count": 6,
+              "closer": 4,
+              "farther": 2,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 3.548266731809831,
+                  "meanSigned": -2.947302427623,
+                  "peak": 6.2052708468385855
+                },
+                {
+                  "meanAbsolute": 3.2725266943287266,
+                  "meanSigned": -2.904647059717989,
+                  "peak": 6.214850337565511
+                }
+              ]
+            }
+          },
+          {
+            "phase": "early",
+            "part": "hind",
+            "previous": 20,
+            "next": 27,
+            "forward": {
+              "count": 5,
+              "closer": 5,
+              "farther": 0,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 13.790910923345757,
+                  "meanSigned": 12.67024753743213,
+                  "peak": 26.98334549203137
+                },
+                {
+                  "meanAbsolute": 1.7252723365905418,
+                  "meanSigned": -0.04195116262039829,
+                  "peak": 2.609915990678439
+                }
+              ]
+            },
+            "up": {
+              "count": 5,
+              "closer": 4,
+              "farther": 1,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 2.4289809966866875,
+                  "meanSigned": 2.4289809966866875,
+                  "peak": 5.5023269666255095
+                },
+                {
+                  "meanAbsolute": 1.3207229660003743,
+                  "meanSigned": 0.6292781065702033,
+                  "peak": 1.874652280773341
+                }
+              ]
+            }
+          },
+          {
+            "phase": "early",
+            "part": "fore",
+            "previous": 25,
+            "next": 32,
+            "forward": {
+              "count": 6,
+              "closer": 6,
+              "farther": 0,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 8.033877918329567,
+                  "meanSigned": 4.2046402961993605,
+                  "peak": 12.321865848799268
+                },
+                {
+                  "meanAbsolute": 3.0051329483041247,
+                  "meanSigned": 0.34150449235016334,
+                  "peak": 7.9908853678618845
+                }
+              ]
+            },
+            "up": {
+              "count": 6,
+              "closer": 1,
+              "farther": 5,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 1.6077007612123817,
+                  "meanSigned": -0.17215217967299182,
+                  "peak": 4.502942179255416
+                },
+                {
+                  "meanAbsolute": 2.0056921814001303,
+                  "meanSigned": -0.12980888256942258,
+                  "peak": 4.499551799454404
+                }
+              ]
+            }
+          },
+          {
+            "phase": "early",
+            "part": "otherHind",
+            "previous": 27,
+            "next": 36,
+            "forward": {
+              "count": 6,
+              "closer": 5,
+              "farther": 1,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 9.727520177398436,
+                  "meanSigned": 8.300107965859963,
+                  "peak": 18.116442596070716
+                },
+                {
+                  "meanAbsolute": 1.2953310626078627,
+                  "meanSigned": 0.460847309072957,
+                  "peak": 2.024700360375694
+                }
+              ]
+            },
+            "up": {
+              "count": 6,
+              "closer": 2,
+              "farther": 4,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 1.094163961485304,
+                  "meanSigned": 0.9876410319819889,
+                  "peak": 1.769578949841649
+                },
+                {
+                  "meanAbsolute": 1.3764819872515492,
+                  "meanSigned": -1.1058780598490472,
+                  "peak": 3.075988616934419
+                }
+              ]
+            }
+          },
+          {
+            "phase": "early",
+            "part": "otherFore",
+            "previous": 33,
+            "next": 42,
+            "forward": {
+              "count": 7,
+              "closer": 4,
+              "farther": 3,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 4.725982216468429,
+                  "meanSigned": -4.573187122918017,
+                  "peak": 13.09666791829346
+                },
+                {
+                  "meanAbsolute": 3.1972340474877723,
+                  "meanSigned": 0.8846539040486635,
+                  "peak": 7.309672137751576
+                }
+              ]
+            },
+            "up": {
+              "count": 7,
+              "closer": 4,
+              "farther": 3,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 2.170369737716933,
+                  "meanSigned": -0.36982073394015824,
+                  "peak": 3.1407075144006487
+                },
+                {
+                  "meanAbsolute": 2.1517850330691206,
+                  "meanSigned": -0.4041068631053231,
+                  "peak": 3.4102620926064375
+                }
+              ]
+            }
+          },
+          {
+            "phase": "early",
+            "part": "hind",
+            "previous": 35,
+            "next": 43,
+            "forward": {
+              "count": 7,
+              "closer": 7,
+              "farther": 0,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 11.882211689176557,
+                  "meanSigned": 8.02701152719756,
+                  "peak": 22.27158898753793
+                },
+                {
+                  "meanAbsolute": 1.9406472005497999,
+                  "meanSigned": 0.9104510221133965,
+                  "peak": 5.414686697823614
+                }
+              ]
+            },
+            "up": {
+              "count": 7,
+              "closer": 5,
+              "farther": 2,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 2.7259698993563504,
+                  "meanSigned": 2.443509715123391,
+                  "peak": 4.768068958664129
+                },
+                {
+                  "meanAbsolute": 1.318632136714566,
+                  "meanSigned": 0.39039499525283394,
+                  "peak": 2.257835814358306
+                }
+              ]
+            }
+          },
+          {
+            "phase": "early",
+            "part": "fore",
+            "previous": 41,
+            "next": 48,
+            "forward": {
+              "count": 5,
+              "closer": 5,
+              "farther": 0,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 10.522224927828116,
+                  "meanSigned": 8.93343427416128,
+                  "peak": 23.62285492332291
+                },
+                {
+                  "meanAbsolute": 2.969122693948912,
+                  "meanSigned": 1.3525406482977709,
+                  "peak": 8.346836462200578
+                }
+              ]
+            },
+            "up": {
+              "count": 5,
+              "closer": 4,
+              "farther": 1,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 4.131619841310945,
+                  "meanSigned": -3.577107080952274,
+                  "peak": 7.694319700789136
+                },
+                {
+                  "meanAbsolute": 4.024400744538238,
+                  "meanSigned": -3.7138283014490128,
+                  "peak": 7.6908032845642955
+                }
+              ]
+            }
+          },
+          {
+            "phase": "later",
+            "part": "otherFore",
+            "previous": 95,
+            "next": 103,
+            "forward": {
+              "count": 6,
+              "closer": 6,
+              "farther": 0,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 8.1871395654224,
+                  "meanSigned": 1.1545018596879446,
+                  "peak": 15.574735710572556
+                },
+                {
+                  "meanAbsolute": 4.181751510209615,
+                  "meanSigned": -1.0707475529439543,
+                  "peak": 7.665698837725266
+                }
+              ]
+            },
+            "up": {
+              "count": 6,
+              "closer": 4,
+              "farther": 2,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 3.1901808937814184,
+                  "meanSigned": 3.1901808937814184,
+                  "peak": 5.602301351559831
+                },
+                {
+                  "meanAbsolute": 3.1351379736615854,
+                  "meanSigned": 3.1351379736615854,
+                  "peak": 5.579920369107118
+                }
+              ]
+            }
+          },
+          {
+            "phase": "later",
+            "part": "hind",
+            "previous": 100,
+            "next": 107,
+            "forward": {
+              "count": 5,
+              "closer": 5,
+              "farther": 0,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 14.563517903579699,
+                  "meanSigned": 11.208063182931573,
+                  "peak": 28.5124105133967
+                },
+                {
+                  "meanAbsolute": 2.6969405168157694,
+                  "meanSigned": 2.457603865719579,
+                  "peak": 7.583195298244526
+                }
+              ]
+            },
+            "up": {
+              "count": 5,
+              "closer": 5,
+              "farther": 0,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 2.665267609740288,
+                  "meanSigned": 2.665267609740288,
+                  "peak": 5.741930933633589
+                },
+                {
+                  "meanAbsolute": 1.103932034801146,
+                  "meanSigned": 0.6595824407023818,
+                  "peak": 2.656824337558809
+                }
+              ]
+            }
+          },
+          {
+            "phase": "later",
+            "part": "fore",
+            "previous": 102,
+            "next": 112,
+            "forward": {
+              "count": 8,
+              "closer": 6,
+              "farther": 2,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 31.314065856557587,
+                  "meanSigned": 30.23674272150267,
+                  "peak": 76.23445572480477
+                },
+                {
+                  "meanAbsolute": 6.2720986933020635,
+                  "meanSigned": 0.7722246665999588,
+                  "peak": 13.839352712168688
+                }
+              ]
+            },
+            "up": {
+              "count": 8,
+              "closer": 8,
+              "farther": 0,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 5.4027278038552184,
+                  "meanSigned": 1.1730366890280066,
+                  "peak": 8.603936725584946
+                },
+                {
+                  "meanAbsolute": 2.39907714420147,
+                  "meanSigned": -0.9490300360060784,
+                  "peak": 5.076214693055564
+                }
+              ]
+            }
+          },
+          {
+            "phase": "later",
+            "part": "otherHind",
+            "previous": 104,
+            "next": 115,
+            "forward": {
+              "count": 7,
+              "closer": 6,
+              "farther": 1,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 39.44374997861553,
+                  "meanSigned": 39.44374997861553,
+                  "peak": 71.91272948942158
+                },
+                {
+                  "meanAbsolute": 3.90931472491758,
+                  "meanSigned": -2.5883031181944647,
+                  "peak": 11.393597906538183
+                }
+              ]
+            },
+            "up": {
+              "count": 7,
+              "closer": 5,
+              "farther": 2,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 7.636855988202684,
+                  "meanSigned": 7.636855988202684,
+                  "peak": 13.213453098917189
+                },
+                {
+                  "meanAbsolute": 2.520208380353789,
+                  "meanSigned": 2.520208380353789,
+                  "peak": 5.1944402902233
+                }
+              ]
+            }
+          },
+          {
+            "phase": "later",
+            "part": "otherFore",
+            "previous": 112,
+            "next": 121,
+            "forward": {
+              "count": 7,
+              "closer": 6,
+              "farther": 1,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 13.400202385177142,
+                  "meanSigned": 8.545650829660605,
+                  "peak": 27.020811141616672
+                },
+                {
+                  "meanAbsolute": 7.073280847295691,
+                  "meanSigned": 2.584984337460407,
+                  "peak": 15.871688280522976
+                }
+              ]
+            },
+            "up": {
+              "count": 7,
+              "closer": 3,
+              "farther": 4,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 3.3826769595650523,
+                  "meanSigned": 3.086494531265306,
+                  "peak": 8.90790599254699
+                },
+                {
+                  "meanAbsolute": 3.4381153087067586,
+                  "meanSigned": 2.9349930056741704,
+                  "peak": 8.255256694865725
+                }
+              ]
+            }
+          },
+          {
+            "phase": "later",
+            "part": "hind",
+            "previous": 114,
+            "next": 123,
+            "forward": {
+              "count": 7,
+              "closer": 6,
+              "farther": 1,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 23.196138256909553,
+                  "meanSigned": 23.196138256909553,
+                  "peak": 46.0182922793153
+                },
+                {
+                  "meanAbsolute": 3.3243572330089335,
+                  "meanSigned": 2.1224751349561806,
+                  "peak": 7.219920156580331
+                }
+              ]
+            },
+            "up": {
+              "count": 7,
+              "closer": 3,
+              "farther": 4,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 2.4766703884173,
+                  "meanSigned": 1.9166170192540615,
+                  "peak": 5.862473129721428
+                },
+                {
+                  "meanAbsolute": 1.942235553802371,
+                  "meanSigned": -0.6850041266473417,
+                  "peak": 4.286363362828376
+                }
+              ]
+            }
+          },
+          {
+            "phase": "later",
+            "part": "fore",
+            "previous": 121,
+            "next": 128,
+            "forward": {
+              "count": 6,
+              "closer": 4,
+              "farther": 2,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 5.0219635691968945,
+                  "meanSigned": -3.1083197482155795,
+                  "peak": 14.742811075168579
+                },
+                {
+                  "meanAbsolute": 3.3285373876674313,
+                  "meanSigned": -1.4341765569255112,
+                  "peak": 9.294646520912844
+                }
+              ]
+            },
+            "up": {
+              "count": 6,
+              "closer": 5,
+              "farther": 1,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 2.3588208129507344,
+                  "meanSigned": -1.5038512173704526,
+                  "peak": 5.304216774187372
+                },
+                {
+                  "meanAbsolute": 2.1051673767521213,
+                  "meanSigned": -1.465503527148905,
+                  "peak": 5.30047979422083
+                }
+              ]
+            }
+          },
+          {
+            "phase": "later",
+            "part": "otherHind",
+            "previous": 121,
+            "next": 130,
+            "forward": {
+              "count": 7,
+              "closer": 7,
+              "farther": 0,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 26.87594986015542,
+                  "meanSigned": 25.288541289280012,
+                  "peak": 49.70165203166225
+                },
+                {
+                  "meanAbsolute": 7.125768665695223,
+                  "meanSigned": 4.830983394402662,
+                  "peak": 11.664239801798802
+                }
+              ]
+            },
+            "up": {
+              "count": 7,
+              "closer": 6,
+              "farther": 1,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 3.2131259580549902,
+                  "meanSigned": 3.2131259580549902,
+                  "peak": 5.727223891501182
+                },
+                {
+                  "meanAbsolute": 1.6283965346397198,
+                  "meanSigned": 1.0324151559552934,
+                  "peak": 2.5184055080962735
+                }
+              ]
+            }
+          },
+          {
+            "phase": "later",
+            "part": "otherFore",
+            "previous": 128,
+            "next": 135,
+            "forward": {
+              "count": 4,
+              "closer": 4,
+              "farther": 0,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 8.630934608427319,
+                  "meanSigned": -0.08040384286493119,
+                  "peak": 17.101061531124774
+                },
+                {
+                  "meanAbsolute": 4.465710484395792,
+                  "meanSigned": -1.4775110646413179,
+                  "peak": 11.808657544851188
+                }
+              ]
+            },
+            "up": {
+              "count": 4,
+              "closer": 1,
+              "farther": 3,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 3.018339460763031,
+                  "meanSigned": 2.847654119394334,
+                  "peak": 5.4546153403136985
+                },
+                {
+                  "meanAbsolute": 3.041061251057082,
+                  "meanSigned": 2.8648704552476234,
+                  "peak": 5.656660357226621
+                }
+              ]
+            }
+          },
+          {
+            "phase": "later",
+            "part": "hind",
+            "previous": 129,
+            "next": 138,
+            "forward": {
+              "count": 7,
+              "closer": 6,
+              "farther": 1,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 32.01735715043282,
+                  "meanSigned": 32.01735715043282,
+                  "peak": 62.724665168972166
+                },
+                {
+                  "meanAbsolute": 3.6735337517138285,
+                  "meanSigned": 1.7737682814069937,
+                  "peak": 7.53520161476073
+                }
+              ]
+            },
+            "up": {
+              "count": 7,
+              "closer": 4,
+              "farther": 3,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 2.852389780561089,
+                  "meanSigned": 1.5929474627323592,
+                  "peak": 7.558756222253302
+                },
+                {
+                  "meanAbsolute": 1.8284665421761817,
+                  "meanSigned": -1.3470919456971437,
+                  "peak": 4.203287224350347
+                }
+              ]
+            }
+          },
+          {
+            "phase": "later",
+            "part": "fore",
+            "previous": 136,
+            "next": 143,
+            "forward": {
+              "count": 5,
+              "closer": 3,
+              "farther": 2,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 6.171939464076041,
+                  "meanSigned": 1.3041602384116175,
+                  "peak": 10.517701023281326
+                },
+                {
+                  "meanAbsolute": 3.947824413995037,
+                  "meanSigned": 0.0326539152754016,
+                  "peak": 7.209544379379318
+                }
+              ]
+            },
+            "up": {
+              "count": 5,
+              "closer": 2,
+              "farther": 3,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 0.6564469110940054,
+                  "meanSigned": 0.11119299561860799,
+                  "peak": 1.6142378276069882
+                },
+                {
+                  "meanAbsolute": 0.9053504227710137,
+                  "meanSigned": 0.15928977092581925,
+                  "peak": 1.2523684344572104
+                }
+              ]
+            }
+          },
+          {
+            "phase": "later",
+            "part": "otherHind",
+            "previous": 135,
+            "next": 147,
+            "forward": {
+              "count": 8,
+              "closer": 8,
+              "farther": 0,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 48.60186617340199,
+                  "meanSigned": 48.60186617340199,
+                  "peak": 77.93177851609461
+                },
+                {
+                  "meanAbsolute": 1.78655490504577,
+                  "meanSigned": -0.7822887973378638,
+                  "peak": 3.3107703032630598
+                }
+              ]
+            },
+            "up": {
+              "count": 8,
+              "closer": 6,
+              "farther": 2,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 5.904793720923848,
+                  "meanSigned": 5.904793720923848,
+                  "peak": 11.499589172578425
+                },
+                {
+                  "meanAbsolute": 1.522175917794738,
+                  "meanSigned": 0.6697864241010827,
+                  "peak": 3.3890373979925035
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "snowpath": {
+        "unit": "px",
+        "splits": {
+          "early": {
+            "fore": {
+              "swings": 5,
+              "forward": {
+                "count": 31,
+                "closer": 18,
+                "farther": 13,
+                "tied": 0,
+                "results": [
+                  {
+                    "meanAbsolute": 9.670865760749546,
+                    "meanSigned": 6.056593281736386,
+                    "peak": 26.831673432582512
+                  },
+                  {
+                    "meanAbsolute": 6.817416885983944,
+                    "meanSigned": -1.2297996797765764,
+                    "peak": 16.895931373945512
+                  }
+                ]
+              },
+              "up": {
+                "count": 31,
+                "closer": 18,
+                "farther": 13,
+                "tied": 0,
+                "results": [
+                  {
+                    "meanAbsolute": 2.448534567200638,
+                    "meanSigned": -1.1661574073160728,
+                    "peak": 7.694319700789136
+                  },
+                  {
+                    "meanAbsolute": 2.414454431085412,
+                    "meanSigned": -1.1798808172819302,
+                    "peak": 7.6908032845642955
+                  }
+                ]
+              }
+            },
+            "hind": {
+              "swings": 5,
+              "forward": {
+                "count": 28,
+                "closer": 21,
+                "farther": 7,
+                "tied": 0,
+                "results": [
+                  {
+                    "meanAbsolute": 12.641067065240746,
+                    "meanSigned": 11.08283357667109,
+                    "peak": 31.704877689984777
+                  },
+                  {
+                    "meanAbsolute": 6.089414053435577,
+                    "meanSigned": 2.7168885998200767,
+                    "peak": 20.07965848576107
+                  }
+                ]
+              },
+              "up": {
+                "count": 28,
+                "closer": 17,
+                "farther": 11,
+                "tied": 0,
+                "results": [
+                  {
+                    "meanAbsolute": 1.9655995171854628,
+                    "meanSigned": 1.5542263334504285,
+                    "peak": 5.5023269666255095
+                  },
+                  {
+                    "meanAbsolute": 1.4501783378773447,
+                    "meanSigned": -0.37328434141800415,
+                    "peak": 3.9318092203740234
+                  }
+                ]
+              }
+            }
+          },
+          "later": {
+            "fore": {
+              "swings": 6,
+              "forward": {
+                "count": 36,
+                "closer": 16,
+                "farther": 20,
+                "tied": 0,
+                "results": [
+                  {
+                    "meanAbsolute": 13.581999947514053,
+                    "meanSigned": 8.227493779696616,
+                    "peak": 76.23445572480477
+                  },
+                  {
+                    "meanAbsolute": 8.52422508621784,
+                    "meanSigned": -2.793154242884619,
+                    "peak": 21.71620175608173
+                  }
+                ]
+              },
+              "up": {
+                "count": 36,
+                "closer": 23,
+                "farther": 13,
+                "tied": 0,
+                "results": [
+                  {
+                    "meanAbsolute": 3.209726771853115,
+                    "meanSigned": 1.4737309651449264,
+                    "peak": 8.90790599254699
+                  },
+                  {
+                    "meanAbsolute": 2.5386737093090197,
+                    "meanSigned": 0.9785124473990623,
+                    "peak": 8.255256694865725
+                  }
+                ]
+              }
+            },
+            "hind": {
+              "swings": 6,
+              "forward": {
+                "count": 41,
+                "closer": 36,
+                "farther": 5,
+                "tied": 0,
+                "results": [
+                  {
+                    "meanAbsolute": 32.00889964946116,
+                    "meanSigned": 31.32867687874486,
+                    "peak": 77.93177851609461
+                  },
+                  {
+                    "meanAbsolute": 8.454989144421292,
+                    "meanSigned": 4.687550127710799,
+                    "peak": 32.62906431071185
+                  }
+                ]
+              },
+              "up": {
+                "count": 41,
+                "closer": 29,
+                "farther": 12,
+                "tied": 0,
+                "results": [
+                  {
+                    "meanAbsolute": 4.239462990798652,
+                    "meanSigned": 3.928817385702461,
+                    "peak": 13.213453098917189
+                  },
+                  {
+                    "meanAbsolute": 1.7829590157278847,
+                    "meanSigned": 0.4664134097798255,
+                    "peak": 5.19296905707169
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "swings": [
+          {
+            "phase": "early",
+            "part": "hind",
+            "previous": 5,
+            "next": 12,
+            "forward": {
+              "count": 5,
+              "closer": 5,
+              "farther": 0,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 11.26663176297464,
+                  "meanSigned": 11.26663176297464,
+                  "peak": 15.113365462920205
+                },
+                {
+                  "meanAbsolute": 4.739146013054621,
+                  "meanSigned": 4.739146013054621,
+                  "peak": 7.8307321352953805
+                }
+              ]
+            },
+            "up": {
+              "count": 5,
+              "closer": 4,
+              "farther": 1,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 2.058246362114038,
+                  "meanSigned": 1.7805848829591109,
+                  "peak": 3.0172102585933187
+                },
+                {
+                  "meanAbsolute": 1.3752965715745256,
+                  "meanSigned": -0.008171621712513222,
+                  "peak": 1.9099066613183748
+                }
+              ]
+            }
+          },
+          {
+            "phase": "early",
+            "part": "fore",
+            "previous": 9,
+            "next": 17,
+            "forward": {
+              "count": 7,
+              "closer": 5,
+              "farther": 2,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 13.560437526220904,
+                  "meanSigned": 11.725538494302068,
+                  "peak": 26.831673432582512
+                },
+                {
+                  "meanAbsolute": 7.15053044257511,
+                  "meanSigned": 4.776844889443782,
+                  "peak": 12.331216873085424
+                }
+              ]
+            },
+            "up": {
+              "count": 7,
+              "closer": 5,
+              "farther": 2,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 1.3025827506447512,
+                  "meanSigned": 0.4343040799028809,
+                  "peak": 3.1361036497983434
+                },
+                {
+                  "meanAbsolute": 1.1420393078713678,
+                  "meanSigned": 0.43261712385242257,
+                  "peak": 2.592008016227531
+                }
+              ]
+            }
+          },
+          {
+            "phase": "early",
+            "part": "otherHind",
+            "previous": 12,
+            "next": 19,
+            "forward": {
+              "count": 5,
+              "closer": 4,
+              "farther": 1,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 17.424312301302475,
+                  "meanSigned": 16.929043031842795,
+                  "peak": 31.704877689984777
+                },
+                {
+                  "meanAbsolute": 10.708267738639114,
+                  "meanSigned": 9.833667528095177,
+                  "peak": 20.07965848576107
+                }
+              ]
+            },
+            "up": {
+              "count": 5,
+              "closer": 2,
+              "farther": 3,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 1.3907753245566088,
+                  "meanSigned": -0.11198125187453352,
+                  "peak": 2.8440157510042847
+                },
+                {
+                  "meanAbsolute": 1.901815291765708,
+                  "meanSigned": -1.901815291765708,
+                  "peak": 3.9318092203740234
+                }
+              ]
+            }
+          },
+          {
+            "phase": "early",
+            "part": "otherFore",
+            "previous": 17,
+            "next": 24,
+            "forward": {
+              "count": 6,
+              "closer": 5,
+              "farther": 1,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 11.829584705882086,
+                  "meanSigned": 11.298819831022854,
+                  "peak": 22.016777120367532
+                },
+                {
+                  "meanAbsolute": 4.261829719544491,
+                  "meanSigned": 3.5716047003420397,
+                  "peak": 7.30018661379775
+                }
+              ]
+            },
+            "up": {
+              "count": 6,
+              "closer": 4,
+              "farther": 2,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 3.548266731809831,
+                  "meanSigned": -2.947302427623,
+                  "peak": 6.2052708468385855
+                },
+                {
+                  "meanAbsolute": 3.2725266943287266,
+                  "meanSigned": -2.904647059717989,
+                  "peak": 6.214850337565511
+                }
+              ]
+            }
+          },
+          {
+            "phase": "early",
+            "part": "hind",
+            "previous": 20,
+            "next": 27,
+            "forward": {
+              "count": 5,
+              "closer": 4,
+              "farther": 1,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 13.790910923345757,
+                  "meanSigned": 12.67024753743213,
+                  "peak": 26.98334549203137
+                },
+                {
+                  "meanAbsolute": 7.723733883844294,
+                  "meanSigned": 5.160088961616566,
+                  "peak": 14.663139155678438
+                }
+              ]
+            },
+            "up": {
+              "count": 5,
+              "closer": 4,
+              "farther": 1,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 2.4289809966866875,
+                  "meanSigned": 2.4289809966866875,
+                  "peak": 5.5023269666255095
+                },
+                {
+                  "meanAbsolute": 1.3193685250957214,
+                  "meanSigned": 0.6277554107817334,
+                  "peak": 1.874652280773341
+                }
+              ]
+            }
+          },
+          {
+            "phase": "early",
+            "part": "fore",
+            "previous": 25,
+            "next": 32,
+            "forward": {
+              "count": 6,
+              "closer": 4,
+              "farther": 2,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 8.033877918329567,
+                  "meanSigned": 4.2046402961993605,
+                  "peak": 12.321865848799268
+                },
+                {
+                  "meanAbsolute": 4.597740068190103,
+                  "meanSigned": -3.5868944985314797,
+                  "peak": 12.737158371666244
+                }
+              ]
+            },
+            "up": {
+              "count": 6,
+              "closer": 1,
+              "farther": 5,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 1.6077007612123817,
+                  "meanSigned": -0.17215217967299182,
+                  "peak": 4.502942179255416
+                },
+                {
+                  "meanAbsolute": 2.0056921814001303,
+                  "meanSigned": -0.12980888256942258,
+                  "peak": 4.499551799454404
+                }
+              ]
+            }
+          },
+          {
+            "phase": "early",
+            "part": "otherHind",
+            "previous": 27,
+            "next": 36,
+            "forward": {
+              "count": 6,
+              "closer": 4,
+              "farther": 2,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 9.727520177398436,
+                  "meanSigned": 8.300107965859963,
+                  "peak": 18.116442596070716
+                },
+                {
+                  "meanAbsolute": 1.7588142072843949,
+                  "meanSigned": -1.362360045855043,
+                  "peak": 4.524491807810484
+                }
+              ]
+            },
+            "up": {
+              "count": 6,
+              "closer": 2,
+              "farther": 4,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 1.094163961485304,
+                  "meanSigned": 0.9876410319819889,
+                  "peak": 1.769578949841649
+                },
+                {
+                  "meanAbsolute": 1.3850549291853378,
+                  "meanSigned": -1.1144510017828357,
+                  "peak": 3.07598937226081
+                }
+              ]
+            }
+          },
+          {
+            "phase": "early",
+            "part": "otherFore",
+            "previous": 33,
+            "next": 42,
+            "forward": {
+              "count": 7,
+              "closer": 0,
+              "farther": 7,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 4.725982216468429,
+                  "meanSigned": -4.573187122918017,
+                  "peak": 13.09666791829346
+                },
+                {
+                  "meanAbsolute": 11.73302360030693,
+                  "meanSigned": -11.73302360030693,
+                  "peak": 16.895931373945512
+                }
+              ]
+            },
+            "up": {
+              "count": 7,
+              "closer": 4,
+              "farther": 3,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 2.170369737716933,
+                  "meanSigned": -0.36982073394015824,
+                  "peak": 3.1407075144006487
+                },
+                {
+                  "meanAbsolute": 2.1517850330691206,
+                  "meanSigned": -0.4041068631053231,
+                  "peak": 3.4102620926064375
+                }
+              ]
+            }
+          },
+          {
+            "phase": "early",
+            "part": "hind",
+            "previous": 35,
+            "next": 43,
+            "forward": {
+              "count": 7,
+              "closer": 4,
+              "farther": 3,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 11.882211689176557,
+                  "meanSigned": 8.02701152719756,
+                  "peak": 22.27158898753793
+                },
+                {
+                  "meanAbsolute": 6.2992814392570935,
+                  "meanSigned": -2.059638777677062,
+                  "peak": 9.843402108703454
+                }
+              ]
+            },
+            "up": {
+              "count": 7,
+              "closer": 5,
+              "farther": 2,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 2.7259698993563504,
+                  "meanSigned": 2.443509715123391,
+                  "peak": 4.768068958664129
+                },
+                {
+                  "meanAbsolute": 1.3303231347534077,
+                  "meanSigned": 0.3779859949250478,
+                  "peak": 2.257835814358306
+                }
+              ]
+            }
+          },
+          {
+            "phase": "early",
+            "part": "fore",
+            "previous": 41,
+            "next": 48,
+            "forward": {
+              "count": 5,
+              "closer": 4,
+              "farther": 1,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 10.522224927828116,
+                  "meanSigned": 8.93343427416128,
+                  "peak": 23.62285492332291
+                },
+                {
+                  "meanAbsolute": 5.199525287784082,
+                  "meanSigned": 2.1322399384209625,
+                  "peak": 14.527536091186093
+                }
+              ]
+            },
+            "up": {
+              "count": 5,
+              "closer": 4,
+              "farther": 1,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 4.131619841310945,
+                  "meanSigned": -3.577107080952274,
+                  "peak": 7.694319700789136
+                },
+                {
+                  "meanAbsolute": 4.024400744538238,
+                  "meanSigned": -3.7138283014490128,
+                  "peak": 7.6908032845642955
+                }
+              ]
+            }
+          },
+          {
+            "phase": "later",
+            "part": "otherFore",
+            "previous": 95,
+            "next": 103,
+            "forward": {
+              "count": 6,
+              "closer": 3,
+              "farther": 3,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 8.1871395654224,
+                  "meanSigned": 1.1545018596879446,
+                  "peak": 15.574735710572556
+                },
+                {
+                  "meanAbsolute": 6.92595870354597,
+                  "meanSigned": -4.046241690440937,
+                  "peak": 12.917151945076505
+                }
+              ]
+            },
+            "up": {
+              "count": 6,
+              "closer": 4,
+              "farther": 2,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 3.1901808937814184,
+                  "meanSigned": 3.1901808937814184,
+                  "peak": 5.602301351559831
+                },
+                {
+                  "meanAbsolute": 3.1351379736615854,
+                  "meanSigned": 3.1351379736615854,
+                  "peak": 5.579920369107118
+                }
+              ]
+            }
+          },
+          {
+            "phase": "later",
+            "part": "hind",
+            "previous": 100,
+            "next": 107,
+            "forward": {
+              "count": 5,
+              "closer": 4,
+              "farther": 1,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 14.563517903579699,
+                  "meanSigned": 11.208063182931573,
+                  "peak": 28.5124105133967
+                },
+                {
+                  "meanAbsolute": 8.563745416294873,
+                  "meanSigned": 3.6508363180171806,
+                  "peak": 16.089903199331484
+                }
+              ]
+            },
+            "up": {
+              "count": 5,
+              "closer": 5,
+              "farther": 0,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 2.665267609740288,
+                  "meanSigned": 2.665267609740288,
+                  "peak": 5.741930933633589
+                },
+                {
+                  "meanAbsolute": 1.0902212074627193,
+                  "meanSigned": 0.6458716133639548,
+                  "peak": 2.6540864514888503
+                }
+              ]
+            }
+          },
+          {
+            "phase": "later",
+            "part": "fore",
+            "previous": 102,
+            "next": 112,
+            "forward": {
+              "count": 8,
+              "closer": 6,
+              "farther": 2,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 31.314065856557587,
+                  "meanSigned": 30.23674272150267,
+                  "peak": 76.23445572480477
+                },
+                {
+                  "meanAbsolute": 9.68820956373911,
+                  "meanSigned": 5.477808855678311,
+                  "peak": 21.71620175608173
+                }
+              ]
+            },
+            "up": {
+              "count": 8,
+              "closer": 8,
+              "farther": 0,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 5.4027278038552184,
+                  "meanSigned": 1.1730366890280066,
+                  "peak": 8.603936725584946
+                },
+                {
+                  "meanAbsolute": 2.39907714420147,
+                  "meanSigned": -0.9490300360060784,
+                  "peak": 5.076214693055564
+                }
+              ]
+            }
+          },
+          {
+            "phase": "later",
+            "part": "otherHind",
+            "previous": 104,
+            "next": 115,
+            "forward": {
+              "count": 7,
+              "closer": 6,
+              "farther": 1,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 39.44374997861553,
+                  "meanSigned": 39.44374997861553,
+                  "peak": 71.91272948942158
+                },
+                {
+                  "meanAbsolute": 4.945447962668681,
+                  "meanSigned": -2.5874431011469023,
+                  "peak": 11.393597906538183
+                }
+              ]
+            },
+            "up": {
+              "count": 7,
+              "closer": 5,
+              "farther": 2,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 7.636855988202684,
+                  "meanSigned": 7.636855988202684,
+                  "peak": 13.213453098917189
+                },
+                {
+                  "meanAbsolute": 2.5200091631860846,
+                  "meanSigned": 2.5200091631860846,
+                  "peak": 5.19296905707169
+                }
+              ]
+            }
+          },
+          {
+            "phase": "later",
+            "part": "otherFore",
+            "previous": 112,
+            "next": 121,
+            "forward": {
+              "count": 7,
+              "closer": 4,
+              "farther": 3,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 13.400202385177142,
+                  "meanSigned": 8.545650829660605,
+                  "peak": 27.020811141616672
+                },
+                {
+                  "meanAbsolute": 7.292940712645069,
+                  "meanSigned": 0.5609817598750071,
+                  "peak": 14.277570094164288
+                }
+              ]
+            },
+            "up": {
+              "count": 7,
+              "closer": 3,
+              "farther": 4,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 3.3826769595650523,
+                  "meanSigned": 3.086494531265306,
+                  "peak": 8.90790599254699
+                },
+                {
+                  "meanAbsolute": 3.4381153087067586,
+                  "meanSigned": 2.9349930056741704,
+                  "peak": 8.255256694865725
+                }
+              ]
+            }
+          },
+          {
+            "phase": "later",
+            "part": "hind",
+            "previous": 114,
+            "next": 123,
+            "forward": {
+              "count": 7,
+              "closer": 6,
+              "farther": 1,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 23.196138256909553,
+                  "meanSigned": 23.196138256909553,
+                  "peak": 46.0182922793153
+                },
+                {
+                  "meanAbsolute": 6.330500109669598,
+                  "meanSigned": 4.402037590650474,
+                  "peak": 13.780513984189032
+                }
+              ]
+            },
+            "up": {
+              "count": 7,
+              "closer": 3,
+              "farther": 4,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 2.4766703884173,
+                  "meanSigned": 1.9166170192540615,
+                  "peak": 5.862473129721428
+                },
+                {
+                  "meanAbsolute": 1.9499106611329726,
+                  "meanSigned": -0.6929195482933487,
+                  "peak": 4.286363362828376
+                }
+              ]
+            }
+          },
+          {
+            "phase": "later",
+            "part": "fore",
+            "previous": 121,
+            "next": 128,
+            "forward": {
+              "count": 6,
+              "closer": 0,
+              "farther": 6,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 5.0219635691968945,
+                  "meanSigned": -3.1083197482155795,
+                  "peak": 14.742811075168579
+                },
+                {
+                  "meanAbsolute": 11.937760571191815,
+                  "meanSigned": -11.937760571191815,
+                  "peak": 17.564539842760652
+                }
+              ]
+            },
+            "up": {
+              "count": 6,
+              "closer": 5,
+              "farther": 1,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 2.3588208129507344,
+                  "meanSigned": -1.5038512173704526,
+                  "peak": 5.304216774187372
+                },
+                {
+                  "meanAbsolute": 2.1051673767521213,
+                  "meanSigned": -1.465503527148905,
+                  "peak": 5.30047979422083
+                }
+              ]
+            }
+          },
+          {
+            "phase": "later",
+            "part": "otherHind",
+            "previous": 121,
+            "next": 130,
+            "forward": {
+              "count": 7,
+              "closer": 6,
+              "farther": 1,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 26.87594986015542,
+                  "meanSigned": 25.288541289280012,
+                  "peak": 49.70165203166225
+                },
+                {
+                  "meanAbsolute": 16.29379228607615,
+                  "meanSigned": 14.218719552144702,
+                  "peak": 32.62906431071185
+                }
+              ]
+            },
+            "up": {
+              "count": 7,
+              "closer": 6,
+              "farther": 1,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 3.2131259580549902,
+                  "meanSigned": 3.2131259580549902,
+                  "peak": 5.727223891501182
+                },
+                {
+                  "meanAbsolute": 1.6265942645018434,
+                  "meanSigned": 1.030612885817417,
+                  "peak": 2.5003593616353443
+                }
+              ]
+            }
+          },
+          {
+            "phase": "later",
+            "part": "otherFore",
+            "previous": 128,
+            "next": 135,
+            "forward": {
+              "count": 4,
+              "closer": 1,
+              "farther": 3,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 8.630934608427319,
+                  "meanSigned": -0.08040384286493119,
+                  "peak": 17.101061531124774
+                },
+                {
+                  "meanAbsolute": 7.92293393024142,
+                  "meanSigned": -6.2059407325942235,
+                  "peak": 17.864847830503376
+                }
+              ]
+            },
+            "up": {
+              "count": 4,
+              "closer": 1,
+              "farther": 3,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 3.018339460763031,
+                  "meanSigned": 2.847654119394334,
+                  "peak": 5.4546153403136985
+                },
+                {
+                  "meanAbsolute": 3.041061251057082,
+                  "meanSigned": 2.8648704552476234,
+                  "peak": 5.656660357226621
+                }
+              ]
+            }
+          },
+          {
+            "phase": "later",
+            "part": "hind",
+            "previous": 129,
+            "next": 138,
+            "forward": {
+              "count": 7,
+              "closer": 6,
+              "farther": 1,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 32.01735715043282,
+                  "meanSigned": 32.01735715043282,
+                  "peak": 62.724665168972166
+                },
+                {
+                  "meanAbsolute": 13.262503969848671,
+                  "meanSigned": 11.387470413782278,
+                  "peak": 30.225843457079574
+                }
+              ]
+            },
+            "up": {
+              "count": 7,
+              "closer": 4,
+              "farther": 3,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 2.852389780561089,
+                  "meanSigned": 1.5929474627323592,
+                  "peak": 7.558756222253302
+                },
+                {
+                  "meanAbsolute": 1.8315007051686287,
+                  "meanSigned": -1.34923426804685,
+                  "peak": 4.203287224350347
+                }
+              ]
+            }
+          },
+          {
+            "phase": "later",
+            "part": "fore",
+            "previous": 136,
+            "next": 143,
+            "forward": {
+              "count": 5,
+              "closer": 2,
+              "farther": 3,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 6.171939464076041,
+                  "meanSigned": 1.3041602384116175,
+                  "peak": 10.517701023281326
+                },
+                {
+                  "meanAbsolute": 6.688358047204301,
+                  "meanSigned": -5.515023881644884,
+                  "peak": 13.10720770591918
+                }
+              ]
+            },
+            "up": {
+              "count": 5,
+              "closer": 2,
+              "farther": 3,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 0.6564469110940054,
+                  "meanSigned": 0.11119299561860799,
+                  "peak": 1.6142378276069882
+                },
+                {
+                  "meanAbsolute": 0.9053504227710137,
+                  "meanSigned": 0.15928977092581925,
+                  "peak": 1.2523684344572104
+                }
+              ]
+            }
+          },
+          {
+            "phase": "later",
+            "part": "otherHind",
+            "previous": 135,
+            "next": 147,
+            "forward": {
+              "count": 8,
+              "closer": 8,
+              "farther": 0,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 48.60186617340199,
+                  "meanSigned": 48.60186617340199,
+                  "peak": 77.93177851609461
+                },
+                {
+                  "meanAbsolute": 2.2512646927446216,
+                  "meanSigned": -2.2512646927446216,
+                  "peak": 4.275249826668992
+                }
+              ]
+            },
+            "up": {
+              "count": 8,
+              "closer": 6,
+              "farther": 2,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 5.904793720923848,
+                  "meanSigned": 5.904793720923848,
+                  "peak": 11.499589172578425
+                },
+                {
+                  "meanAbsolute": 1.5192637562003717,
+                  "meanSigned": 0.6667892631887437,
+                  "peak": 3.389377395264394
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "release": {
+        "unit": "px",
+        "splits": {
+          "early": {
+            "fore": {
+              "swings": 5,
+              "forward": {
+                "count": 31,
+                "closer": 18,
+                "farther": 13,
+                "tied": 0,
+                "results": [
+                  {
+                    "meanAbsolute": 9.670865760749546,
+                    "meanSigned": 6.056593281736386,
+                    "peak": 26.831673432582512
+                  },
+                  {
+                    "meanAbsolute": 6.817416885983944,
+                    "meanSigned": -1.2297996797765764,
+                    "peak": 16.895931373945512
+                  }
+                ]
+              },
+              "up": {
+                "count": 31,
+                "closer": 18,
+                "farther": 13,
+                "tied": 0,
+                "results": [
+                  {
+                    "meanAbsolute": 2.448534567200638,
+                    "meanSigned": -1.1661574073160728,
+                    "peak": 7.694319700789136
+                  },
+                  {
+                    "meanAbsolute": 2.414454431085412,
+                    "meanSigned": -1.1798808172819302,
+                    "peak": 7.6908032845642955
+                  }
+                ]
+              }
+            },
+            "hind": {
+              "swings": 5,
+              "forward": {
+                "count": 28,
+                "closer": 21,
+                "farther": 7,
+                "tied": 0,
+                "results": [
+                  {
+                    "meanAbsolute": 12.641067065240746,
+                    "meanSigned": 11.08283357667109,
+                    "peak": 31.704877689984777
+                  },
+                  {
+                    "meanAbsolute": 6.089414053435577,
+                    "meanSigned": 2.7168885998200767,
+                    "peak": 20.07965848576107
+                  }
+                ]
+              },
+              "up": {
+                "count": 28,
+                "closer": 17,
+                "farther": 11,
+                "tied": 0,
+                "results": [
+                  {
+                    "meanAbsolute": 1.9655995171854628,
+                    "meanSigned": 1.5542263334504285,
+                    "peak": 5.5023269666255095
+                  },
+                  {
+                    "meanAbsolute": 1.4501783378773447,
+                    "meanSigned": -0.37328434141800415,
+                    "peak": 3.9318092203740234
+                  }
+                ]
+              }
+            }
+          },
+          "later": {
+            "fore": {
+              "swings": 6,
+              "forward": {
+                "count": 36,
+                "closer": 16,
+                "farther": 20,
+                "tied": 0,
+                "results": [
+                  {
+                    "meanAbsolute": 13.581999947514053,
+                    "meanSigned": 8.227493779696616,
+                    "peak": 76.23445572480477
+                  },
+                  {
+                    "meanAbsolute": 8.524237659629232,
+                    "meanSigned": -2.7931668162960115,
+                    "peak": 21.71620175608173
+                  }
+                ]
+              },
+              "up": {
+                "count": 36,
+                "closer": 23,
+                "farther": 13,
+                "tied": 0,
+                "results": [
+                  {
+                    "meanAbsolute": 3.209726771853115,
+                    "meanSigned": 1.4737309651449264,
+                    "peak": 8.90790599254699
+                  },
+                  {
+                    "meanAbsolute": 2.538633448789656,
+                    "meanSigned": 0.978404422230859,
+                    "peak": 8.255256694865725
+                  }
+                ]
+              }
+            },
+            "hind": {
+              "swings": 6,
+              "forward": {
+                "count": 41,
+                "closer": 36,
+                "farther": 5,
+                "tied": 0,
+                "results": [
+                  {
+                    "meanAbsolute": 32.00889964946116,
+                    "meanSigned": 31.32867687874486,
+                    "peak": 77.93177851609461
+                  },
+                  {
+                    "meanAbsolute": 8.454984838025522,
+                    "meanSigned": 4.687554434106568,
+                    "peak": 32.62906431071185
+                  }
+                ]
+              },
+              "up": {
+                "count": 41,
+                "closer": 29,
+                "farther": 12,
+                "tied": 0,
+                "results": [
+                  {
+                    "meanAbsolute": 4.239462990798652,
+                    "meanSigned": 3.928817385702461,
+                    "peak": 13.213453098917189
+                  },
+                  {
+                    "meanAbsolute": 1.7829027904469472,
+                    "meanSigned": 0.466418468740146,
+                    "peak": 5.19296905707169
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "swings": [
+          {
+            "phase": "early",
+            "part": "hind",
+            "previous": 5,
+            "next": 12,
+            "forward": {
+              "count": 5,
+              "closer": 5,
+              "farther": 0,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 11.26663176297464,
+                  "meanSigned": 11.26663176297464,
+                  "peak": 15.113365462920205
+                },
+                {
+                  "meanAbsolute": 4.739146013054621,
+                  "meanSigned": 4.739146013054621,
+                  "peak": 7.8307321352953805
+                }
+              ]
+            },
+            "up": {
+              "count": 5,
+              "closer": 4,
+              "farther": 1,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 2.058246362114038,
+                  "meanSigned": 1.7805848829591109,
+                  "peak": 3.0172102585933187
+                },
+                {
+                  "meanAbsolute": 1.3752965715745256,
+                  "meanSigned": -0.008171621712513222,
+                  "peak": 1.9099066613183748
+                }
+              ]
+            }
+          },
+          {
+            "phase": "early",
+            "part": "fore",
+            "previous": 9,
+            "next": 17,
+            "forward": {
+              "count": 7,
+              "closer": 5,
+              "farther": 2,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 13.560437526220904,
+                  "meanSigned": 11.725538494302068,
+                  "peak": 26.831673432582512
+                },
+                {
+                  "meanAbsolute": 7.15053044257511,
+                  "meanSigned": 4.776844889443782,
+                  "peak": 12.331216873085424
+                }
+              ]
+            },
+            "up": {
+              "count": 7,
+              "closer": 5,
+              "farther": 2,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 1.3025827506447512,
+                  "meanSigned": 0.4343040799028809,
+                  "peak": 3.1361036497983434
+                },
+                {
+                  "meanAbsolute": 1.1420393078713678,
+                  "meanSigned": 0.43261712385242257,
+                  "peak": 2.592008016227531
+                }
+              ]
+            }
+          },
+          {
+            "phase": "early",
+            "part": "otherHind",
+            "previous": 12,
+            "next": 19,
+            "forward": {
+              "count": 5,
+              "closer": 4,
+              "farther": 1,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 17.424312301302475,
+                  "meanSigned": 16.929043031842795,
+                  "peak": 31.704877689984777
+                },
+                {
+                  "meanAbsolute": 10.708267738639114,
+                  "meanSigned": 9.833667528095177,
+                  "peak": 20.07965848576107
+                }
+              ]
+            },
+            "up": {
+              "count": 5,
+              "closer": 2,
+              "farther": 3,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 1.3907753245566088,
+                  "meanSigned": -0.11198125187453352,
+                  "peak": 2.8440157510042847
+                },
+                {
+                  "meanAbsolute": 1.901815291765708,
+                  "meanSigned": -1.901815291765708,
+                  "peak": 3.9318092203740234
+                }
+              ]
+            }
+          },
+          {
+            "phase": "early",
+            "part": "otherFore",
+            "previous": 17,
+            "next": 24,
+            "forward": {
+              "count": 6,
+              "closer": 5,
+              "farther": 1,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 11.829584705882086,
+                  "meanSigned": 11.298819831022854,
+                  "peak": 22.016777120367532
+                },
+                {
+                  "meanAbsolute": 4.261829719544491,
+                  "meanSigned": 3.5716047003420397,
+                  "peak": 7.30018661379775
+                }
+              ]
+            },
+            "up": {
+              "count": 6,
+              "closer": 4,
+              "farther": 2,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 3.548266731809831,
+                  "meanSigned": -2.947302427623,
+                  "peak": 6.2052708468385855
+                },
+                {
+                  "meanAbsolute": 3.2725266943287266,
+                  "meanSigned": -2.904647059717989,
+                  "peak": 6.214850337565511
+                }
+              ]
+            }
+          },
+          {
+            "phase": "early",
+            "part": "hind",
+            "previous": 20,
+            "next": 27,
+            "forward": {
+              "count": 5,
+              "closer": 4,
+              "farther": 1,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 13.790910923345757,
+                  "meanSigned": 12.67024753743213,
+                  "peak": 26.98334549203137
+                },
+                {
+                  "meanAbsolute": 7.723733883844294,
+                  "meanSigned": 5.160088961616566,
+                  "peak": 14.663139155678438
+                }
+              ]
+            },
+            "up": {
+              "count": 5,
+              "closer": 4,
+              "farther": 1,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 2.4289809966866875,
+                  "meanSigned": 2.4289809966866875,
+                  "peak": 5.5023269666255095
+                },
+                {
+                  "meanAbsolute": 1.3193685250957214,
+                  "meanSigned": 0.6277554107817334,
+                  "peak": 1.874652280773341
+                }
+              ]
+            }
+          },
+          {
+            "phase": "early",
+            "part": "fore",
+            "previous": 25,
+            "next": 32,
+            "forward": {
+              "count": 6,
+              "closer": 4,
+              "farther": 2,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 8.033877918329567,
+                  "meanSigned": 4.2046402961993605,
+                  "peak": 12.321865848799268
+                },
+                {
+                  "meanAbsolute": 4.597740068190103,
+                  "meanSigned": -3.5868944985314797,
+                  "peak": 12.737158371666244
+                }
+              ]
+            },
+            "up": {
+              "count": 6,
+              "closer": 1,
+              "farther": 5,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 1.6077007612123817,
+                  "meanSigned": -0.17215217967299182,
+                  "peak": 4.502942179255416
+                },
+                {
+                  "meanAbsolute": 2.0056921814001303,
+                  "meanSigned": -0.12980888256942258,
+                  "peak": 4.499551799454404
+                }
+              ]
+            }
+          },
+          {
+            "phase": "early",
+            "part": "otherHind",
+            "previous": 27,
+            "next": 36,
+            "forward": {
+              "count": 6,
+              "closer": 4,
+              "farther": 2,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 9.727520177398436,
+                  "meanSigned": 8.300107965859963,
+                  "peak": 18.116442596070716
+                },
+                {
+                  "meanAbsolute": 1.7588142072843949,
+                  "meanSigned": -1.362360045855043,
+                  "peak": 4.524491807810484
+                }
+              ]
+            },
+            "up": {
+              "count": 6,
+              "closer": 2,
+              "farther": 4,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 1.094163961485304,
+                  "meanSigned": 0.9876410319819889,
+                  "peak": 1.769578949841649
+                },
+                {
+                  "meanAbsolute": 1.3850549291853378,
+                  "meanSigned": -1.1144510017828357,
+                  "peak": 3.07598937226081
+                }
+              ]
+            }
+          },
+          {
+            "phase": "early",
+            "part": "otherFore",
+            "previous": 33,
+            "next": 42,
+            "forward": {
+              "count": 7,
+              "closer": 0,
+              "farther": 7,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 4.725982216468429,
+                  "meanSigned": -4.573187122918017,
+                  "peak": 13.09666791829346
+                },
+                {
+                  "meanAbsolute": 11.73302360030693,
+                  "meanSigned": -11.73302360030693,
+                  "peak": 16.895931373945512
+                }
+              ]
+            },
+            "up": {
+              "count": 7,
+              "closer": 4,
+              "farther": 3,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 2.170369737716933,
+                  "meanSigned": -0.36982073394015824,
+                  "peak": 3.1407075144006487
+                },
+                {
+                  "meanAbsolute": 2.1517850330691206,
+                  "meanSigned": -0.4041068631053231,
+                  "peak": 3.4102620926064375
+                }
+              ]
+            }
+          },
+          {
+            "phase": "early",
+            "part": "hind",
+            "previous": 35,
+            "next": 43,
+            "forward": {
+              "count": 7,
+              "closer": 4,
+              "farther": 3,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 11.882211689176557,
+                  "meanSigned": 8.02701152719756,
+                  "peak": 22.27158898753793
+                },
+                {
+                  "meanAbsolute": 6.2992814392570935,
+                  "meanSigned": -2.059638777677062,
+                  "peak": 9.843402108703454
+                }
+              ]
+            },
+            "up": {
+              "count": 7,
+              "closer": 5,
+              "farther": 2,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 2.7259698993563504,
+                  "meanSigned": 2.443509715123391,
+                  "peak": 4.768068958664129
+                },
+                {
+                  "meanAbsolute": 1.3303231347534077,
+                  "meanSigned": 0.3779859949250478,
+                  "peak": 2.257835814358306
+                }
+              ]
+            }
+          },
+          {
+            "phase": "early",
+            "part": "fore",
+            "previous": 41,
+            "next": 48,
+            "forward": {
+              "count": 5,
+              "closer": 4,
+              "farther": 1,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 10.522224927828116,
+                  "meanSigned": 8.93343427416128,
+                  "peak": 23.62285492332291
+                },
+                {
+                  "meanAbsolute": 5.199525287784082,
+                  "meanSigned": 2.1322399384209625,
+                  "peak": 14.527536091186093
+                }
+              ]
+            },
+            "up": {
+              "count": 5,
+              "closer": 4,
+              "farther": 1,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 4.131619841310945,
+                  "meanSigned": -3.577107080952274,
+                  "peak": 7.694319700789136
+                },
+                {
+                  "meanAbsolute": 4.024400744538238,
+                  "meanSigned": -3.7138283014490128,
+                  "peak": 7.6908032845642955
+                }
+              ]
+            }
+          },
+          {
+            "phase": "later",
+            "part": "otherFore",
+            "previous": 95,
+            "next": 103,
+            "forward": {
+              "count": 6,
+              "closer": 3,
+              "farther": 3,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 8.1871395654224,
+                  "meanSigned": 1.1545018596879446,
+                  "peak": 15.574735710572556
+                },
+                {
+                  "meanAbsolute": 6.92595870354597,
+                  "meanSigned": -4.046241690440937,
+                  "peak": 12.917151945076505
+                }
+              ]
+            },
+            "up": {
+              "count": 6,
+              "closer": 4,
+              "farther": 2,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 3.1901808937814184,
+                  "meanSigned": 3.1901808937814184,
+                  "peak": 5.602301351559831
+                },
+                {
+                  "meanAbsolute": 3.1351379736615854,
+                  "meanSigned": 3.1351379736615854,
+                  "peak": 5.579920369107118
+                }
+              ]
+            }
+          },
+          {
+            "phase": "later",
+            "part": "hind",
+            "previous": 100,
+            "next": 107,
+            "forward": {
+              "count": 5,
+              "closer": 4,
+              "farther": 1,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 14.563517903579699,
+                  "meanSigned": 11.208063182931573,
+                  "peak": 28.5124105133967
+                },
+                {
+                  "meanAbsolute": 8.563745416294873,
+                  "meanSigned": 3.6508363180171806,
+                  "peak": 16.089903199331484
+                }
+              ]
+            },
+            "up": {
+              "count": 5,
+              "closer": 5,
+              "farther": 0,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 2.665267609740288,
+                  "meanSigned": 2.665267609740288,
+                  "peak": 5.741930933633589
+                },
+                {
+                  "meanAbsolute": 1.0902212074627193,
+                  "meanSigned": 0.6458716133639548,
+                  "peak": 2.6540864514888503
+                }
+              ]
+            }
+          },
+          {
+            "phase": "later",
+            "part": "fore",
+            "previous": 102,
+            "next": 112,
+            "forward": {
+              "count": 8,
+              "closer": 6,
+              "farther": 2,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 31.314065856557587,
+                  "meanSigned": 30.23674272150267,
+                  "peak": 76.23445572480477
+                },
+                {
+                  "meanAbsolute": 9.688266144090376,
+                  "meanSigned": 5.477752275327045,
+                  "peak": 21.71620175608173
+                }
+              ]
+            },
+            "up": {
+              "count": 8,
+              "closer": 8,
+              "farther": 0,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 5.4027278038552184,
+                  "meanSigned": 1.1730366890280066,
+                  "peak": 8.603936725584946
+                },
+                {
+                  "meanAbsolute": 2.398895971864333,
+                  "meanSigned": -0.9495161492629928,
+                  "peak": 5.076214693055564
+                }
+              ]
+            }
+          },
+          {
+            "phase": "later",
+            "part": "otherHind",
+            "previous": 104,
+            "next": 115,
+            "forward": {
+              "count": 7,
+              "closer": 6,
+              "farther": 1,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 39.44374997861553,
+                  "meanSigned": 39.44374997861553,
+                  "peak": 71.91272948942158
+                },
+                {
+                  "meanAbsolute": 4.945375904602076,
+                  "meanSigned": -2.587371043080298,
+                  "peak": 11.393307137497887
+                }
+              ]
+            },
+            "up": {
+              "count": 7,
+              "closer": 5,
+              "farther": 2,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 7.636855988202684,
+                  "meanSigned": 7.636855988202684,
+                  "peak": 13.213453098917189
+                },
+                {
+                  "meanAbsolute": 2.5205898478554,
+                  "meanSigned": 2.5205898478554,
+                  "peak": 5.19296905707169
+                }
+              ]
+            }
+          },
+          {
+            "phase": "later",
+            "part": "otherFore",
+            "previous": 112,
+            "next": 121,
+            "forward": {
+              "count": 7,
+              "closer": 4,
+              "farther": 3,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 13.400202385177142,
+                  "meanSigned": 8.545650829660605,
+                  "peak": 27.020811141616672
+                },
+                {
+                  "meanAbsolute": 7.292940712645069,
+                  "meanSigned": 0.5609817598750071,
+                  "peak": 14.277570094164288
+                }
+              ]
+            },
+            "up": {
+              "count": 7,
+              "closer": 3,
+              "farther": 4,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 3.3826769595650523,
+                  "meanSigned": 3.086494531265306,
+                  "peak": 8.90790599254699
+                },
+                {
+                  "meanAbsolute": 3.4381153087067586,
+                  "meanSigned": 2.9349930056741704,
+                  "peak": 8.255256694865725
+                }
+              ]
+            }
+          },
+          {
+            "phase": "later",
+            "part": "hind",
+            "previous": 114,
+            "next": 123,
+            "forward": {
+              "count": 7,
+              "closer": 6,
+              "farther": 1,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 23.196138256909553,
+                  "meanSigned": 23.196138256909553,
+                  "peak": 46.0182922793153
+                },
+                {
+                  "meanAbsolute": 6.330452864716288,
+                  "meanSigned": 4.402084835603783,
+                  "peak": 13.780513984189032
+                }
+              ]
+            },
+            "up": {
+              "count": 7,
+              "closer": 3,
+              "farther": 4,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 2.4766703884173,
+                  "meanSigned": 1.9166170192540615,
+                  "peak": 5.862473129721428
+                },
+                {
+                  "meanAbsolute": 1.9496891929619895,
+                  "meanSigned": -0.6926980801223658,
+                  "peak": 4.286363362828376
+                }
+              ]
+            }
+          },
+          {
+            "phase": "later",
+            "part": "fore",
+            "previous": 121,
+            "next": 128,
+            "forward": {
+              "count": 6,
+              "closer": 0,
+              "farther": 6,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 5.0219635691968945,
+                  "meanSigned": -3.1083197482155795,
+                  "peak": 14.742811075168579
+                },
+                {
+                  "meanAbsolute": 11.937760571191815,
+                  "meanSigned": -11.937760571191815,
+                  "peak": 17.564539842760652
+                }
+              ]
+            },
+            "up": {
+              "count": 6,
+              "closer": 5,
+              "farther": 1,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 2.3588208129507344,
+                  "meanSigned": -1.5038512173704526,
+                  "peak": 5.304216774187372
+                },
+                {
+                  "meanAbsolute": 2.1051673767521213,
+                  "meanSigned": -1.465503527148905,
+                  "peak": 5.30047979422083
+                }
+              ]
+            }
+          },
+          {
+            "phase": "later",
+            "part": "otherHind",
+            "previous": 121,
+            "next": 130,
+            "forward": {
+              "count": 7,
+              "closer": 6,
+              "farther": 1,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 26.87594986015542,
+                  "meanSigned": 25.288541289280012,
+                  "peak": 49.70165203166225
+                },
+                {
+                  "meanAbsolute": 16.29379228607615,
+                  "meanSigned": 14.218719552144702,
+                  "peak": 32.62906431071185
+                }
+              ]
+            },
+            "up": {
+              "count": 7,
+              "closer": 6,
+              "farther": 1,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 3.2131259580549902,
+                  "meanSigned": 3.2131259580549902,
+                  "peak": 5.727223891501182
+                },
+                {
+                  "meanAbsolute": 1.6265942645018434,
+                  "meanSigned": 1.030612885817417,
+                  "peak": 2.5003593616353443
+                }
+              ]
+            }
+          },
+          {
+            "phase": "later",
+            "part": "otherFore",
+            "previous": 128,
+            "next": 135,
+            "forward": {
+              "count": 4,
+              "closer": 1,
+              "farther": 3,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 8.630934608427319,
+                  "meanSigned": -0.08040384286493119,
+                  "peak": 17.101061531124774
+                },
+                {
+                  "meanAbsolute": 7.92293393024142,
+                  "meanSigned": -6.2059407325942235,
+                  "peak": 17.864847830503376
+                }
+              ]
+            },
+            "up": {
+              "count": 4,
+              "closer": 1,
+              "farther": 3,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 3.018339460763031,
+                  "meanSigned": 2.847654119394334,
+                  "peak": 5.4546153403136985
+                },
+                {
+                  "meanAbsolute": 3.041061251057082,
+                  "meanSigned": 2.8648704552476234,
+                  "peak": 5.656660357226621
+                }
+              ]
+            }
+          },
+          {
+            "phase": "later",
+            "part": "hind",
+            "previous": 129,
+            "next": 138,
+            "forward": {
+              "count": 7,
+              "closer": 6,
+              "farther": 1,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 32.01735715043282,
+                  "meanSigned": 32.01735715043282,
+                  "peak": 62.724665168972166
+                },
+                {
+                  "meanAbsolute": 13.262509861215056,
+                  "meanSigned": 11.387464522415893,
+                  "peak": 30.225843457079574
+                }
+              ]
+            },
+            "up": {
+              "count": 7,
+              "closer": 4,
+              "farther": 3,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 2.852389780561089,
+                  "meanSigned": 1.5929474627323592,
+                  "peak": 7.558756222253302
+                },
+                {
+                  "meanAbsolute": 1.8315426980616423,
+                  "meanSigned": -1.3492762609398636,
+                  "peak": 4.203287224350347
+                }
+              ]
+            }
+          },
+          {
+            "phase": "later",
+            "part": "fore",
+            "previous": 136,
+            "next": 143,
+            "forward": {
+              "count": 5,
+              "closer": 2,
+              "farther": 3,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 6.171939464076041,
+                  "meanSigned": 1.3041602384116175,
+                  "peak": 10.517701023281326
+                },
+                {
+                  "meanAbsolute": 6.688358047204301,
+                  "meanSigned": -5.515023881644884,
+                  "peak": 13.10720770591918
+                }
+              ]
+            },
+            "up": {
+              "count": 5,
+              "closer": 2,
+              "farther": 3,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 0.6564469110940054,
+                  "meanSigned": 0.11119299561860799,
+                  "peak": 1.6142378276069882
+                },
+                {
+                  "meanAbsolute": 0.9053504227710137,
+                  "meanSigned": 0.15928977092581925,
+                  "peak": 1.2523684344572104
+                }
+              ]
+            }
+          },
+          {
+            "phase": "later",
+            "part": "otherHind",
+            "previous": 135,
+            "next": 147,
+            "forward": {
+              "count": 8,
+              "closer": 8,
+              "farther": 0,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 48.60186617340199,
+                  "meanSigned": 48.60186617340199,
+                  "peak": 77.93177851609461
+                },
+                {
+                  "meanAbsolute": 2.2513418576631468,
+                  "meanSigned": -2.2513418576631468,
+                  "peak": 4.275249826668992
+                }
+              ]
+            },
+            "up": {
+              "count": 8,
+              "closer": 6,
+              "farther": 2,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 5.904793720923848,
+                  "meanSigned": 5.904793720923848,
+                  "peak": 11.499589172578425
+                },
+                {
+                  "meanAbsolute": 1.5186245434181402,
+                  "meanSigned": 0.6661500504065122,
+                  "peak": 3.389377395264394
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "arc": {
+        "unit": "px",
+        "splits": {
+          "early": {
+            "fore": {
+              "swings": 5,
+              "forward": {
+                "count": 31,
+                "closer": 18,
+                "farther": 13,
+                "tied": 0,
+                "results": [
+                  {
+                    "meanAbsolute": 9.670865760749546,
+                    "meanSigned": 6.056593281736386,
+                    "peak": 26.831673432582512
+                  },
+                  {
+                    "meanAbsolute": 6.817416885983944,
+                    "meanSigned": -1.2297996797765764,
+                    "peak": 16.895931373945512
+                  }
+                ]
+              },
+              "up": {
+                "count": 31,
+                "closer": 18,
+                "farther": 13,
+                "tied": 0,
+                "results": [
+                  {
+                    "meanAbsolute": 2.448534567200638,
+                    "meanSigned": -1.1661574073160728,
+                    "peak": 7.694319700789136
+                  },
+                  {
+                    "meanAbsolute": 2.414454431085412,
+                    "meanSigned": -1.1798808172819302,
+                    "peak": 7.6908032845642955
+                  }
+                ]
+              }
+            },
+            "hind": {
+              "swings": 5,
+              "forward": {
+                "count": 28,
+                "closer": 21,
+                "farther": 7,
+                "tied": 0,
+                "results": [
+                  {
+                    "meanAbsolute": 12.641067065240746,
+                    "meanSigned": 11.08283357667109,
+                    "peak": 31.704877689984777
+                  },
+                  {
+                    "meanAbsolute": 6.089414053435577,
+                    "meanSigned": 2.7168885998200767,
+                    "peak": 20.07965848576107
+                  }
+                ]
+              },
+              "up": {
+                "count": 28,
+                "closer": 17,
+                "farther": 11,
+                "tied": 0,
+                "results": [
+                  {
+                    "meanAbsolute": 1.9655995171854628,
+                    "meanSigned": 1.5542263334504285,
+                    "peak": 5.5023269666255095
+                  },
+                  {
+                    "meanAbsolute": 1.4501783378773447,
+                    "meanSigned": -0.37328434141800415,
+                    "peak": 3.9318092203740234
+                  }
+                ]
+              }
+            }
+          },
+          "later": {
+            "fore": {
+              "swings": 6,
+              "forward": {
+                "count": 36,
+                "closer": 17,
+                "farther": 19,
+                "tied": 0,
+                "results": [
+                  {
+                    "meanAbsolute": 13.581999947514053,
+                    "meanSigned": 8.227493779696616,
+                    "peak": 76.23445572480477
+                  },
+                  {
+                    "meanAbsolute": 11.782986700684013,
+                    "meanSigned": 1.1052689200053911,
+                    "peak": 58.64319782799329
+                  }
+                ]
+              },
+              "up": {
+                "count": 36,
+                "closer": 21,
+                "farther": 15,
+                "tied": 0,
+                "results": [
+                  {
+                    "meanAbsolute": 3.209726771853115,
+                    "meanSigned": 1.4737309651449264,
+                    "peak": 8.90790599254699
+                  },
+                  {
+                    "meanAbsolute": 3.1581487454616544,
+                    "meanSigned": 1.3973445941811753,
+                    "peak": 8.378245116142292
+                  }
+                ]
+              }
+            },
+            "hind": {
+              "swings": 6,
+              "forward": {
+                "count": 41,
+                "closer": 37,
+                "farther": 4,
+                "tied": 0,
+                "results": [
+                  {
+                    "meanAbsolute": 32.00889964946116,
+                    "meanSigned": 31.32867687874486,
+                    "peak": 77.93177851609461
+                  },
+                  {
+                    "meanAbsolute": 21.970531356242613,
+                    "meanSigned": 20.977113169850547,
+                    "peak": 58.014068873270475
+                  }
+                ]
+              },
+              "up": {
+                "count": 41,
+                "closer": 32,
+                "farther": 9,
+                "tied": 0,
+                "results": [
+                  {
+                    "meanAbsolute": 4.239462990798652,
+                    "meanSigned": 3.928817385702461,
+                    "peak": 13.213453098917189
+                  },
+                  {
+                    "meanAbsolute": 2.676855689671752,
+                    "meanSigned": 1.6194698534545318,
+                    "peak": 9.626183625889414
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "swings": [
+          {
+            "phase": "early",
+            "part": "hind",
+            "previous": 5,
+            "next": 12,
+            "forward": {
+              "count": 5,
+              "closer": 5,
+              "farther": 0,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 11.26663176297464,
+                  "meanSigned": 11.26663176297464,
+                  "peak": 15.113365462920205
+                },
+                {
+                  "meanAbsolute": 4.739146013054621,
+                  "meanSigned": 4.739146013054621,
+                  "peak": 7.8307321352953805
+                }
+              ]
+            },
+            "up": {
+              "count": 5,
+              "closer": 4,
+              "farther": 1,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 2.058246362114038,
+                  "meanSigned": 1.7805848829591109,
+                  "peak": 3.0172102585933187
+                },
+                {
+                  "meanAbsolute": 1.3752965715745256,
+                  "meanSigned": -0.008171621712513222,
+                  "peak": 1.9099066613183748
+                }
+              ]
+            }
+          },
+          {
+            "phase": "early",
+            "part": "fore",
+            "previous": 9,
+            "next": 17,
+            "forward": {
+              "count": 7,
+              "closer": 5,
+              "farther": 2,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 13.560437526220904,
+                  "meanSigned": 11.725538494302068,
+                  "peak": 26.831673432582512
+                },
+                {
+                  "meanAbsolute": 7.15053044257511,
+                  "meanSigned": 4.776844889443782,
+                  "peak": 12.331216873085424
+                }
+              ]
+            },
+            "up": {
+              "count": 7,
+              "closer": 5,
+              "farther": 2,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 1.3025827506447512,
+                  "meanSigned": 0.4343040799028809,
+                  "peak": 3.1361036497983434
+                },
+                {
+                  "meanAbsolute": 1.1420393078713678,
+                  "meanSigned": 0.43261712385242257,
+                  "peak": 2.592008016227531
+                }
+              ]
+            }
+          },
+          {
+            "phase": "early",
+            "part": "otherHind",
+            "previous": 12,
+            "next": 19,
+            "forward": {
+              "count": 5,
+              "closer": 4,
+              "farther": 1,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 17.424312301302475,
+                  "meanSigned": 16.929043031842795,
+                  "peak": 31.704877689984777
+                },
+                {
+                  "meanAbsolute": 10.708267738639114,
+                  "meanSigned": 9.833667528095177,
+                  "peak": 20.07965848576107
+                }
+              ]
+            },
+            "up": {
+              "count": 5,
+              "closer": 2,
+              "farther": 3,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 1.3907753245566088,
+                  "meanSigned": -0.11198125187453352,
+                  "peak": 2.8440157510042847
+                },
+                {
+                  "meanAbsolute": 1.901815291765708,
+                  "meanSigned": -1.901815291765708,
+                  "peak": 3.9318092203740234
+                }
+              ]
+            }
+          },
+          {
+            "phase": "early",
+            "part": "otherFore",
+            "previous": 17,
+            "next": 24,
+            "forward": {
+              "count": 6,
+              "closer": 5,
+              "farther": 1,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 11.829584705882086,
+                  "meanSigned": 11.298819831022854,
+                  "peak": 22.016777120367532
+                },
+                {
+                  "meanAbsolute": 4.261829719544491,
+                  "meanSigned": 3.5716047003420397,
+                  "peak": 7.30018661379775
+                }
+              ]
+            },
+            "up": {
+              "count": 6,
+              "closer": 4,
+              "farther": 2,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 3.548266731809831,
+                  "meanSigned": -2.947302427623,
+                  "peak": 6.2052708468385855
+                },
+                {
+                  "meanAbsolute": 3.2725266943287266,
+                  "meanSigned": -2.904647059717989,
+                  "peak": 6.214850337565511
+                }
+              ]
+            }
+          },
+          {
+            "phase": "early",
+            "part": "hind",
+            "previous": 20,
+            "next": 27,
+            "forward": {
+              "count": 5,
+              "closer": 4,
+              "farther": 1,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 13.790910923345757,
+                  "meanSigned": 12.67024753743213,
+                  "peak": 26.98334549203137
+                },
+                {
+                  "meanAbsolute": 7.723733883844294,
+                  "meanSigned": 5.160088961616566,
+                  "peak": 14.663139155678438
+                }
+              ]
+            },
+            "up": {
+              "count": 5,
+              "closer": 4,
+              "farther": 1,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 2.4289809966866875,
+                  "meanSigned": 2.4289809966866875,
+                  "peak": 5.5023269666255095
+                },
+                {
+                  "meanAbsolute": 1.3193685250957214,
+                  "meanSigned": 0.6277554107817334,
+                  "peak": 1.874652280773341
+                }
+              ]
+            }
+          },
+          {
+            "phase": "early",
+            "part": "fore",
+            "previous": 25,
+            "next": 32,
+            "forward": {
+              "count": 6,
+              "closer": 4,
+              "farther": 2,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 8.033877918329567,
+                  "meanSigned": 4.2046402961993605,
+                  "peak": 12.321865848799268
+                },
+                {
+                  "meanAbsolute": 4.597740068190103,
+                  "meanSigned": -3.5868944985314797,
+                  "peak": 12.737158371666244
+                }
+              ]
+            },
+            "up": {
+              "count": 6,
+              "closer": 1,
+              "farther": 5,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 1.6077007612123817,
+                  "meanSigned": -0.17215217967299182,
+                  "peak": 4.502942179255416
+                },
+                {
+                  "meanAbsolute": 2.0056921814001303,
+                  "meanSigned": -0.12980888256942258,
+                  "peak": 4.499551799454404
+                }
+              ]
+            }
+          },
+          {
+            "phase": "early",
+            "part": "otherHind",
+            "previous": 27,
+            "next": 36,
+            "forward": {
+              "count": 6,
+              "closer": 4,
+              "farther": 2,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 9.727520177398436,
+                  "meanSigned": 8.300107965859963,
+                  "peak": 18.116442596070716
+                },
+                {
+                  "meanAbsolute": 1.7588142072843949,
+                  "meanSigned": -1.362360045855043,
+                  "peak": 4.524491807810484
+                }
+              ]
+            },
+            "up": {
+              "count": 6,
+              "closer": 2,
+              "farther": 4,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 1.094163961485304,
+                  "meanSigned": 0.9876410319819889,
+                  "peak": 1.769578949841649
+                },
+                {
+                  "meanAbsolute": 1.3850549291853378,
+                  "meanSigned": -1.1144510017828357,
+                  "peak": 3.07598937226081
+                }
+              ]
+            }
+          },
+          {
+            "phase": "early",
+            "part": "otherFore",
+            "previous": 33,
+            "next": 42,
+            "forward": {
+              "count": 7,
+              "closer": 0,
+              "farther": 7,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 4.725982216468429,
+                  "meanSigned": -4.573187122918017,
+                  "peak": 13.09666791829346
+                },
+                {
+                  "meanAbsolute": 11.73302360030693,
+                  "meanSigned": -11.73302360030693,
+                  "peak": 16.895931373945512
+                }
+              ]
+            },
+            "up": {
+              "count": 7,
+              "closer": 4,
+              "farther": 3,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 2.170369737716933,
+                  "meanSigned": -0.36982073394015824,
+                  "peak": 3.1407075144006487
+                },
+                {
+                  "meanAbsolute": 2.1517850330691206,
+                  "meanSigned": -0.4041068631053231,
+                  "peak": 3.4102620926064375
+                }
+              ]
+            }
+          },
+          {
+            "phase": "early",
+            "part": "hind",
+            "previous": 35,
+            "next": 43,
+            "forward": {
+              "count": 7,
+              "closer": 4,
+              "farther": 3,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 11.882211689176557,
+                  "meanSigned": 8.02701152719756,
+                  "peak": 22.27158898753793
+                },
+                {
+                  "meanAbsolute": 6.2992814392570935,
+                  "meanSigned": -2.059638777677062,
+                  "peak": 9.843402108703454
+                }
+              ]
+            },
+            "up": {
+              "count": 7,
+              "closer": 5,
+              "farther": 2,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 2.7259698993563504,
+                  "meanSigned": 2.443509715123391,
+                  "peak": 4.768068958664129
+                },
+                {
+                  "meanAbsolute": 1.3303231347534077,
+                  "meanSigned": 0.3779859949250478,
+                  "peak": 2.257835814358306
+                }
+              ]
+            }
+          },
+          {
+            "phase": "early",
+            "part": "fore",
+            "previous": 41,
+            "next": 48,
+            "forward": {
+              "count": 5,
+              "closer": 4,
+              "farther": 1,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 10.522224927828116,
+                  "meanSigned": 8.93343427416128,
+                  "peak": 23.62285492332291
+                },
+                {
+                  "meanAbsolute": 5.199525287784082,
+                  "meanSigned": 2.1322399384209625,
+                  "peak": 14.527536091186093
+                }
+              ]
+            },
+            "up": {
+              "count": 5,
+              "closer": 4,
+              "farther": 1,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 4.131619841310945,
+                  "meanSigned": -3.577107080952274,
+                  "peak": 7.694319700789136
+                },
+                {
+                  "meanAbsolute": 4.024400744538238,
+                  "meanSigned": -3.7138283014490128,
+                  "peak": 7.6908032845642955
+                }
+              ]
+            }
+          },
+          {
+            "phase": "later",
+            "part": "otherFore",
+            "previous": 95,
+            "next": 103,
+            "forward": {
+              "count": 6,
+              "closer": 3,
+              "farther": 3,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 8.1871395654224,
+                  "meanSigned": 1.1545018596879446,
+                  "peak": 15.574735710572556
+                },
+                {
+                  "meanAbsolute": 6.92595870354597,
+                  "meanSigned": -4.046241690440937,
+                  "peak": 12.917151945076505
+                }
+              ]
+            },
+            "up": {
+              "count": 6,
+              "closer": 4,
+              "farther": 2,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 3.1901808937814184,
+                  "meanSigned": 3.1901808937814184,
+                  "peak": 5.602301351559831
+                },
+                {
+                  "meanAbsolute": 3.1351379736615854,
+                  "meanSigned": 3.1351379736615854,
+                  "peak": 5.579920369107118
+                }
+              ]
+            }
+          },
+          {
+            "phase": "later",
+            "part": "hind",
+            "previous": 100,
+            "next": 107,
+            "forward": {
+              "count": 5,
+              "closer": 4,
+              "farther": 1,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 14.563517903579699,
+                  "meanSigned": 11.208063182931573,
+                  "peak": 28.5124105133967
+                },
+                {
+                  "meanAbsolute": 8.563745416294873,
+                  "meanSigned": 3.6508363180171806,
+                  "peak": 16.089903199331484
+                }
+              ]
+            },
+            "up": {
+              "count": 5,
+              "closer": 5,
+              "farther": 0,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 2.665267609740288,
+                  "meanSigned": 2.665267609740288,
+                  "peak": 5.741930933633589
+                },
+                {
+                  "meanAbsolute": 1.0902212074627193,
+                  "meanSigned": 0.6458716133639548,
+                  "peak": 2.6540864514888503
+                }
+              ]
+            }
+          },
+          {
+            "phase": "later",
+            "part": "fore",
+            "previous": 102,
+            "next": 112,
+            "forward": {
+              "count": 8,
+              "closer": 7,
+              "farther": 1,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 31.314065856557587,
+                  "meanSigned": 30.23674272150267,
+                  "peak": 76.23445572480477
+                },
+                {
+                  "meanAbsolute": 24.352636828836896,
+                  "meanSigned": 23.020713088683355,
+                  "peak": 58.64319782799329
+                }
+              ]
+            },
+            "up": {
+              "count": 8,
+              "closer": 6,
+              "farther": 2,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 5.4027278038552184,
+                  "meanSigned": 1.1730366890280066,
+                  "peak": 8.603936725584946
+                },
+                {
+                  "meanAbsolute": 5.186714806888326,
+                  "meanSigned": 0.9357146245134309,
+                  "peak": 8.378245116142292
+                }
+              ]
+            }
+          },
+          {
+            "phase": "later",
+            "part": "otherHind",
+            "previous": 104,
+            "next": 115,
+            "forward": {
+              "count": 7,
+              "closer": 7,
+              "farther": 0,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 39.44374997861553,
+                  "meanSigned": 39.44374997861553,
+                  "peak": 71.91272948942158
+                },
+                {
+                  "meanAbsolute": 29.342831139445057,
+                  "meanSigned": 29.342831139445057,
+                  "peak": 56.115417187942285
+                }
+              ]
+            },
+            "up": {
+              "count": 7,
+              "closer": 7,
+              "farther": 0,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 7.636855988202684,
+                  "meanSigned": 7.636855988202684,
+                  "peak": 13.213453098917189
+                },
+                {
+                  "meanAbsolute": 5.119674537590883,
+                  "meanSigned": 5.119674537590883,
+                  "peak": 9.626183625889414
+                }
+              ]
+            }
+          },
+          {
+            "phase": "later",
+            "part": "otherFore",
+            "previous": 112,
+            "next": 121,
+            "forward": {
+              "count": 7,
+              "closer": 4,
+              "farther": 3,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 13.400202385177142,
+                  "meanSigned": 8.545650829660605,
+                  "peak": 27.020811141616672
+                },
+                {
+                  "meanAbsolute": 7.292940712645069,
+                  "meanSigned": 0.5609817598750071,
+                  "peak": 14.277570094164288
+                }
+              ]
+            },
+            "up": {
+              "count": 7,
+              "closer": 3,
+              "farther": 4,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 3.3826769595650523,
+                  "meanSigned": 3.086494531265306,
+                  "peak": 8.90790599254699
+                },
+                {
+                  "meanAbsolute": 3.4381153087067586,
+                  "meanSigned": 2.9349930056741704,
+                  "peak": 8.255256694865725
+                }
+              ]
+            }
+          },
+          {
+            "phase": "later",
+            "part": "hind",
+            "previous": 114,
+            "next": 123,
+            "forward": {
+              "count": 7,
+              "closer": 6,
+              "farther": 1,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 23.196138256909553,
+                  "meanSigned": 23.196138256909553,
+                  "peak": 46.0182922793153
+                },
+                {
+                  "meanAbsolute": 14.086787545175232,
+                  "meanSigned": 13.95197968240946,
+                  "peak": 27.744204126074585
+                }
+              ]
+            },
+            "up": {
+              "count": 7,
+              "closer": 4,
+              "farther": 3,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 2.4766703884173,
+                  "meanSigned": 1.9166170192540615,
+                  "peak": 5.862473129721428
+                },
+                {
+                  "meanAbsolute": 1.952782775017841,
+                  "meanSigned": -0.07122647642080945,
+                  "peak": 3.9217729007565536
+                }
+              ]
+            }
+          },
+          {
+            "phase": "later",
+            "part": "fore",
+            "previous": 121,
+            "next": 128,
+            "forward": {
+              "count": 6,
+              "closer": 0,
+              "farther": 6,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 5.0219635691968945,
+                  "meanSigned": -3.1083197482155795,
+                  "peak": 14.742811075168579
+                },
+                {
+                  "meanAbsolute": 11.937760571191815,
+                  "meanSigned": -11.937760571191815,
+                  "peak": 17.564539842760652
+                }
+              ]
+            },
+            "up": {
+              "count": 6,
+              "closer": 5,
+              "farther": 1,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 2.3588208129507344,
+                  "meanSigned": -1.5038512173704526,
+                  "peak": 5.304216774187372
+                },
+                {
+                  "meanAbsolute": 2.1051673767521213,
+                  "meanSigned": -1.465503527148905,
+                  "peak": 5.30047979422083
+                }
+              ]
+            }
+          },
+          {
+            "phase": "later",
+            "part": "otherHind",
+            "previous": 121,
+            "next": 130,
+            "forward": {
+              "count": 7,
+              "closer": 6,
+              "farther": 1,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 26.87594986015542,
+                  "meanSigned": 25.288541289280012,
+                  "peak": 49.70165203166225
+                },
+                {
+                  "meanAbsolute": 16.29379228607615,
+                  "meanSigned": 14.218719552144702,
+                  "peak": 32.62906431071185
+                }
+              ]
+            },
+            "up": {
+              "count": 7,
+              "closer": 6,
+              "farther": 1,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 3.2131259580549902,
+                  "meanSigned": 3.2131259580549902,
+                  "peak": 5.727223891501182
+                },
+                {
+                  "meanAbsolute": 1.6265942645018434,
+                  "meanSigned": 1.030612885817417,
+                  "peak": 2.5003593616353443
+                }
+              ]
+            }
+          },
+          {
+            "phase": "later",
+            "part": "otherFore",
+            "previous": 128,
+            "next": 135,
+            "forward": {
+              "count": 4,
+              "closer": 1,
+              "farther": 3,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 8.630934608427319,
+                  "meanSigned": -0.08040384286493119,
+                  "peak": 17.101061531124774
+                },
+                {
+                  "meanAbsolute": 7.92293393024142,
+                  "meanSigned": -6.2059407325942235,
+                  "peak": 17.864847830503376
+                }
+              ]
+            },
+            "up": {
+              "count": 4,
+              "closer": 1,
+              "farther": 3,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 3.018339460763031,
+                  "meanSigned": 2.847654119394334,
+                  "peak": 5.4546153403136985
+                },
+                {
+                  "meanAbsolute": 3.041061251057082,
+                  "meanSigned": 2.8648704552476234,
+                  "peak": 5.656660357226621
+                }
+              ]
+            }
+          },
+          {
+            "phase": "later",
+            "part": "hind",
+            "previous": 129,
+            "next": 138,
+            "forward": {
+              "count": 7,
+              "closer": 6,
+              "farther": 1,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 32.01735715043282,
+                  "meanSigned": 32.01735715043282,
+                  "peak": 62.724665168972166
+                },
+                {
+                  "meanAbsolute": 22.024212836571028,
+                  "meanSigned": 21.92472198317021,
+                  "peak": 39.96688483019194
+                }
+              ]
+            },
+            "up": {
+              "count": 7,
+              "closer": 3,
+              "farther": 4,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 2.852389780561089,
+                  "meanSigned": 1.5929474627323592,
+                  "peak": 7.558756222253302
+                },
+                {
+                  "meanAbsolute": 2.074500133786181,
+                  "meanSigned": -0.6369414255669513,
+                  "peak": 3.8976281260094576
+                }
+              ]
+            }
+          },
+          {
+            "phase": "later",
+            "part": "fore",
+            "previous": 136,
+            "next": 143,
+            "forward": {
+              "count": 5,
+              "closer": 2,
+              "farther": 3,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 6.171939464076041,
+                  "meanSigned": 1.3041602384116175,
+                  "peak": 10.517701023281326
+                },
+                {
+                  "meanAbsolute": 6.688358047204301,
+                  "meanSigned": -5.515023881644884,
+                  "peak": 13.10720770591918
+                }
+              ]
+            },
+            "up": {
+              "count": 5,
+              "closer": 2,
+              "farther": 3,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 0.6564469110940054,
+                  "meanSigned": 0.11119299561860799,
+                  "peak": 1.6142378276069882
+                },
+                {
+                  "meanAbsolute": 0.9053504227710137,
+                  "meanSigned": 0.15928977092581925,
+                  "peak": 1.2523684344572104
+                }
+              ]
+            }
+          },
+          {
+            "phase": "later",
+            "part": "otherHind",
+            "previous": 135,
+            "next": 147,
+            "forward": {
+              "count": 8,
+              "closer": 8,
+              "farther": 0,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 48.60186617340199,
+                  "meanSigned": 48.60186617340199,
+                  "peak": 77.93177851609461
+                },
+                {
+                  "meanAbsolute": 35.71746148420008,
+                  "meanSigned": 35.71746148420008,
+                  "peak": 58.014068873270475
+                }
+              ]
+            },
+            "up": {
+              "count": 8,
+              "closer": 7,
+              "farther": 1,
+              "tied": 0,
+              "results": [
+                {
+                  "meanAbsolute": 5.904793720923848,
+                  "meanSigned": 5.904793720923848,
+                  "peak": 11.499589172578425
+                },
+                {
+                  "meanAbsolute": 3.6106394078688737,
+                  "meanSigned": 3.1342586593590287,
+                  "peak": 7.46420754174434
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  },
+  "walk": {
+    "baseline": "separate",
+    "comparisons": {
+      "sighted": {
+        "early": {
+          "headSlope": {
+            "unit": "degrees",
+            "count": 7,
+            "closer": 7,
+            "farther": 0,
+            "tied": 0,
+            "results": [
+              {
+                "meanAbsolute": 20.622677655948355,
+                "meanSigned": -20.622677655948355,
+                "peak": 22.641765709187297
+              },
+              {
+                "meanAbsolute": 1.5763636688751197,
+                "meanSigned": -1.3037911257278876,
+                "peak": 2.7496639549365653
+              }
+            ]
+          },
+          "trunkHeight": {
+            "unit": "px",
+            "count": 19,
+            "closer": 8,
+            "farther": 11,
+            "tied": 0,
+            "results": [
+              {
+                "meanAbsolute": 3.351850737551141,
+                "meanSigned": -1.0602002940726916,
+                "peak": 10.049526460668352
+              },
+              {
+                "meanAbsolute": 3.040695208556355,
+                "meanSigned": -1.8977177995994103,
+                "peak": 10.565309304149448
+              }
+            ]
+          },
+          "trackingDrop": {
+            "unit": "px",
+            "count": 16,
+            "closer": 12,
+            "farther": 4,
+            "tied": 0,
+            "results": [
+              {
+                "meanAbsolute": 6.898035248826404,
+                "meanSigned": -4.851559607354349,
+                "peak": 15.468723297147081
+              },
+              {
+                "meanAbsolute": 3.352729226720806,
+                "meanSigned": 0.9284487782452435,
+                "peak": 9.726351034534277
+              }
+            ]
+          },
+          "brushInner": {
+            "unit": "px",
+            "count": 19,
+            "closer": 16,
+            "farther": 3,
+            "tied": 0,
+            "results": [
+              {
+                "meanAbsolute": 11.313722901785805,
+                "meanSigned": -11.313722901785805,
+                "peak": 19.4849200462661
+              },
+              {
+                "meanAbsolute": 3.9877080154874247,
+                "meanSigned": -0.9740012825680698,
+                "peak": 8.210264010234006
+              }
+            ]
+          },
+          "brushOuter": {
+            "unit": "px",
+            "count": 17,
+            "closer": 17,
+            "farther": 0,
+            "tied": 0,
+            "results": [
+              {
+                "meanAbsolute": 21.17806160464344,
+                "meanSigned": -21.17806160464344,
+                "peak": 34.353079991349624
+              },
+              {
+                "meanAbsolute": 5.201074062163729,
+                "meanSigned": -1.727848644307959,
+                "peak": 12.896495671717735
+              }
+            ]
+          },
+          "dorsal": {
+            "unit": "degrees",
+            "count": 51,
+            "closer": 36,
+            "farther": 15,
+            "tied": 0,
+            "results": [
+              {
+                "meanAbsolute": 2.905540058979734,
+                "meanSigned": 0.8921109315637779,
+                "peak": 9.511443031506218
+              },
+              {
+                "meanAbsolute": 2.0162959431647915,
+                "meanSigned": 0.10355612018839722,
+                "peak": 9.202810321871057
+              }
+            ]
+          }
+        },
+        "transition": {
+          "headSlope": {
+            "unit": "degrees",
+            "count": 4,
+            "closer": 4,
+            "farther": 0,
+            "tied": 0,
+            "results": [
+              {
+                "meanAbsolute": 32.049736145919645,
+                "meanSigned": -32.049736145919645,
+                "peak": 43.44043968070572
+              },
+              {
+                "meanAbsolute": 9.268936689662763,
+                "meanSigned": -9.268936689662763,
+                "peak": 10.851740506879956
+              }
+            ]
+          },
+          "trunkHeight": {
+            "unit": "px",
+            "count": 12,
+            "closer": 6,
+            "farther": 6,
+            "tied": 0,
+            "results": [
+              {
+                "meanAbsolute": 2.5100825415505374,
+                "meanSigned": 1.0794571484211224,
+                "peak": 5.019738245461093
+              },
+              {
+                "meanAbsolute": 2.0329072677376954,
+                "meanSigned": -0.8662373935545232,
+                "peak": 6.74930461870916
+              }
+            ]
+          },
+          "trackingDrop": {
+            "unit": "px",
+            "count": 5,
+            "closer": 5,
+            "farther": 0,
+            "tied": 0,
+            "results": [
+              {
+                "meanAbsolute": 15.964721164015407,
+                "meanSigned": -15.964721164015407,
+                "peak": 30.079716081732787
+              },
+              {
+                "meanAbsolute": 2.7911930511605467,
+                "meanSigned": -2.7911930511605467,
+                "peak": 3.385454192049687
+              }
+            ]
+          },
+          "brushInner": {
+            "unit": "px",
+            "count": 12,
+            "closer": 10,
+            "farther": 2,
+            "tied": 0,
+            "results": [
+              {
+                "meanAbsolute": 7.293647983199619,
+                "meanSigned": -6.774767919452859,
+                "peak": 19.419322485973037
+              },
+              {
+                "meanAbsolute": 3.7076099381118994,
+                "meanSigned": -2.286773598368675,
+                "peak": 8.942525478124207
+              }
+            ]
+          },
+          "brushOuter": {
+            "unit": "px",
+            "count": 12,
+            "closer": 12,
+            "farther": 0,
+            "tied": 0,
+            "results": [
+              {
+                "meanAbsolute": 13.57367406945612,
+                "meanSigned": -13.57367406945612,
+                "peak": 26.89130985678535
+              },
+              {
+                "meanAbsolute": 3.7824238858082375,
+                "meanSigned": -2.6609146951500597,
+                "peak": 7.551635134660008
+              }
+            ]
+          },
+          "dorsal": {
+            "unit": "degrees",
+            "count": 34,
+            "closer": 25,
+            "farther": 9,
+            "tied": 0,
+            "results": [
+              {
+                "meanAbsolute": 1.8214815450943835,
+                "meanSigned": -1.3081264784993465,
+                "peak": 5.712823356432444
+              },
+              {
+                "meanAbsolute": 0.9276326649623049,
+                "meanSigned": -0.3489963484646382,
+                "peak": 3.44915537866203
+              }
+            ]
+          }
+        },
+        "later": {
+          "headSlope": {
+            "unit": "degrees",
+            "count": 11,
+            "closer": 11,
+            "farther": 0,
+            "tied": 0,
+            "results": [
+              {
+                "meanAbsolute": 19.27649211983669,
+                "meanSigned": -19.27649211983669,
+                "peak": 23.46553599932337
+              },
+              {
+                "meanAbsolute": 4.692516034518373,
+                "meanSigned": -4.692516034518373,
+                "peak": 9.959867783947146
+              }
+            ]
+          },
+          "trunkHeight": {
+            "unit": "px",
+            "count": 19,
+            "closer": 17,
+            "farther": 2,
+            "tied": 0,
+            "results": [
+              {
+                "meanAbsolute": 5.70334086352831,
+                "meanSigned": 5.659335880966149,
+                "peak": 11.55090952101786
+              },
+              {
+                "meanAbsolute": 1.6774150135911396,
+                "meanSigned": 0.613239686362256,
+                "peak": 4.807298643908949
+              }
+            ]
+          },
+          "trackingDrop": {
+            "unit": "px",
+            "count": 19,
+            "closer": 14,
+            "farther": 5,
+            "tied": 0,
+            "results": [
+              {
+                "meanAbsolute": 6.495643487337268,
+                "meanSigned": -0.8124274340400216,
+                "peak": 16.24208313610789
+              },
+              {
+                "meanAbsolute": 3.522728258016329,
+                "meanSigned": 2.5252279024962347,
+                "peak": 9.482672092085137
+              }
+            ]
+          },
+          "brushInner": {
+            "unit": "px",
+            "count": 19,
+            "closer": 14,
+            "farther": 5,
+            "tied": 0,
+            "results": [
+              {
+                "meanAbsolute": 7.68857443535308,
+                "meanSigned": -7.668820410153988,
+                "peak": 16.831933654570346
+              },
+              {
+                "meanAbsolute": 3.4007246193589853,
+                "meanSigned": 2.125175708176883,
+                "peak": 9.443637445098972
+              }
+            ]
+          },
+          "brushOuter": {
+            "unit": "px",
+            "count": 19,
+            "closer": 17,
+            "farther": 2,
+            "tied": 0,
+            "results": [
+              {
+                "meanAbsolute": 16.14308656353948,
+                "meanSigned": -16.14308656353948,
+                "peak": 28.48637144650618
+              },
+              {
+                "meanAbsolute": 4.677010666003904,
+                "meanSigned": 2.223984753452147,
+                "peak": 10.654203829178503
+              }
+            ]
+          },
+          "dorsal": {
+            "unit": "degrees",
+            "count": 54,
+            "closer": 41,
+            "farther": 13,
+            "tied": 0,
+            "results": [
+              {
+                "meanAbsolute": 3.400866316487949,
+                "meanSigned": 1.1418021273073033,
+                "peak": 12.70527956192771
+              },
+              {
+                "meanAbsolute": 1.8051869240095144,
+                "meanSigned": 0.13994530401313124,
+                "peak": 9.683582762674257
+              }
+            ]
+          }
+        }
+      },
+      "snowpath": {
+        "early": {
+          "headSlope": {
+            "unit": "degrees",
+            "count": 7,
+            "closer": 7,
+            "farther": 0,
+            "tied": 0,
+            "results": [
+              {
+                "meanAbsolute": 20.622677655948355,
+                "meanSigned": -20.622677655948355,
+                "peak": 22.641765709187297
+              },
+              {
+                "meanAbsolute": 1.5763636688751197,
+                "meanSigned": -1.3037911257278876,
+                "peak": 2.7496639549365653
+              }
+            ]
+          },
+          "trunkHeight": {
+            "unit": "px",
+            "count": 19,
+            "closer": 8,
+            "farther": 11,
+            "tied": 0,
+            "results": [
+              {
+                "meanAbsolute": 3.351850737551141,
+                "meanSigned": -1.0602002940726916,
+                "peak": 10.049526460668352
+              },
+              {
+                "meanAbsolute": 3.040695208556355,
+                "meanSigned": -1.8977177995994103,
+                "peak": 10.565309304149448
+              }
+            ]
+          },
+          "trackingDrop": {
+            "unit": "px",
+            "count": 16,
+            "closer": 12,
+            "farther": 4,
+            "tied": 0,
+            "results": [
+              {
+                "meanAbsolute": 6.898035248826404,
+                "meanSigned": -4.851559607354349,
+                "peak": 15.468723297147081
+              },
+              {
+                "meanAbsolute": 3.352729226720806,
+                "meanSigned": 0.9284487782452435,
+                "peak": 9.726351034534277
+              }
+            ]
+          },
+          "brushInner": {
+            "unit": "px",
+            "count": 19,
+            "closer": 16,
+            "farther": 3,
+            "tied": 0,
+            "results": [
+              {
+                "meanAbsolute": 11.313722901785805,
+                "meanSigned": -11.313722901785805,
+                "peak": 19.4849200462661
+              },
+              {
+                "meanAbsolute": 3.9877080154874247,
+                "meanSigned": -0.9740012825680698,
+                "peak": 8.210264010234006
+              }
+            ]
+          },
+          "brushOuter": {
+            "unit": "px",
+            "count": 17,
+            "closer": 17,
+            "farther": 0,
+            "tied": 0,
+            "results": [
+              {
+                "meanAbsolute": 21.17806160464344,
+                "meanSigned": -21.17806160464344,
+                "peak": 34.353079991349624
+              },
+              {
+                "meanAbsolute": 5.201074062163729,
+                "meanSigned": -1.727848644307959,
+                "peak": 12.896495671717735
+              }
+            ]
+          },
+          "dorsal": {
+            "unit": "degrees",
+            "count": 51,
+            "closer": 36,
+            "farther": 15,
+            "tied": 0,
+            "results": [
+              {
+                "meanAbsolute": 2.905540058979734,
+                "meanSigned": 0.8921109315637779,
+                "peak": 9.511443031506218
+              },
+              {
+                "meanAbsolute": 2.0162959431647915,
+                "meanSigned": 0.10355612018839722,
+                "peak": 9.202810321871057
+              }
+            ]
+          }
+        },
+        "transition": {
+          "headSlope": {
+            "unit": "degrees",
+            "count": 4,
+            "closer": 4,
+            "farther": 0,
+            "tied": 0,
+            "results": [
+              {
+                "meanAbsolute": 32.049736145919645,
+                "meanSigned": -32.049736145919645,
+                "peak": 43.44043968070572
+              },
+              {
+                "meanAbsolute": 9.268936689662763,
+                "meanSigned": -9.268936689662763,
+                "peak": 10.851740506879956
+              }
+            ]
+          },
+          "trunkHeight": {
+            "unit": "px",
+            "count": 12,
+            "closer": 6,
+            "farther": 6,
+            "tied": 0,
+            "results": [
+              {
+                "meanAbsolute": 2.5100825415505374,
+                "meanSigned": 1.0794571484211224,
+                "peak": 5.019738245461093
+              },
+              {
+                "meanAbsolute": 2.0329072677376954,
+                "meanSigned": -0.8662373935545232,
+                "peak": 6.74930461870916
+              }
+            ]
+          },
+          "trackingDrop": {
+            "unit": "px",
+            "count": 5,
+            "closer": 5,
+            "farther": 0,
+            "tied": 0,
+            "results": [
+              {
+                "meanAbsolute": 15.964721164015407,
+                "meanSigned": -15.964721164015407,
+                "peak": 30.079716081732787
+              },
+              {
+                "meanAbsolute": 2.7911930511605467,
+                "meanSigned": -2.7911930511605467,
+                "peak": 3.385454192049687
+              }
+            ]
+          },
+          "brushInner": {
+            "unit": "px",
+            "count": 12,
+            "closer": 10,
+            "farther": 2,
+            "tied": 0,
+            "results": [
+              {
+                "meanAbsolute": 7.293647983199619,
+                "meanSigned": -6.774767919452859,
+                "peak": 19.419322485973037
+              },
+              {
+                "meanAbsolute": 3.7076099381118994,
+                "meanSigned": -2.286773598368675,
+                "peak": 8.942525478124207
+              }
+            ]
+          },
+          "brushOuter": {
+            "unit": "px",
+            "count": 12,
+            "closer": 12,
+            "farther": 0,
+            "tied": 0,
+            "results": [
+              {
+                "meanAbsolute": 13.57367406945612,
+                "meanSigned": -13.57367406945612,
+                "peak": 26.89130985678535
+              },
+              {
+                "meanAbsolute": 3.7824238858082375,
+                "meanSigned": -2.6609146951500597,
+                "peak": 7.551635134660008
+              }
+            ]
+          },
+          "dorsal": {
+            "unit": "degrees",
+            "count": 34,
+            "closer": 25,
+            "farther": 9,
+            "tied": 0,
+            "results": [
+              {
+                "meanAbsolute": 1.8214815450943835,
+                "meanSigned": -1.3081264784993465,
+                "peak": 5.712823356432444
+              },
+              {
+                "meanAbsolute": 0.9276326649623049,
+                "meanSigned": -0.3489963484646382,
+                "peak": 3.44915537866203
+              }
+            ]
+          }
+        },
+        "later": {
+          "headSlope": {
+            "unit": "degrees",
+            "count": 11,
+            "closer": 11,
+            "farther": 0,
+            "tied": 0,
+            "results": [
+              {
+                "meanAbsolute": 19.27649211983669,
+                "meanSigned": -19.27649211983669,
+                "peak": 23.46553599932337
+              },
+              {
+                "meanAbsolute": 4.692516034518373,
+                "meanSigned": -4.692516034518373,
+                "peak": 9.959867783947146
+              }
+            ]
+          },
+          "trunkHeight": {
+            "unit": "px",
+            "count": 19,
+            "closer": 17,
+            "farther": 2,
+            "tied": 0,
+            "results": [
+              {
+                "meanAbsolute": 5.70334086352831,
+                "meanSigned": 5.659335880966149,
+                "peak": 11.55090952101786
+              },
+              {
+                "meanAbsolute": 1.6774150135911396,
+                "meanSigned": 0.613239686362256,
+                "peak": 4.807298643908949
+              }
+            ]
+          },
+          "trackingDrop": {
+            "unit": "px",
+            "count": 19,
+            "closer": 14,
+            "farther": 5,
+            "tied": 0,
+            "results": [
+              {
+                "meanAbsolute": 6.495643487337268,
+                "meanSigned": -0.8124274340400216,
+                "peak": 16.24208313610789
+              },
+              {
+                "meanAbsolute": 3.522728258016329,
+                "meanSigned": 2.5252279024962347,
+                "peak": 9.482672092085137
+              }
+            ]
+          },
+          "brushInner": {
+            "unit": "px",
+            "count": 19,
+            "closer": 14,
+            "farther": 5,
+            "tied": 0,
+            "results": [
+              {
+                "meanAbsolute": 7.68857443535308,
+                "meanSigned": -7.668820410153988,
+                "peak": 16.831933654570346
+              },
+              {
+                "meanAbsolute": 3.4007246193589853,
+                "meanSigned": 2.125175708176883,
+                "peak": 9.443637445098972
+              }
+            ]
+          },
+          "brushOuter": {
+            "unit": "px",
+            "count": 19,
+            "closer": 17,
+            "farther": 2,
+            "tied": 0,
+            "results": [
+              {
+                "meanAbsolute": 16.14308656353948,
+                "meanSigned": -16.14308656353948,
+                "peak": 28.48637144650618
+              },
+              {
+                "meanAbsolute": 4.677010666003904,
+                "meanSigned": 2.223984753452147,
+                "peak": 10.654203829178503
+              }
+            ]
+          },
+          "dorsal": {
+            "unit": "degrees",
+            "count": 54,
+            "closer": 41,
+            "farther": 13,
+            "tied": 0,
+            "results": [
+              {
+                "meanAbsolute": 3.400866316487949,
+                "meanSigned": 1.1418021273073033,
+                "peak": 12.70527956192771
+              },
+              {
+                "meanAbsolute": 1.8051869240095144,
+                "meanSigned": 0.13994530401313124,
+                "peak": 9.683582762674257
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "gates": {
+    "pairs": true,
+    "contacts": true,
+    "prior": true,
+    "recovery": true,
+    "posture": true,
+    "tracked": true
+  },
+  "passed": true
+}

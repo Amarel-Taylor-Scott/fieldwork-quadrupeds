@@ -8,7 +8,7 @@ import {articulation} from './articulation.mjs';
 import {tissue} from './tissue.mjs';
 import {anatomy,sectionMaterial} from './anatomy.mjs';
 import {expression} from './expression.mjs';
-import {refine} from './refine.mjs';
+import {refine,refineLayers} from './refine.mjs';
 import {pads} from './pads.mjs';
 import {fibers} from './fibers.mjs';
 
@@ -58,6 +58,7 @@ export function creature(key,settings,asset,options={}){
  if(!['compact','studio','cinema'].includes(quality))throw Error('Unknown mesh resolution');
  const high=quality!=='compact'?refine(asset,solver.graph,settings.finish.detail,accel):null;
  const displayMesh=high?.surface??asset;
+ const refined=high?refineLayers(high,settings):null;
  const count=displayMesh.vertices;
  const refinedIndex=new T.BufferAttribute(displayMesh.triangles,1);
  const evaluated=[];
@@ -142,7 +143,8 @@ export function creature(key,settings,asset,options={}){
      const geo=part.geometry;
      if(high){
        const pair=evaluated.find(b=>b.geo===geo);
-       high.apply(pair.positions,pair.source);
+       refined.update(solver.norm,revision);
+       refined.layer(pair.positions,pair.source);
      }
      geo.attributes.position.needsUpdate=true;
      if(accel)accel.normals(geo);else geo.computeVertexNormals();

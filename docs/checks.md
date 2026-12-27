@@ -9,7 +9,7 @@ npm test
 python3 -m tools.review --out dist/reviews
 ```
 
-The second command runs the ten numerical reviews in [the review list](../config/review.json). Each writes a checked result in a directory keyed to the source. An unchanged run reuses completed results. Choose a new output folder to repeat everything from scratch. Assets, code or configuration changes produce a new key. The review has no timer, network service or background worker. Unit tests, optional browser tests and studies with recordings are separate commands.
+The second command runs the fourteen numerical reviews in [the review list](../config/review.json). Each writes a checked result in a directory keyed to the source. An unchanged run reuses completed results. Choose a new output folder to repeat everything from scratch. Assets, code or configuration changes produce a new key. The review has no timer, network service or background worker. Unit tests, optional browser tests and studies with recordings are separate commands.
 
 | Question | Command for one review | What to inspect |
 | --- | --- | --- |
@@ -23,8 +23,22 @@ The second command runs the ten numerical reviews in [the review list](../config
 | Is the subject in frame? | `npm run audit:framing` | Projected bounds, edit alignment, planted world anchors |
 | Does the nose enter the acorn? | `node tools/audit-object.mjs stories/a-small-return.json '{"fps":120}'` | Approach, minimum gap and speed at the transfer |
 | Does the cut hold together? | `node tools/audit-story.mjs stories/a-small-return.json '{"fps":30,"detail":1}'` | Every output time, both actors, grasp distance and camera motion |
+| Can the model follow the recorded paw, coat edge and muzzle? | `npm run audit:snow` | Raw pixel and angle errors, including each swing where the new take performs worse |
+| Does a limb pass through itself or another leg? | `node tools/audit-passage.mjs sighted '{"steps":2,"proximal":true,"within":true,"sections":true,"detail":true}'` | First triangle witness per pair, support count, any emergency correction |
+| Does a direct seek change that result? | `node tools/audit-passage.mjs sighted '{"staticPose":true,"proximal":true,"within":true,"sections":true}'` | A fresh skin solve at each of the 147 recording times |
+| Does a fold survive subdivision? | `node tools/audit-layers.mjs sighted '{"steps":2}'` | Signed area of each surface and separation in the transported normal direction |
 
-## Stride comparison checks
+See [Following prints](snow-walk.md) for the camera, observation boundaries, failed attempts and exact source checks. The leg test covers faces whose three corners belong to one limb. Adjacent faces and mixed attachments are outside that test.
+
+## Snow walk checks in 4.2
+
+Start with the [foot and head measurements](snow-4.2.json) and the [leg and layer checks](limbs-4.2.json). See [Following prints](snow-walk.md) for the failed attempts, camera assumptions and limits of the comparison. The [numerical report](numeric-4.2.json) covers all fourteen commands. The [offline browser check](offline-4.2.json) names the exact HTML tested.
+
+The public animation and the local comparison each have 147 distinct times, with four frames per time for quarter speed. After decoding all 588 frames in each movie, I compared each frame to the corresponding saved render at 240 × 135. The largest frame mean absolute difference across color channels and pixels was 1.19 or less on a 0–255 scale. This detects some ordering and encoding problems. It cannot catch a small error confined to a few pixels.
+
+For the local comparison I also compared the camera crop with separately decoded source frames. At 146 of 147 times, the intended frame was closer than either neighbor. At the first time the preceding frame tied. Only the original animation and marks are in the public movie.
+
+## Stride comparison checks in 4.1
 
 Across seven comparisons, 39 camera paths covered 4,500 paired frames including repeated instants for different variants and parts. The checks projected 17,388 model points and 6,714 registered rings. The nearest center was 20.60 pixels from an edge in the full view and 46.00 pixels away in the detail view. The margin required by the overlay is 12.8 pixels on the 800 × 460 canvas. This measures framing of the selected points. A close-up intentionally crops other parts of the animal.
 

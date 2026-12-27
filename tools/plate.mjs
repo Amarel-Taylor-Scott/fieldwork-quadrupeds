@@ -91,7 +91,7 @@ window.plate=({config:c,video})=>{
    for(const j of [0,1])dot(x(frame),y(item.values[j][key]),8,c.ink[j]);
    const top=video?608:767;
    card(1370,top,right-1370,975-top,c.tint);
-   const title=video?'Mean absolute error':'Absolute error · mean';
+   const title='Mean absolute error';
    words(title,1404,top+46,'30px Georgia,serif',cream);
    label(sequence.summary+'   /   '+score.count+' marks',1404,top+83);
    score.errors.forEach((e,i)=>{

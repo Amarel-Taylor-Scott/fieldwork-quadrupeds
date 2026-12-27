@@ -10,6 +10,8 @@ Fieldwork is a Three.js animation project with seven editable animal profiles. T
 
 Play the rendered film in [HD](https://github.com/Amarel-Taylor-Scott/fieldwork-quadrupeds/releases/download/v4.0.0/A-Small-Return-HD.mp4) or [4K](https://github.com/Amarel-Taylor-Scott/fieldwork-quadrupeds/releases/download/v4.0.0/A-Small-Return-UHD.mp4). Both are silent MP4 files. The [interactive story](https://amarel-taylor-scott.github.io/fieldwork-quadrupeds/story.html) lets you change the shot.
 
+**[Follow the fox in snow](https://amarel-taylor-scott.github.io/fieldwork-quadrupeds/?clip=sighted&camera=side&stage=snow)**. Watch the pause, then [stop on the head turn](https://amarel-taylor-scott.github.io/fieldwork-quadrupeds/compare.html?take=walk&variant=sighted&axis=headSlope&lens=follow&frame=83). The [new study](docs/snow-walk.md) follows where each paw lands and why a change to the wrist also changed the skin around the elbow.
+
 ## Run it
 
 Use a recent browser with WebGL 2. The standalone HTML in [Releases](https://github.com/Amarel-Taylor-Scott/fieldwork-quadrupeds/releases) includes all three studios, generated geometry, measurements and Three.js. Download it and open it locally. No internet connection is required. If live playback is slow, choose compact detail or play the rendered film.
@@ -37,6 +39,8 @@ The base mesh has 24,720 triangles per animal. The finer surface has 98,880. Lay
 [How the rig works](docs/rig.md) · [First embedded animal](examples/starter.html) · [Profile settings](config/profiles.json)
 
 ### 2. Check the stride against observations
+
+[Follow a forepaw through the swing](https://amarel-taylor-scott.github.io/fieldwork-quadrupeds/compare.html?take=flight&variant=sighted&axis=trailOtherFore&frame=115&lens=follow&view=skin) or [select a pair of prints](https://amarel-taylor-scott.github.io/fieldwork-quadrupeds/compare.html?take=trail&variant=trace&frame=109&axis=trailHind). Across twelve later swings in the snow recording, the updated paw path was closer to 67 horizontal measurements and farther from 10. [Following prints](docs/snow-walk.md) shows the intermediate models and the evidence used to revise them. This comparison measures a reconstruction of the same shot.
 
 [![A hind leg folds up under the fox. The second pose is closer to the filmed marks.](media/stride-detail.webp)](https://amarel-taylor-scott.github.io/fieldwork-quadrupeds/compare.html?take=posture&axis=rearAngle&lens=follow&frame=776)
 

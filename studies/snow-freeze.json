@@ -1,0 +1,46 @@
+{
+  "shot": "6f971d24b8dabc95c301eff4cf636b2e45d60fbb76c691aa97b0891548d2ce2e",
+  "fitThrough": 56,
+  "inspection": [
+    2,
+    148
+  ],
+  "later": [
+    93,
+    148
+  ],
+  "inputs": {
+    "studies/snow-arc.json": "5bf4b56e552e5b7f4645cc06e5c00ea426c11e0ee3a35c5212db7c1efd2d5e95",
+    "studies/trail-camera.json": "68c67b5a44b0987cca14c46334d45c57590d75f3fdb0c737775e9f370a0e1510",
+    "studies/marks/snow-body.csv": "3b2c462257b601b8cae0aeae51722c1588f6c594c01d7212f30a76eb0c03f07e",
+    "studies/marks/snow-scale.csv": "2cd8fe75052dcbb92c1e16f2929a28f528b5c05867ccefc606a50672de5d8579",
+    "studies/marks/snow-events.csv": "715d2aa823b67fa38d0b7075a6f732c5b4786b80e07f186ebe6c3b99bb52954f",
+    "studies/marks/snow-flight.csv": "9c1bc88904c3ab8a1f5d81227baedcaf3c7e5ad3af15eb1092ec10c2388b01c1"
+  },
+  "records": [
+    {
+      "name": "separate",
+      "clip": "2843ab6794fff3cbe3ed62d430e386425661e68d3e2c7ef697d6e0ad54260b63",
+      "frames": 147,
+      "positions": "b408bcc3085d92fed64990b5e600a975410a45b59f35112862a4dbf0e6301264"
+    },
+    {
+      "name": "snow",
+      "clip": "9b5c30c242cd7d759948f1ca50c4e3139fc7be1524c6c0533c2142e503d6a546",
+      "frames": 147,
+      "positions": "9ec167a279839ee7441f29ffa8fe0ace4f0d738c3ac75becaf28aca1af3d70b7"
+    },
+    {
+      "name": "trace",
+      "clip": "098e8405ab4b75bbd34c9fc7d923aad003fea8bacf7174ad1467cf50772521d1",
+      "frames": 147,
+      "positions": "76e18bb9afcd710939bd57c4da57bdd813998732f82d7ff37eb3bf9e9af6e415"
+    },
+    {
+      "name": "arc",
+      "clip": "51927ae73142df3913dccf40e8a9b571e1e3302617356b9d547a1fe8e681e767",
+      "frames": 147,
+      "positions": "362b6d09d504bce2f1c9c9a78a9b1fc8fc122adcf600db3d39f1480e79b26432"
+    }
+  ]
+}

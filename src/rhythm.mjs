@@ -59,8 +59,8 @@ export function temporal(s,settings,time,mode,input={}){
  const target=clamp(input.lookX??0,-1,1),vertical=clamp(input.lookY??0,-1,1);
  const headSignal=curve(c.scan,period);
  const glance=curve(c.scan,period+c.eyeLeads/c.lookPeriod);
- const yaw=g.look*(amount*headSignal+target*.65);
- const gazeX=clamp((glance-headSignal)*2.41+glance*amount*.26+target*.786+Math.sin(17*time)*d.gazeDrift,-1,1);
+ const yaw=g.look*(amount*headSignal+target*.65)+(signal?.turn??0);
+ const gazeX=clamp((glance-headSignal)*2.41+glance*amount*.26+target*.786+(signal?.eyes??0)+Math.sin(17*time)*d.gazeDrift,-1,1);
  const gazeY=clamp(.263*Math.sin(4.25*time)+vertical+.088*Math.cos(9*time),-1,1);
  const attentive=mode==='look'?1:.46;
  const pitch=c.baseAngle+attentive*(.047*Math.sin(3.53*time)+.083*Math.cos(1.04*time))+.249*vertical
@@ -93,6 +93,10 @@ export function temporal(s,settings,time,mode,input={}){
    breathing,crouch,flight,jump,lift,rest,nose,sniff,quick,fast,activity,
    guide,weight,face:{yaw,pitch:nod,dip:dip-(guide?guide.limits.neck*change:0),gazeX,gazeY,blink,dilation:1+.043*Math.sin(time*1.39),sniff},
    slope,bob,roll,pitchAxis,yawAxis,bodySway,arch},input,s,settings.acting);
+ if(signal?.support==='trail'&&!input.performance){
+   state.earTurn=signal.earTurn;
+   state.earBend=signal.prick;
+ }
  // A moving actor enters this pose continuously through the plant planner.
  // Recorded contacts and fixed-speed cycles keep their absolute landmarks.
  const stance=settings.mechanics.stance[input.profile];
@@ -106,6 +110,17 @@ export function temporal(s,settings,time,mode,input={}){
    state.face.pitch-=stance.retract*free;
  }
  return state;
+}
+
+// A recovering forepaw passes just inside the incoming hind foot.
+// A side view cannot determine this lateral component. It is a
+// smooth geometric prior in paw widths, zero at both ends of a swing.
+export function lane(guide,index,width,down,q){
+ const fore=index<2,role=fore?0:1;
+ const [a,b,c,d]=fore?guide.fore:guide.hind;
+ const air=down?0:ramp(a,b,q)*ramp(d,c,q);
+ const side=index%2?1:-1;
+ return side*(fore?-1:1)*width*(guide.stanceWidths[role]+guide.widths[role]*air);
 }
 
 export function contact(index,p,s,c){
@@ -150,7 +165,9 @@ export function contact(index,p,s,c){
  if(p.posture&&!p.controls.plant)dz+=home(p.posture.stance,fore,side)*p.posture.strength;
  const place=leg?leg.bias:p.guide?(fore?p.guide.fore:p.guide.gain.anchor)*clamp(p.controls.transfer??1):0;
  const track=p.controls.plant?.(index,h,duty,sidePointFor(s,fore,side),place,leg);
- return {id:index,phase:h,duty,loaded,fore,front,side,dz,raise,fold,ankle,...track};
+ const space=p.signal?.passage;
+ const dx=space?lane(space,index,s.pads.width,loaded,p.signal.limbs[index].progress):0;
+ return {id:index,phase:h,duty,loaded,fore,front,side,dz,raise,fold,ankle,dx,...track};
 }
 
 function sidePointFor(s,fore,side){

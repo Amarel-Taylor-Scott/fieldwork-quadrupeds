@@ -264,6 +264,46 @@ export function tissue(s,asset,settings,restNormals,accel){
  const recover=residual(asset,graph,skin,norm,mass,cfg);
  const straighten=projection(asset,graph,skin,transport,mass,cfg,accel);
  const nativeRelax=accel?.prepare(asset,graph,mass,norm,skin,c);
+ // Move the inside of the upper sleeve away from the forearm as the
+ // elbow closes. The taper follows the forearm radius. Pinned points
+ // yield less. Solve the skin, fat and inner surface together below.
+ const sleeves=offsets.map(()=>[]);
+ const sleeveIds=offsets.map((_,id)=>drivers.indexOf('limb'+id+'0'));
+ const contactLayer=settings.mechanics.recovery.cushion;
+ for(let i=0;i<n;i++){
+   for(let k=0;k<influences;k++){
+     const j=i*influences+k,id=sleeveIds.indexOf(indices[j]);
+     if(id<0||weights[j]<=contactLayer.influence[0])continue;
+     sleeves[id].push([i,ramp(...contactLayer.influence,weights[j])]);
+   }
+ }
+ function cushion(pose){
+   if(!pose.state.signal?.passage)return;
+   const c=settings.mechanics.recovery.cushion;
+   for(const {fore,id,phase,chain} of pose.links){
+     if(!fore||phase.loaded)continue;
+     const [shoulder,elbow,wrist]=chain;
+     const upper=shoulder.clone().sub(elbow).normalize(),lower=wrist.clone().sub(elbow);
+     const span=lower.length();
+     lower.normalize();
+     const weight=ramp(c.begin,c.full,upper.angleTo(lower));
+     if(!weight)continue;
+     const outward=upper.addScaledVector(lower,-upper.dot(lower)).normalize();
+     const cross=vec().crossVectors(lower,outward);
+     const [wide,narrow,bulge]=s.widths.fore[1],rel=vec(),point=vec();
+     for(const [i,share] of sleeves[id]){
+       point.fromArray(skin,3*i);
+       rel.subVectors(point,elbow);
+       const along=rel.dot(lower),u=clamp(along/span);
+       const radius=lerp(wide,narrow,u)+bulge*Math.sin(Math.PI*u);
+       const gate=weight*share*ramp(...c.near,along/radius)*ramp(c.edge[1],c.edge[0],Math.abs(rel.dot(cross))/radius);
+       if(!gate)continue;
+       const overlap=(1+c.padding)*radius-rel.dot(outward);
+       const amount=Math.min(c.cap*radius,(overlap+Math.hypot(overlap,c.soft*radius))/2);
+       point.addScaledVector(outward,amount*gate*(1-c.pin*pin[i])).toArray(skin,3*i);
+     }
+   }
+ }
  function solve(pose){
    const tan=Math.tan(pose.state.slope),floor=i=>skin[i*3+1]+tan*skin[i*3+2];
    const gaps=pose.links.map(({id,phase})=>{
@@ -278,6 +318,7 @@ export function tissue(s,asset,settings,restNormals,accel){
      skin[3*i+1]+=correction;
      pushed=Math.max(pushed,correction);
    }
+   cushion(pose);
    metric.active=straighten();
    if(nativeRelax)nativeRelax();else for(let i=0;i<Math.max(c.passes,c.orientationPasses);i++){
      if(i<c.passes)edgesPass();
@@ -307,7 +348,7 @@ export function tissue(s,asset,settings,restNormals,accel){
    interval=cold?0:h;at=now;
    face.apply(pose,skin);
    solve(pose);
-   layers.step();
+   layers.step(pose.state.signal?.passage);
    cold=false;
  }
  return {step,reset,capture,resume,face,metric,skin:layers.skin,fat:layers.fat,inner:layers.inner,envelope:skin,layers,graph,glide,bands,thick,norm,seams,feet,rails,inertia,goal,mass,rotation:transport};

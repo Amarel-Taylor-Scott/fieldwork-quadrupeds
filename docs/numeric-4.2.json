@@ -1,0 +1,539 @@
+{
+  "source": "c3197d802a89cc0931a4468669405c8d3b18a179430c3e9fbe2e7f6d153e5345",
+  "summary": {
+    "gates": {
+      "joints": true,
+      "mesh": true,
+      "tissue": true,
+      "clock": true,
+      "runtime": true,
+      "face": true,
+      "framing": true,
+      "projection": true,
+      "snow": true,
+      "passage": true,
+      "seek": true,
+      "layers": true,
+      "contact": true,
+      "story": true,
+      "replay": true
+    },
+    "projection": {
+      "centers": 31500,
+      "detail": 45.999999999999886,
+      "frames": 10968,
+      "full": 17.455728607292453,
+      "plans": 83,
+      "rings": 12650,
+      "safety": 12.799999999999999,
+      "sequences": 10
+    },
+    "snow": {
+      "clip": "sighted",
+      "after": 93,
+      "pairedToes": {
+        "count": 82,
+        "results": [
+          {
+            "meanAbsolute": 8.847846013738165,
+            "meanSigned": -2.5194803952209504,
+            "peak": 19.902261766482525
+          },
+          {
+            "meanAbsolute": 2.714526239264523,
+            "meanSigned": -0.47332030053941276,
+            "peak": 11.420974703650472
+          }
+        ]
+      },
+      "printGap": {
+        "count": 5,
+        "results": [
+          {
+            "meanAbsolute": 11.120734330715049,
+            "meanSigned": 7.204751639024062,
+            "peak": 19.392422716216515
+          },
+          {
+            "meanAbsolute": 2.7249223324775356,
+            "meanSigned": 1.2256866616804019,
+            "peak": 6.256411628797878
+          }
+        ]
+      },
+      "moving": {
+        "fore": {
+          "forward": {
+            "closer": 29,
+            "count": 36,
+            "farther": 7,
+            "results": [
+              {
+                "meanAbsolute": 13.581999947514053,
+                "meanSigned": 8.227493779696616,
+                "peak": 76.23445572480477
+              },
+              {
+                "meanAbsolute": 5.065373690897417,
+                "meanSigned": 0.09712134315604068,
+                "peak": 15.871688280522976
+              }
+            ],
+            "tied": 0
+          },
+          "swings": 6,
+          "up": {
+            "closer": 23,
+            "count": 36,
+            "farther": 13,
+            "results": [
+              {
+                "meanAbsolute": 3.209726771853115,
+                "meanSigned": 1.4737309651449264,
+                "peak": 8.90790599254699
+              },
+              {
+                "meanAbsolute": 2.5386737093090197,
+                "meanSigned": 0.9785124473990623,
+                "peak": 8.255256694865725
+              }
+            ],
+            "tied": 0
+          }
+        },
+        "hind": {
+          "forward": {
+            "closer": 38,
+            "count": 41,
+            "farther": 3,
+            "results": [
+              {
+                "meanAbsolute": 32.00889964946116,
+                "meanSigned": 31.32867687874486,
+                "peak": 77.93177851609461
+              },
+              {
+                "meanAbsolute": 3.7562917671169274,
+                "meanSigned": 1.1951749950705997,
+                "peak": 11.664239801798802
+              }
+            ],
+            "tied": 0
+          },
+          "swings": 6,
+          "up": {
+            "closer": 29,
+            "count": 41,
+            "farther": 12,
+            "results": [
+              {
+                "meanAbsolute": 4.239462990798652,
+                "meanSigned": 3.928817385702461,
+                "peak": 13.213453098917189
+              },
+              {
+                "meanAbsolute": 1.7837125998333674,
+                "meanSigned": 0.47072916692860367,
+                "peak": 5.1944402902233
+              }
+            ],
+            "tied": 0
+          }
+        }
+      },
+      "body": {
+        "brushInner": {
+          "closer": 14,
+          "count": 19,
+          "farther": 5,
+          "results": [
+            {
+              "meanAbsolute": 7.68857443535308,
+              "meanSigned": -7.668820410153988,
+              "peak": 16.831933654570346
+            },
+            {
+              "meanAbsolute": 3.4007246193589853,
+              "meanSigned": 2.125175708176883,
+              "peak": 9.443637445098972
+            }
+          ],
+          "tied": 0,
+          "unit": "px"
+        },
+        "brushOuter": {
+          "closer": 17,
+          "count": 19,
+          "farther": 2,
+          "results": [
+            {
+              "meanAbsolute": 16.14308656353948,
+              "meanSigned": -16.14308656353948,
+              "peak": 28.48637144650618
+            },
+            {
+              "meanAbsolute": 4.677010666003904,
+              "meanSigned": 2.223984753452147,
+              "peak": 10.654203829178503
+            }
+          ],
+          "tied": 0,
+          "unit": "px"
+        },
+        "dorsal": {
+          "closer": 41,
+          "count": 54,
+          "farther": 13,
+          "results": [
+            {
+              "meanAbsolute": 3.400866316487949,
+              "meanSigned": 1.1418021273073033,
+              "peak": 12.70527956192771
+            },
+            {
+              "meanAbsolute": 1.8051869240095144,
+              "meanSigned": 0.13994530401313124,
+              "peak": 9.683582762674257
+            }
+          ],
+          "tied": 0,
+          "unit": "degrees"
+        },
+        "headSlope": {
+          "closer": 11,
+          "count": 11,
+          "farther": 0,
+          "results": [
+            {
+              "meanAbsolute": 19.27649211983669,
+              "meanSigned": -19.27649211983669,
+              "peak": 23.46553599932337
+            },
+            {
+              "meanAbsolute": 4.692516034518373,
+              "meanSigned": -4.692516034518373,
+              "peak": 9.959867783947146
+            }
+          ],
+          "tied": 0,
+          "unit": "degrees"
+        },
+        "trackingDrop": {
+          "closer": 14,
+          "count": 19,
+          "farther": 5,
+          "results": [
+            {
+              "meanAbsolute": 6.495643487337268,
+              "meanSigned": -0.8124274340400216,
+              "peak": 16.24208313610789
+            },
+            {
+              "meanAbsolute": 3.522728258016329,
+              "meanSigned": 2.5252279024962347,
+              "peak": 9.482672092085137
+            }
+          ],
+          "tied": 0,
+          "unit": "px"
+        },
+        "trunkHeight": {
+          "closer": 17,
+          "count": 19,
+          "farther": 2,
+          "results": [
+            {
+              "meanAbsolute": 5.70334086352831,
+              "meanSigned": 5.659335880966149,
+              "peak": 11.55090952101786
+            },
+            {
+              "meanAbsolute": 1.6774150135911396,
+              "meanSigned": 0.613239686362256,
+              "peak": 4.807298643908949
+            }
+          ],
+          "tied": 0,
+          "unit": "px"
+        }
+      },
+      "poses": 293,
+      "rate": 60,
+      "legs": [
+        5426,
+        7060,
+        8064,
+        10569
+      ],
+      "hits": {
+        "envelope": 0,
+        "fat": 0,
+        "inner": 0,
+        "skin": 0
+      },
+      "support": [
+        0,
+        23,
+        175,
+        68,
+        27
+      ],
+      "seek": {
+        "poses": 147,
+        "rate": 30,
+        "legs": [
+          1326,
+          1731,
+          1958,
+          2582
+        ],
+        "hits": {
+          "envelope": 0,
+          "fat": 0,
+          "inner": 0,
+          "skin": 0
+        },
+        "support": [
+          0,
+          8,
+          80,
+          45,
+          14
+        ]
+      },
+      "layerPoses": 293,
+      "layerRate": 60,
+      "triangles": 144859200,
+      "reversed": 0,
+      "crossed": 0
+    },
+    "poseSamples": 26880,
+    "supportSlipFraction": {
+      "bear": {
+        "run": 0.0028745286952378333,
+        "slope": 0.0025834801069451762,
+        "trot": 0.002655745660993883,
+        "walk": 0.0025562109300129292
+      },
+      "capybara": {
+        "run": 0.0028591821352057156,
+        "slope": 0.0024105681022207393,
+        "trot": 0.0025192708430594145,
+        "walk": 0.002376576329722406
+      },
+      "cat": {
+        "run": 0.003257366136662089,
+        "slope": 0.001694855699486508,
+        "trot": 0.0025938565357977385,
+        "walk": 0.0016663991263192995
+      },
+      "dog": {
+        "run": 0.004275852792854817,
+        "slope": 0.0031804228986712225,
+        "trot": 0.0035734575493152542,
+        "walk": 0.003115742998268751
+      },
+      "fox": {
+        "run": 0.003001721811598166,
+        "slope": 0.002371007355592652,
+        "trot": 0.0030738392417658743,
+        "walk": 0.002355668900042119
+      },
+      "otter": {
+        "run": 0.0016485070408203018,
+        "slope": 0.001327136232633871,
+        "trot": 0.0015406959736782998,
+        "walk": 0.001302629467159483
+      },
+      "squirrel": {
+        "run": 0.003791941087582897,
+        "slope": 0.0024741654252132205,
+        "trot": 0.0027280860661139947,
+        "walk": 0.002287628126453259
+      }
+    },
+    "tissue": {
+      "poses": 672,
+      "triangles": 49835520,
+      "reversed": 0,
+      "crossedPairs": 0
+    },
+    "faceSamples": 119,
+    "runtimePairs": 462,
+    "skinRMSE": {
+      "playback": 0.0010461439592395804,
+      "regular": 0.0005773048266712868,
+      "shutter": 0.00040554797431916704,
+      "subframe": 0.0003910771878960303
+    },
+    "replay": {
+      "aligned": {
+        "frames": 189,
+        "reversed": 0,
+        "slipFraction": 0.0034827323727194197
+      },
+      "arc": {
+        "frames": 293,
+        "reversed": 0,
+        "slipFraction": 0.0020869323377749422
+      },
+      "coupled": {
+        "frames": 317,
+        "reversed": 0,
+        "slipFraction": 0.003210839908677476
+      },
+      "crossing": {
+        "frames": 41,
+        "reversed": 0,
+        "slipFraction": 0.0019682333738878094
+      },
+      "fixed": {
+        "frames": 317,
+        "reversed": 0,
+        "slipFraction": 0.0032423111468140617
+      },
+      "forecast": {
+        "frames": 385,
+        "reversed": 0,
+        "slipFraction": 3.1000254918365113e-06
+      },
+      "guided": {
+        "frames": 189,
+        "reversed": 0,
+        "slipFraction": 0.003125338774971222
+      },
+      "image": {
+        "frames": 317,
+        "reversed": 0,
+        "slipFraction": 0.0033314966883780505
+      },
+      "labeled": {
+        "frames": 41,
+        "reversed": 0,
+        "slipFraction": 0.0016781221753571897
+      },
+      "lever": {
+        "frames": 317,
+        "reversed": 0,
+        "slipFraction": 0.003210588013661025
+      },
+      "marked": {
+        "frames": 189,
+        "reversed": 0,
+        "slipFraction": 0.002860672947741928
+      },
+      "outline": {
+        "frames": 317,
+        "reversed": 0,
+        "slipFraction": 0.003207047176904283
+      },
+      "paced": {
+        "frames": 163,
+        "reversed": 0,
+        "slipFraction": 0.0024241878969763217
+      },
+      "posture": {
+        "frames": 317,
+        "reversed": 0,
+        "slipFraction": 0.003208123387707763
+      },
+      "profile": {
+        "frames": 97,
+        "reversed": 0,
+        "slipFraction": 0.0017186673414323842
+      },
+      "recorded": {
+        "frames": 385,
+        "reversed": 0,
+        "slipFraction": 3.172782889193953e-06
+      },
+      "release": {
+        "frames": 293,
+        "reversed": 0,
+        "slipFraction": 0.001964878317221085
+      },
+      "sampled": {
+        "frames": 41,
+        "reversed": 0,
+        "slipFraction": 0.0017385949288047666
+      },
+      "separate": {
+        "frames": 293,
+        "reversed": 0,
+        "slipFraction": 0.0019722166167550426
+      },
+      "sighted": {
+        "frames": 293,
+        "reversed": 0,
+        "slipFraction": 0.0018982103223909971
+      },
+      "slow": {
+        "frames": 343,
+        "reversed": 0,
+        "slipFraction": 0.0016212289399139923
+      },
+      "snow": {
+        "frames": 293,
+        "reversed": 0,
+        "slipFraction": 0.002002350829659649
+      },
+      "snowpath": {
+        "frames": 293,
+        "reversed": 0,
+        "slipFraction": 0.0018982138973210553
+      },
+      "stripe": {
+        "frames": 163,
+        "reversed": 0,
+        "slipFraction": 0.004087250025846744
+      },
+      "trace": {
+        "frames": 293,
+        "reversed": 0,
+        "slipFraction": 0.002086935141986659
+      },
+      "traced": {
+        "frames": 317,
+        "reversed": 0,
+        "slipFraction": 0.0033314966883780505
+      },
+      "tuned": {
+        "frames": 189,
+        "reversed": 0,
+        "slipFraction": 0.003316309407744289
+      }
+    },
+    "film": {
+      "frames": 1458,
+      "rate": 30,
+      "cast": [
+        "bramble",
+        "fern"
+      ],
+      "shots": 15,
+      "sampledTriangles": 72083520,
+      "reversed": 0,
+      "matched": [
+        {
+          "distance": 0.004667222359223667,
+          "dx": -0.004170831801820832,
+          "dy": -0.0020945468797229916,
+          "from": "push",
+          "limit": 0.068,
+          "part": "gold",
+          "to": "roll"
+        }
+      ],
+      "checks": 10348,
+      "props": {
+        "gold": {
+          "samples": 60,
+          "min": 0.0061785608008931075,
+          "max": 0.011778748568188977,
+          "deepest": 0.0061785608008931075,
+          "delta": 0.0529400500972786
+        }
+      }
+    }
+  }
+}

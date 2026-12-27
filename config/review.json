@@ -10,6 +10,10 @@
     "props":["tools/audit-object.mjs","stories/a-small-return.json","{\"fps\":120}"],
     "story":["tools/audit-story.mjs","stories/a-small-return.json","{\"fps\":30,\"detail\":1}"],
     "replay":["tools/audit-replay.mjs","--dense"],
-    "projection":["tools/audit-projection.mjs"]
+    "projection":["tools/audit-projection.mjs"],
+    "snow":["tools/audit-trail.mjs"],
+    "passage":["tools/audit-passage.mjs","sighted","{\"steps\":2,\"proximal\":true,\"detail\":true,\"within\":true,\"sections\":true}"],
+    "seek":["tools/audit-passage.mjs","sighted","{\"staticPose\":true,\"proximal\":true,\"within\":true,\"sections\":true}"],
+    "layers":["tools/audit-layers.mjs","sighted","{\"steps\":2}"]
   }
 }

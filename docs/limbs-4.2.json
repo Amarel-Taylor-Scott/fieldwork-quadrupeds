@@ -1,0 +1,164 @@
+{
+  "layers": {
+    "clip": "sighted",
+    "start": 2,
+    "end": 148,
+    "rate": 120,
+    "poses": 585,
+    "staticPose": false,
+    "coarse": {
+      "envelope": {
+        "surfaces": 585,
+        "triangles": 14461200,
+        "reversed": 0,
+        "badFrames": 0,
+        "byDriver": {},
+        "min": 0.06220361581121953,
+        "first": [],
+        "worstAt": 0.008333333333333333
+      },
+      "skin": {
+        "surfaces": 585,
+        "triangles": 14461200,
+        "reversed": 0,
+        "badFrames": 0,
+        "byDriver": {},
+        "min": 0.06220361581121953,
+        "first": [],
+        "worstAt": 0.008333333333333333
+      },
+      "fat": {
+        "surfaces": 585,
+        "triangles": 14461200,
+        "reversed": 0,
+        "badFrames": 0,
+        "byDriver": {},
+        "min": 0.005173240648455526,
+        "first": [],
+        "worstAt": 1.2666666666666666
+      },
+      "inner": {
+        "surfaces": 585,
+        "triangles": 14461200,
+        "reversed": 0,
+        "badFrames": 0,
+        "byDriver": {},
+        "min": 0.00766833932490203,
+        "first": [],
+        "worstAt": 0.9166666666666666
+      }
+    },
+    "detail": {
+      "envelope": {
+        "surfaces": 585,
+        "triangles": 57844800,
+        "reversed": 0,
+        "badFrames": 0,
+        "byDriver": {},
+        "min": 0.019834501687323293,
+        "first": [],
+        "worstAt": 3.316666666666667
+      },
+      "skin": {
+        "surfaces": 585,
+        "triangles": 57844800,
+        "reversed": 0,
+        "badFrames": 0,
+        "byDriver": {},
+        "min": 0.019834501687323293,
+        "first": [],
+        "worstAt": 3.316666666666667
+      },
+      "fat": {
+        "surfaces": 585,
+        "triangles": 57844800,
+        "reversed": 0,
+        "badFrames": 0,
+        "byDriver": {},
+        "min": 0.021520181540035845,
+        "first": [],
+        "worstAt": 4.241666666666666
+      },
+      "inner": {
+        "surfaces": 585,
+        "triangles": 57844800,
+        "reversed": 0,
+        "badFrames": 0,
+        "byDriver": {},
+        "min": 0.01938461787386368,
+        "first": [],
+        "worstAt": 1.3833333333333333
+      }
+    },
+    "separation": {
+      "min": [
+        3.0939564604537395e-05,
+        0.0001912391239100586
+      ],
+      "crossed": [
+        0,
+        0
+      ]
+    },
+    "subdivision": {
+      "min": [
+        4.4213941715831595e-05,
+        0.0002730458883970499
+      ],
+      "crossed": [
+        0,
+        0
+      ]
+    },
+    "drop": 0,
+    "passed": true
+  },
+  "legs": {
+    "clip": "sighted",
+    "steps": 4,
+    "detail": true,
+    "start": 2,
+    "end": 148,
+    "staticPose": false,
+    "proximal": true,
+    "within": true,
+    "sections": true,
+    "rate": 120,
+    "faces": [
+      5426,
+      7060,
+      8064,
+      10569
+    ],
+    "poses": 585,
+    "unsupported": [],
+    "supports": [
+      0,
+      53,
+      365,
+      114,
+      53
+    ],
+    "drop": 0,
+    "adjustment": 0,
+    "checks": {
+      "envelope": {
+        "hits": 0,
+        "contacts": []
+      },
+      "skin": {
+        "hits": 0,
+        "contacts": []
+      },
+      "fat": {
+        "hits": 0,
+        "contacts": []
+      },
+      "inner": {
+        "hits": 0,
+        "contacts": []
+      }
+    },
+    "passed": true
+  }
+}

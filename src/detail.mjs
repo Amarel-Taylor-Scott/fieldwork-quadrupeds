@@ -2,18 +2,37 @@
 // over the whole clip so a joint never changes scale as it bends, and
 // seeking from either end produces exactly the same framing.
 import {clamp,lerp,vec} from './common.mjs';
-import {projected} from './score.mjs';
+import {projected,tracks,sourceFields} from './score.mjs';
 import {register} from './registration.mjs';
 import {cameraRig} from './camera.mjs';
 
 export function comparisonCamera(settings,v){
- const cam=cameraRig(settings),cc=settings.stage.camera;
+ const cam=cameraRig(settings);
  cam.camera.aspect=v.width/v.height;
  cam.camera.updateProjectionMatrix();
- cam.set(v.pose,true);
- cam.orbit((-Math.PI/2-cc.angles[v.pose][0])/cc.orbitGain,(v.tilt-cc.angles[v.pose][1])/cc.orbitGain);
- cam.scale(v.zoom);
+ orientCamera(cam,settings,v);
  return cam;
+}
+
+export function orientCamera(cam,settings,v,c){
+ const cc=settings.stage.camera;
+ const direction=tracks(c)?c.carry:-1;
+ cam.set(v.pose,true);
+ cam.orbit((direction*Math.PI/2-cc.angles[v.pose][0])/cc.orbitGain,(v.tilt-cc.angles[v.pose][1])/cc.orbitGain);
+ cam.scale(v.zoom);
+}
+
+// Use the central sagittal plane as a scale ruler. Feed this crop to
+// the local video only. The chart still uses the original coordinates.
+export function matchedWindow(camera,view,c,index){
+ if(!c.view?.axes)return null;
+ const [base,snow,span]=c.view.axes[index],{width:w,height:h}=view;
+ const origin=vec(0,0,0).project(camera);
+ const front=vec(0,0,-c.span/2).project(camera);
+ const rear=vec(0,0,c.span/2).project(camera);
+ const width=2*span/(front.x-rear.x);
+ if(!(width>0&&Number.isFinite(width+base+snow)))throw Error('Invalid camera registration');
+ return {x:base-origin.x*width/2,y:snow+origin.y*width*h/(2*w),width,slope:0};
 }
 
 function bounds(points){
@@ -39,8 +58,8 @@ export function trackWindow(series,minWidth,aspect,c){
 }
 
 export function recording(study,part,c,aspect){
- const fields={fore:['carpus','toe','fore'],hind:['hock','end','hind'],head:['nose','withers'],
-              extension:['tail','hock'],drop:['back','hock'],back:['back','withers']}[part];
+ const fields=sourceFields[part]??(tracks(study.c)?[part]:{fore:['carpus','toe','fore'],hind:['hock','end','hind'],head:['nose','withers'],
+              extension:['tail','hock'],drop:['back','hock'],back:['back','withers']}[part]);
  const line=study.c.marks.flatMap(r=>{
    const pts=fields.filter(k=>r[k+'_x']!=null&&r[k+'_y']!=null).map(k=>[r[k+'_x'],r[k+'_y']]);
    const b=bounds(pts);
@@ -48,7 +67,7 @@ export function recording(study,part,c,aspect){
    // A single visible hock gives an incomplete segment. Use the next
    // pair for framing only. The observation table remains sparse.
    if(study.c.kind==='angle'&&pts.length<2)return [];
-   return [{i:r.frame,span:Math.abs(r.tail_x-r.nose_x),...b}];
+   return [{i:r.frame,span:r.span??Math.abs(r.tail_x-r.nose_x),...b}];
  });
  if(!line.length)return [];
  const widths=line.map(r=>r.span).sort((x,y)=>x-y);

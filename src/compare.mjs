@@ -1,10 +1,11 @@
 import {T,openLibrary} from './index.mjs';
 import {habitat} from './habitat.mjs';
-import {setup,projected} from './score.mjs';
+import {setup,projected,tracks} from './score.mjs';
+import {trailStrip} from './trailstrip.mjs';
 import {inks,display,paint,save} from './chart.mjs';
 import {register,drawMatch} from './registration.mjs';
 import {referenceVideo} from './reference.mjs';
-import {comparisonCamera,planDetail,aimDetail} from './detail.mjs';
+import {comparisonCamera,orientCamera,planDetail,aimDetail,matchedWindow} from './detail.mjs';
 
 const id=key=>document.getElementById(key);
 const say=text=>{id('loading').textContent=text;id('loading').hidden=!text};
@@ -33,7 +34,7 @@ async function main(){
  let warm=false,study,curves,rows,animal,frame,key,map,tab=0,busy=false,playing=false,then=0;
  const input=id('scrub'),plot=id('chart');
  for(const name of Object.keys(data.sequences))option('take',data.sequences[name].title,name);
- id('take').value=Object.hasOwn(data.sequences,query.get('take'))?query.get('take'):'red';
+ id('take').value=Object.hasOwn(data.sequences,query.get('take'))?query.get('take'):data.view.take;
  id('speed').value=String(v.rate);
  function choice(name,key=name){
    const sel=id(name),arg=query.get(key);
@@ -41,6 +42,10 @@ async function main(){
  }
  choice('view');choice('lens');choice('over','overlay');choice('speed');
  const plans=new Map();
+ const trail=trailStrip(point=>{
+   if(busy)return;
+   play(false);frame=point.frame;measure(point.key);
+ });
  function link(){
    const url=new URL(location.href);
    url.search=new URLSearchParams({take:id('take').value,variant:study.targets[1].clip,frame,
@@ -54,6 +59,7 @@ async function main(){
  }
  function chart(){
    if(!study||busy)return;
+   trail.update(frame,key);
    map=paint(plot,study,curves,key,data.metrics[key],frame);
    const marks=curves[frame-study.start];
    for(const j of [0,1])put('v'+j,display(data.metrics[key],marks.values[j][key],v.digits));
@@ -87,7 +93,7 @@ async function main(){
        warm=true;
      }
      gl.render(scene,cam.camera);
-     const ctx=panels[j],flip=study.c.carry>0;
+     const ctx=panels[j],flip=study.c.carry>0&&!tracks(study.c);
      ctx.save();
      if(flip){ctx.translate(w,0);ctx.scale(-1,1)}
      ctx.drawImage(gl.domElement,0,0);
@@ -100,7 +106,8 @@ async function main(){
      drawMatch(ctx,points[part].map(project),targets,id('over').value,p,part,project,inks[j],data.registration);
      ctx.restore();
    }
-   input.value=frame;put('clock','Frame '+frame);chart();local.render(study,frame,part,detail?.source);
+   const windowPlan=detail?.source??matchedWindow(cam.camera,v,study.c,frame-study.start);
+   input.value=frame;put('clock','Frame '+frame);chart();local.render(study,frame,part,windowPlan);
  }
  function measure(name){
    key=name;id('axis').value=key;
@@ -111,6 +118,7 @@ async function main(){
  }
  function controls(){
    const {sequence,targets,c,start,end}=study;
+   trail.bind(study,curves);
    id('model').replaceChildren();
    for(const [i,item] of sequence.variants.entries())option('model',item.title,i);
    id('model').value=String(tab);id('model').hidden=sequence.variants.length===1;
@@ -156,6 +164,7 @@ async function main(){
      animal=await lib.create(next.sequence.species,{quality:v.quality,layer:id('view').value});
      scene.add(animal.root);
    }
+   orientCamera(cam,settings,v,next.c);
    const result=next.sample(animal);
    curves=result.curves;rows=result.rows;study=next;controls();
    if(!preserve)frame=study.sequence.at;

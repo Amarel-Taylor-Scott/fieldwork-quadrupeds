@@ -1,4 +1,33 @@
-import {T,clamp,ramp} from './common.mjs';
+import {T,clamp,ramp,vec} from './common.mjs';
+import {residual} from './projection.mjs';
+
+// Loop smoothing can move a midpoint through a neighboring edge even when
+// the base cage is healthy. Transport the reference normal through the
+// same stencil. Move a point only in its tangent plane, preserving its
+// signed spacing from the layers above and below it.
+export function refineLayers(high,settings){
+ const {surface,apply}=high,{vertices,positions,triangles:f,pin}=surface;
+ const area=new Float32Array(f.length/3),norm=new Float32Array(vertices*3);
+ const c={...settings.mechanics.projection,...settings.finish.folds};
+ const mass=Float32Array.from(pin,w=>1-w*c.hold);
+ const a=vec(),b=vec(),d=vec();
+ for(let k=0;k<f.length;k+=3){
+   a.fromArray(positions,3*f[k]);
+   b.fromArray(positions,3*f[k+1]).sub(a);
+   d.fromArray(positions,3*f[k+2]).sub(a);
+   area[k/3]=b.cross(d).length();
+ }
+ const correct=residual(surface,{area},null,norm,mass,c,true);
+ let revision=null;
+ function update(base,current){
+   if(revision!==current){apply(base,norm);revision=current}
+ }
+ function layer(input,output){
+   apply(input,output);
+   return correct(output);
+ }
+ return {norm,area,update,layer};
+}
 
 // Loop subdivision uses the two faces incident to each edge. The exact same
 // stencil is applied to muscle, fat and skin so the layers stay coherent.

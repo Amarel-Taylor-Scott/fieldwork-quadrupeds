@@ -1,4 +1,15 @@
 {
+  "recovery": {"enter":0.03,"fold":0.34,"reach":0.55,"land":0.91,
+     "tuck":0.635,"open":0.325,"unfold":[0.08,0.76],"elbow":1.205,"lift":0.168,"ease":0.012,"from":0.35,"to":1.625,
+     "cushion":{"begin":1.59,"full":1.28,"near":[0.65,1.98],"edge":[0.95,2.24],"influence":[0.025,0.33],
+                "padding":0.56,"cap":0.78,"soft":0.14,"pin":0.24}},
+  "extension": {
+    "fore":{"glide":0.119,"sink":0.033,"arc":0.30,"reserve":0.012,"angle":0.55},
+    "hind":{"glide":0.022,"sink":0.009,"arc":0.37,"reserve":0.010,"angle":0.79},
+    "edge":0.041,"fade":0.17,
+    "release":{"start":0.47,"end":0.725,"pitch":1.002,"counter":0.38,"endSwing":0.52},
+    "fold":{"start":0.028,"full":0.342,"leave":0.501,"end":0.882,"pitch":2.044}
+  },
   "stance": {
     "fox":{
       "fore":{"anchor":0.099,"step":0.023,"lever":0.131,"shoulder":-0.019},

@@ -1,5 +1,6 @@
 {
  "detail": {"preserveFace":0.46,"preserveSole":0.9,"compact":0.67,"studio":1,"cinema":1.73,"densityLimit":370000},
+ "folds":{"activeBelow":0.193,"repairBelow":0.019,"target":0.078,"hold":0.85},
  "scale": {
    "microSize": 486, "microHeight":0.047, "rootDark":0.82,"guardLight":1.32,"lidReflectance":0.81,
    "mesoSize":26,"clump":0.33,"mesoContrast":0.21,"wave":0.13,"bend":0.27,"tipFan":0.15,

@@ -14,7 +14,42 @@ export function along(r,c){
  return {position:(p-(a+b)/2)/length,length};
 }
 
+export const tracks=c=>c?.kind==='trail'||c?.kind==='flight'||c?.kind==='walk';
+export const bearingParts={skull:'headSlope',tail:'trunkHeight',nose:'trackingDrop',inner:'brushInner',outer:'brushOuter',upper:'dorsal'};
+export const sourceFields={upper:['rearEdge','frontEdge'],skull:['ear','tip']};
+const suffix=part=>part[0].toUpperCase()+part.slice(1);
+export const toeKey=part=>'trail'+suffix(part);
+export const heightKey=part=>'rise'+suffix(part);
 export function recorded(r,c){
+ if(tracks(c)){
+   if(!(r.span>0&&Number.isFinite(r.origin)))throw Error('Missing body track');
+   const out={};
+   for(const k of c.parts){
+     if(r[k+'_x']==null)continue;
+     out[toeKey(k)]=c.carry*(r[k+'_x']-r.origin)/r.span;
+     if(c.kind==='flight'){
+       const floor=r[k+'_ground'],y=r[k+'_y'];
+       if(![floor,y].every(Number.isFinite))throw Error('Missing swing height');
+       out[heightKey(k)]=(floor-y)/r.span;
+     }
+   }
+   if(c.kind==='walk'){
+     for(const [marker,key] of Object.entries(bearingParts)){
+       if(marker==='upper'||marker==='skull'||marker==='tail')continue;
+       if(r[marker+'_y']!=null){
+         if(!Number.isFinite(r.tail_y))throw Error('No tail-base reading');
+         out[key]=(r[marker+'_y']-r.tail_y)/r.span;
+       }
+     }
+     if(r.ear_y!=null)out.headSlope=degrees(r.tip_y-r.ear_y,c.carry*(r.tip_x-r.ear_x));
+     if(r.tail_y!=null){
+       if(!Number.isFinite(r.ground))throw Error('Missing ground estimate');
+       out.trunkHeight=(r.ground-r.tail_y)/r.span;
+     }
+     if(r.frontEdge_y!=null)out.dorsal=degrees(r.rearEdge_y-r.frontEdge_y,r.frontEdge_x-r.rearEdge_x);
+   }
+   return out;
+ }
  if(c.kind==='stripe')return {crossing:along(r,c).position};
  const h=c.carry,span=h*(r.nose_x-r.tail_x);
  if(!(span>0))throw Error('Check facing direction and head markers');
@@ -40,7 +75,46 @@ export function recorded(r,c){
  return data;
 }
 
+// Intersect the projected chain, retaining its own depth at the crossing.
+// Each section lies a fixed number of source pixels behind the tail base.
+export function brushAt(tail,offset){
+ const z=tail[0].z+offset;
+ const i=tail.findIndex(t=>t.z>=z);
+ if(i<=0)throw Error('Missing tail section');
+ const a=tail[i-1],b=tail[i];
+ return a.clone().lerp(b,(z-a.z)/(b.z-a.z));
+}
+
 export function projected(p,s,c){
+ if(tracks(c)){
+   const points=Object.fromEntries(c.parts.map((k,i)=>[k,[tip(p.links[i])]]));
+   const metrics={};
+   for(const k of c.parts){
+     metrics[toeKey(k)]=-points[k][0].z/c.span;
+     if(c.kind==='flight')metrics[heightKey(k)]=(points[k][0].y-c.neutral)/c.span;
+   }
+   if(c.kind==='walk'){
+     // Pose time starts at zero for the recorded walk. The camera scale
+     // changes over the shot, independently of the articulated tail.
+     const sample=c.marks[Math.round(p.state.time*c.rate)];
+     const root=p.tail[0];
+     const mouth=vec(...s.neck.origin).add(vec(...s.nose.center)).applyMatrix4(p.drive.head);
+     const ear=p.ears[c.carry>0?1:0][0];
+     points.skull=[ear,mouth];points.tail=[root];
+     metrics.headSlope=degrees(ear.y-mouth.y,ear.z-mouth.z);
+     metrics.trunkHeight=root.y/c.span;
+     points.nose=[mouth];
+     metrics.trackingDrop=(root.y-mouth.y)/c.span;
+     for(const [k,dx] of Object.entries(c.offsets)){
+       const point=brushAt(p.tail,dx*c.span/sample.span);
+       points[k]=[point];
+       metrics[bearingParts[k]]=(root.y-point.y)/c.span;
+     }
+     const [rear,front]=points.upper=[c.back,c.shoulder].map(v=>vec(...v.point).applyMatrix4(p.drive[v.driver]));
+     metrics.dorsal=degrees(front.y-rear.y,rear.z-front.z);
+   }
+   return {points,metrics};
+ }
  const nose=vec(...s.neck.origin).add(vec(...s.nose.center)).applyMatrix4(p.drive.head);
  const tail=p.tail[0],span=tail.z-nose.z,front=p.links[0],hind=p.links[2];
  const f=tip(front),r=tip(hind),w=front.wrist,h=hind.wrist,e=hind.foot;

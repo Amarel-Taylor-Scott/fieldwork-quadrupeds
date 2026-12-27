@@ -96,7 +96,76 @@ export function lamina(s,mesh,graph,normal0,settings,input){
      inner[j]=skin[j]+(sheet[j]-envelope[j])*k;
    }
  }
- function step(){
+ // A fold can reduce the local radius between frames. Take the gradient
+ // of the full-depth inward offset on each deformed triangle. Bound the
+ // largest change in offset using the Frobenius norm as an upper bound, and
+ // share the limit with its neighbors to avoid abrupt thickness steps.
+ const limb=mesh.drivers.map(name=>/^limb/.test(name));
+ const affected=Uint8Array.from({length:count},(_,i)=>+limb[mesh.indices[i*mesh.influences]]);
+ const zone=[];
+ for(let i=0;i<tri.length;i+=3){
+   if(affected[tri[i]]||affected[tri[i+1]]||affected[tri[i+2]])zone.push(i);
+ }
+ const grid=Uint32Array.from(zone);
+ const refMetric=new Float32Array(grid.length*3),p=vec(),q=vec(),r=vec();
+ for(let at=0;at<grid.length;at++){
+   const f=grid[at];
+   p.fromArray(reference,tri[f]*3);
+   q.fromArray(reference,tri[f+1]*3).sub(p);
+   r.fromArray(reference,tri[f+2]*3).sub(p);
+   refMetric[3*at]=q.lengthSq();
+   refMetric[3*at+1]=r.dot(q);
+   refMetric[3*at+2]=r.lengthSq();
+ }
+ const limitScale=new Float32Array(count),spreadTo=limitScale.slice();
+ function compression(){
+   const {capacity,share,spread,squeeze}=c.compression;
+   let changed=0;
+   limitScale.fill(1);
+   for(let at=0;at<grid.length;at++){
+     const f=grid[at],i=tri[f],j=tri[f+1],k=tri[f+2],a=3*i,b=3*j,d=3*k;
+     const x=skin[b]-skin[a],y=skin[b+1]-skin[a+1],z=skin[b+2]-skin[a+2];
+     const u=skin[d]-skin[a],v=skin[d+1]-skin[a+1],w=skin[d+2]-skin[a+2];
+     const aa=x*x+y*y+z*z,ab=x*u+y*v+z*w,bb=u*u+v*v+w*w;
+     const det=aa*bb-ab*ab;
+     if(det<=0)continue;
+     const ox=sheet[a]-envelope[a],oy=sheet[a+1]-envelope[a+1],oz=sheet[a+2]-envelope[a+2];
+     const p=sheet[b]-envelope[b]-ox,q=sheet[b+1]-envelope[b+1]-oy,r=sheet[b+2]-envelope[b+2]-oz;
+     const h=sheet[d]-envelope[d]-ox,l=sheet[d+1]-envelope[d+1]-oy,m=sheet[d+2]-envelope[d+2]-oz;
+     const uu=p*p+q*q+r*r,uv=p*h+q*l+r*m,vv=h*h+l*l+m*m;
+     const gradient=(uu*bb+vv*aa-2*ab*uv)/det;
+     if(gradient<=capacity*capacity)continue;
+     // Generalized eigenvalues of the two edge metrics give squared
+     // stretch along the most and least extended material directions.
+     const g=3*at,A=refMetric[g],B=refMetric[g+1],C=refMetric[g+2];
+     const sum=aa*C+bb*A-2*ab*B;
+     const disc=Math.sqrt(Math.max(0,sum*sum-4*det*(A*C-B*B)));
+     const ratio=Math.sqrt(2*det/(sum+disc));
+     const weight=ramp(squeeze[1],squeeze[0],ratio);
+     if(!weight)continue;
+     const max=lerp(1,capacity/Math.sqrt(gradient),weight);
+     limitScale[i]=Math.min(limitScale[i],max);
+     limitScale[j]=Math.min(limitScale[j],max);
+     limitScale[k]=Math.min(limitScale[k],max);
+     changed++;
+   }
+   const {index,ids}=graph;
+   for(let pass=0;pass<spread;pass++){
+     spreadTo.set(limitScale);
+     for(let i=0;i<count;i++){
+       const z=limitScale[i];
+       if(z>=1)continue;
+       for(let k=index[i];k<index[i+1];k++){
+          const h=ids[k];
+          spreadTo[h]=Math.min(spreadTo[h],lerp(1,z,share));
+       }
+     }
+     limitScale.set(spreadTo);
+   }
+   for(let i=0;i<count;i++)scale[i]=Math.min(scale[i],limitScale[i]);
+   return changed;
+ }
+ function step(flex){
    skin.set(envelope);
    for(const i of tails){
      const k=3*i;
@@ -107,6 +176,7 @@ export function lamina(s,mesh,graph,normal0,settings,input){
    }
    stats.taper=tails.length?adjust():0;
    scale.set(factor);
+   stats.compressed=flex?compression():0;
    for(let i=0;i<count;i++)fill(i);
    stats.reduced=0;
    let pending=tri.length/3;

@@ -10,5 +10,13 @@
     {"frame":741,"axis":"muzzle","lens":"full","view":"fur","overlay":"both"},
     {"frame":769,"axis":"rearAngle","lens":"follow","view":"fur","overlay":"both"}
   ]},
+  "snow":{"take":"walk","clip":"sighted","chapters":[
+    {"frame":2,"axis":"trailFore","lens":"full","view":"fur","overlay":"both"},
+    {"frame":25,"axis":"trailHind","lens":"follow","view":"muscle","overlay":"chain"},
+    {"frame":46,"axis":"dorsal","lens":"full","view":"fur","overlay":"both"},
+    {"frame":73,"axis":"headSlope","lens":"follow","view":"fur","overlay":"both"},
+    {"frame":99,"axis":"trailFore","lens":"follow","view":"skin","overlay":"chain"},
+    {"frame":129,"axis":"brushOuter","lens":"full","view":"fur","overlay":"both"}
+  ]},
   "color":{"top":"#18352b","bottom":"#091814"}
 }

@@ -33,7 +33,7 @@ export function rollPhase(phase,p,settings,key){
    pitch=lerp(pitch,c.landing,ramp(c.lateSwing,1,q));
  }
  let counter=c.toeCounter*c.pushOff*lift*(1-ramp(0,c.unroll,q))-c.toeCurl*fold;
- if(p.signal?.limbs&&p.signal.support!=='activity'){
+ if(p.signal?.limbs&&p.signal.support!=='activity'&&p.signal.support!=='trail'){
    const hint=p.signal.limbs[phase.id];
    pitch=hint.pitch??(-maxAngle*fold+c.replaySlope*(1-fold)*Number(!loaded));
    counter=hint.bend??(-c.toeCurl*fold);
@@ -41,6 +41,20 @@ export function rollPhase(phase,p,settings,key){
  const joint=clamp(input.roll??1);
  pitch=joint*scale*(pitch*stride-p.jump*(fore?c.jumpFore:c.jumpHind));
  counter=joint*scale*(stride*counter-c.toeCurl*p.jump);
+ if(fore&&p.signal?.swing&&!loaded){
+   const f=settings.mechanics.extension.fold;
+   const amount=ramp(f.start,f.full,q)*ramp(f.end,f.leave,q);
+   pitch=lerp(pitch,-joint*stride*f.pitch,amount);
+ }
+ // A long trailing step rotates over the toe before the heel clears
+ // the snow. Deceleration of the trunk alone would suppress this roll.
+ if(!fore&&p.signal?.support==='trail'){
+   const r=settings.mechanics.extension.release;
+   const shift=joint*ramp(r.start,r.end,phase.dz)*ramp(r.endSwing,0,q);
+   const tilt=Math.max(0,r.pitch+pitch)*shift;
+   pitch-=tilt;
+   counter+=r.counter*tilt;
+ }
  const drive=clamp(pressure*gain);
  const splay=joint*(c.toeSpread*drive-c.toeSqueeze*fold);
  Object.assign(phase,{ankle:pitch,bend:counter,pressure,response,compression:c.compression*drive,

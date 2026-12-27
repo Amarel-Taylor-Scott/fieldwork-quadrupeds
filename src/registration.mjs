@@ -1,13 +1,37 @@
 // Lift a 2D observation into the sagittal plane occupied by the same
 // landmark on this pose. Depth always comes from the animal.
 import {vec} from './common.mjs';
-import {recorded} from './score.mjs';
+import {recorded,toeKey,heightKey,tracks,bearingParts} from './score.mjs';
 
 export function register(p,s,c,r,part,points){
  if(!r)return [];
  const nose=vec(...s.neck.origin).add(vec(...s.nose.center)).applyMatrix4(p.drive.head);
  const tail=p.tail[0],span=tail.z-nose.z,center=(tail.z+nose.z)/2;
  const at=(q,y,z)=>vec(q.x,y,z);
+ if(c.kind==='walk'&&Object.hasOwn(bearingParts,part)){
+   const value=recorded(r,c)[bearingParts[part]];
+   if(value==null)return [];
+   const a=points[0];
+   if(part==='skull'){
+     // This measurement fixes the direction only. The ring rotates
+     // around the model ear at the model's visible ear-to-tip length.
+     const b=points[1],distance=Math.hypot(b.y-a.y,b.z-a.z);
+     const angle=Math.atan2(r.tip_y-r.ear_y,c.carry*(r.tip_x-r.ear_x));
+     return [a,at(b,a.y-distance*Math.sin(angle),a.z-distance*Math.cos(angle))];
+   }
+   if(part==='tail')return [at(a,value*c.span,a.z)];
+   if(part==='upper'){
+     const b=points[1],tangent=(r.rearEdge_y-r.frontEdge_y)/(r.frontEdge_x-r.rearEdge_x);
+     return [a,at(b,a.y+(a.z-b.z)*tangent,b.z)];
+   }
+   return [at(a,p.tail[0].y-c.span*value,a.z)];
+ }
+ if(tracks(c)){
+   const obs=recorded(r,c),x=obs[toeKey(part)],h=obs[heightKey(part)];
+   if(x==null)return [];
+   const y=h==null?points[0].y:c.neutral+c.span*h;
+   return [at(points[0],y,-c.span*x)];
+ }
  if(c.kind==='stripe'){
    const value=recorded(r,c).crossing;
    // The study has a horizontal reading only.
@@ -45,8 +69,9 @@ export function drawMatch(g,view,targets,mode,p,part,project,ink,style){
    g.lineWidth=width;g.strokeStyle=stroke;g.stroke();
  }
  const lineInk=style.shadow,weight=style.weight;
- if(mode==='chain'&&['fore','hind','extension','drop'].includes(part)){
-   const l=p.links[part==='fore'?0:2],digits=l.paw.digits;
+ const leg={fore:0,otherFore:1,hind:2,otherHind:3,extension:2,drop:2}[part];
+ if(mode==='chain'&&leg!=null){
+   const l=p.links[leg],digits=l.paw.digits;
    const chain=[...l.chain,digits[Math.floor(digits.length/2)].tip].map(project);
    line(chain,weight*2,lineInk);line(chain,weight,ink);
    for(const pt of chain.slice(0,-1))dot(pt,style.joint,ink,lineInk,weight/2);

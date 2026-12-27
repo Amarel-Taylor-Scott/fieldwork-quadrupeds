@@ -4,7 +4,7 @@ import {readFile} from 'node:fs/promises';
 import {estimate} from '../tools/fit-stripe.mjs';
 import {localLibrary} from '../tools/local.mjs';
 import {register} from '../src/registration.mjs';
-import {recorded,projected,setup,along} from '../src/score.mjs';
+import {recorded,projected,setup,along,toeKey,heightKey,tracks,bearingParts} from '../src/score.mjs';
 import {vec} from '../src/common.mjs';
 
 const read=async name=>JSON.parse(await readFile(new URL('../'+name+'.json',import.meta.url)));
@@ -55,6 +55,30 @@ test('observed rings reproduce recorded positions at model scale, and occluded p
        const collar=points.head[0];
        near((collar.z-fore[1].z)/span,obs.reach);
        near((collar.y-fore[0].y)/span,obs.wristHeight);
+     }else if(tracks(c)){
+       if(c.kind==='walk')for(const [part,key] of Object.entries(bearingParts)){
+         const measured=register(p,s,c,r,part,points[part]);
+         if(obs[key]==null){assert.deepEqual(measured,[]);continue}
+         const [a,b]=measured;
+         if(part==='upper')near(Math.atan2(b.y-a.y,a.z-b.z)*180/Math.PI,obs[key]);
+         else if(part==='skull'){
+           near(Math.atan2(a.y-b.y,a.z-b.z)*180/Math.PI,obs[key]);
+           const [u,v]=points[part];
+           near(Math.hypot(a.y-b.y,a.z-b.z),Math.hypot(u.y-v.y,u.z-v.z));
+           near(a.x,u.x);near(b.x,v.x);
+         }else if(part==='tail')near(a.y/c.span,obs[key]);
+         else near((tail.y-a.y)/c.span,obs[key]);
+       }
+       for(const part of c.parts){
+         const list=register(p,s,c,r,part,points[part]);
+         const value=obs[toeKey(part)];
+         if(value==null){assert.deepEqual(list,[]);continue}
+         assert.equal(list.length,1);
+         near(-list[0].z/c.span,value);
+         near(list[0].x,points[part][0].x);
+         if(c.kind==='flight')near((list[0].y-c.neutral)/c.span,obs[heightKey(part)]);
+         else near(list[0].y,points[part][0].y);
+       }
      }else if(c.kind==='stripe'){
        near((center-fore[0].z)/span,obs.crossing);
        near(fore[0].y,points.fore[0].y);
