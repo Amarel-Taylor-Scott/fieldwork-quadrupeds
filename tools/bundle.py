@@ -68,7 +68,8 @@ def modules():
 
 
 PAGES={'motion':('index','studio','studio'),'story':('story','story','editor'),'compare':('compare','compare','compare'),
-       'current':('current','current','current'),'forecast':('forecast','forecast','forecast')}
+       'current':('current','current','current'),'forecast':('forecast','forecast','forecast'),
+       'portrait':('portrait','portrait','portrait')}
 
 
 def shell(name):
@@ -103,7 +104,7 @@ def build(out,first='motion',studies=None):
         if file_hash(src)!=manifest['images'].get(name):
             raise ValueError('Storyboard differs from its manifest')
         thumbs[name]='data:image/webp;base64,'+base64.b64encode(src.read_bytes()).decode('ascii')
-    _,settings=configure('profiles','material','display','dynamics','stage','finish','mechanics','structures','visibility','transfer','coordination','strides','acting','woods')
+    _,settings=configure('profiles','material','display','dynamics','stage','finish','mechanics','structures','visibility','transfer','coordination','strides','acting','woods','gaze','lids','blinks','attention','orientation')
     receipts=read(ROOT/'assets'/'index.json')
     meshes={}
     for key,spec in settings['profiles'].items():

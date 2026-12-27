@@ -362,7 +362,7 @@ export function articulation(s,asset,settings){
      anchor=anchor.clone().add(step.clone().applyQuaternion(qa));
    }
    const pos=pose.head.copy(collar.at(-1));
-   const qr=orientation(face.pitch+p.slope*.75,-face.yaw+p.yawAxis*.73,
+   const qr=p.controls.headPose?orientation(face.pitch,-face.yaw,0):orientation(face.pitch+p.slope*.75,-face.yaw+p.yawAxis*.73,
      (face.roll??0)-face.yaw*.133+p.roll*.423+.041*Math.sin(p.time*2.278)*(.102+Math.abs(face.yaw)));
    drive.head.copy(relative(headRest,pos,qr));
    SIDES.forEach((side,i)=>{
@@ -370,8 +370,10 @@ export function articulation(s,asset,settings){
      const ear=sidePoint(s.ears.root,side).add(headRest),place=ear.clone().applyMatrix4(drive.head);
      const twitch=Math.pow(Math.max(0,Math.sin(f*2.866)),17)*Math.cos(f*18.407);
      const travel=s.gait.earTravel;
-     const q=qr.clone().multiply(orientation((p.earBend??0)+travel*(.235*p.energy+.418*twitch+p.rest*.338),
-       (p.earTurn??0)+travel*(-side*(.619+.215*Math.sin(f*1.863))-.85*face.yaw),travel*side*(.116+.186*Math.cos(f*2.831)+.231*twitch)));
+     const e=settings.gaze.ear;
+     const fold=p.fold[i]*(e.species[asset.id]??e.general);
+     const q=qr.clone().multiply(orientation((p.earBend??0)+fold*e.fold+travel*(.235*p.energy+.418*twitch+p.rest*.338),
+       (p.earTurn??0)+side*fold*e.turn+travel*(-side*(.619+.215*Math.sin(f*1.863))-.85*face.yaw),-side*(fold*e.splay+(p.controls.pinna??0))+travel*side*(.116+.186*Math.cos(f*2.831)+.231*twitch)));
      drive['ear'+i].copy(relative(ear,place,q));
      ears[i]=[place,sidePoint(s.ears.tip,side).add(headRest).applyMatrix4(drive['ear'+i])];
    });

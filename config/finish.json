@@ -1,5 +1,14 @@
 {
  "detail": {"preserveFace":0.46,"preserveSole":0.9,"compact":0.67,"studio":1,"cinema":1.73,"densityLimit":370000},
+ "groom":{
+   "root":0.173,"rootFade":0.24,"shoulder":0.41,"tip":0.991,"taper":0.84,"bleed":0.64,
+   "bodyWidth":0.893,"faceWidth":0.57,"detailWidth":0.223,"guardWidth":1.35,"throat":1.37,
+   "faceDensity":2.83,"orbitDensity":12.9,"detailRadius":3.3,"orbitFloor":0.84,"reach":1.36,
+   "emphasis":{"compact":0.12,"studio":1,"cinema":1.3},
+   "angle":0.49,"bell":0.37,"fibers":0.8,"tips":0.51,
+   "lineScale":2.11,"lineWeight":0.4,"lineHeight":0.195,"blade":0.054,
+   "gradient":0.25,"part":0.5,"guardTip":0.91
+ },
  "folds":{"activeBelow":0.193,"repairBelow":0.019,"target":0.078,"hold":0.85},
  "scale": {
    "microSize": 486, "microHeight":0.047, "rootDark":0.82,"guardLight":1.32,"lidReflectance":0.81,

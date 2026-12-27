@@ -9,7 +9,7 @@ npm test
 python3 -m tools.review --out dist/reviews
 ```
 
-The second command runs the fourteen numerical reviews in [the review list](../config/review.json). Each writes a checked result in a directory keyed to the source. An unchanged run reuses completed results. Choose a new output folder to repeat everything from scratch. Assets, code or configuration changes produce a new key. The review has no timer, network service or background worker. Unit tests, optional browser tests and studies with recordings are separate commands.
+The second command runs the eighteen numerical reviews in [the review list](../config/review.json). Each writes a checked result in a directory keyed to the source. An unchanged run reuses completed results. Choose a new output folder to repeat everything from scratch. Assets, code or configuration changes produce a new key. The review has no timer, network service or background worker. Unit tests, optional browser tests and studies with recordings are separate commands.
 
 | Question | Command for one review | What to inspect |
 | --- | --- | --- |
@@ -18,6 +18,10 @@ The second command runs the fourteen numerical reviews in [the review list](../c
 | Do samples agree across implementations? | `npm run audit:runtime` | Numerical buffers in JavaScript and WebAssembly, plus memory growth after warm-up |
 | Does frame spacing change the skin? | `npm run audit:clock` | Difference from the same model at 120 Hz on one fox trot |
 | Do the eyes and lips stay attached? | `npm run audit:face` | Open and closed lids, jaw hinge, whisker roots, lip and nasal chart |
+| Does the muzzle stay attached at base resolution? | `node tools/audit-face.mjs` | The front seam, painted vertices, orientation and displacement of the lip edges at both resolutions when paired with the refined check |
+| Does either lid slip? | `node tools/audit-eyes.mjs '{"steps":4}'` | Full closure, asymmetric closure, lid heights, corner attachments and hair roots on the fox |
+| Does the moving nose agree with the camera fit? | `npm run audit:angles` | Screen displacement relative to the eye on intervening frames and agreement with the numerical model |
+| Do facial cues invert other surfaces? | `node tools/audit-portrait.mjs '{"steps":4}'` | Winding and layer separation for the envelope, skin, fat and muscle at base and fine resolution |
 | Is a foot sliding during a replay? | `npm run audit:replay` | Changes in position of the supporting surface point relative to ground travel |
 | Can a measurement leave the close-up? | `npm run audit:projection` | Matched camera paths, fixed magnification, mark coverage, near and far planes, and room for the largest ring |
 | Is the subject in frame? | `npm run audit:framing` | Projected bounds, edit alignment, planted world anchors |
@@ -29,6 +33,14 @@ The second command runs the fourteen numerical reviews in [the review list](../c
 | Does a fold survive subdivision? | `node tools/audit-layers.mjs sighted '{"steps":2}'` | Signed area of each surface and separation in the transported normal direction |
 
 See [Following prints](snow-walk.md) for the camera, observation boundaries, failed attempts and exact source checks. The leg test covers faces whose three corners belong to one limb. Adjacent faces and mixed attachments are outside that test.
+
+## Close-up checks in 4.3
+
+[Between Glances](portrait.md) separates the video measurements, the first prediction and the individual fits. The [numerical report](numeric-4.3.json) contains the 18 checks above. The [desktop report](offline-4.3.json) covers all six views of the combined offline file. The [software rendering report](software-4.3.json) covers the portrait in the same file using SwiftShader. The browser reports include the hash of the file that was tested.
+
+- The portrait test sampled 403 distinct instants at about 119.88 Hz across the three windows. The four surfaces at two resolutions gave 199,243,200 triangle observations. No reversal or crossing at paired samples was detected. A comparison of corresponding vertices cannot rule out all intersections elsewhere on the animal.
+- At those instants the eye checks covered 10,316,800 lid triangles, 1,760,304 corner triangles and 2,553,408 short hair root samples across two levels of detail. The measured separation between the margins at full closure was zero. This checks geometry, including the one-eye closure. It cannot judge how natural a glint looks.
+- The lip check covered 17 poses on each of seven profiles at each resolution. Of 1,005,312 triangle observations, zero were reversed. The test also checks that the artist’s edge positions reached the actual display buffer. This caught an earlier case where the buffer was never filled.
 
 ## Snow walk checks in 4.2
 
@@ -66,7 +78,7 @@ python3 -m tools.check_embed --images dist/embed
 python3 -m tools.check_editor --out dist/editor
 ```
 
-The release check copies just the HTML to an empty directory. Each view gets a fresh offline browser context, service workers blocked, network cache disabled and external requests blocked. The check reads the rendered canvas before and after interactions. It verifies scene advance, shot change, camera movement, muscle and cat views, a same-frame timing change, measurement export, reloading an exact comparison via Frame link and a phone-width layout. It fails on a blank image, no measurable movement, an unexpected request or an error reported by the page. The phone test uses desktop browser emulation.
+The release check copies just the HTML to an empty directory. Each view gets a fresh offline browser context, service workers blocked, network cache disabled and external requests blocked. The check reads the rendered canvas before and after interactions. It verifies an independent blink, a cutaway during the swim, a change of forecast weights, scene advance, shot change, camera movement, muscle and cat views, a same-frame timing change, measurement export, reloading an exact comparison via Frame link and a phone-width layout. It fails on a blank image, no measurable movement, an unexpected request or an error reported by the page. The phone test uses desktop browser emulation.
 
 The first release HTML was tested locally in Chrome 158 on Linux. A separate CPU graphics test rendered a 1920 × 1080 cinema still with two shutter samples, face occlusion and SwiftShader. It took about 48 seconds including browser startup in one run, with approximately 1.69 GB peak sampled proportional memory across processes. Time depends on the machine and workload. This result is for a still. The film uses WebGL graphics and CPU video encoding.
 

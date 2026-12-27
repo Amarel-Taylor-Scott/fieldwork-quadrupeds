@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102320">
+<title>Fieldwork · Blink study</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath fill='%23f79248' d='M3 2l12 9h10L37 2l-4 22-13 13L7 24z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="./portrait.css">
+</head>
+<body>
+<header><div class="inner">
+ <a class="word" href="./index.html" aria-label="Fieldwork motion lab">
+ <svg viewBox="0 0 46 42" fill="none" aria-hidden="true"><path fill="#f78e46" d="M1 1l16 10h12L45 1l-5 23-17 16L6 24z"/><path fill="#c45826" d="M1 1l16 10-9 4zm44 0L29 11l9 4z"/><path fill="#fff3d7" d="M4 15l15 10 4 13 4-13 15-10-4 13-15 12L8 28z"/><path fill="#17261f" d="M10 17l8 4v3zm26 0-8 4v3zM19 35h8l-4 6z"/></svg>Fieldwork</a>
+ <nav><a href="./index.html">Motion lab</a><a href="./compare.html">Strides</a><a href="./story.html">Story studio</a></nav>
+</div></header>
+<svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <defs>
+  <g id="eyeMark"><path d="M2 12Q12-2 22 12Q12 26 2 12Z"/><circle cx="12" cy="12" r="3.15"/></g>
+  <g id="fit"><path d="M3 9V4h5m8 0h5v5m0 6v5h-5M8 20H3v-5"/><circle cx="12" cy="12" r="4"/></g>
+  <g id="big"><path d="M3 9V4h5m8 0h5v5m0 6v5h-5M8 20H3v-5"/></g>
+  <g id="camera"><path d="M3 7h4l2-3h6l2 3h4v13H3Z"/><circle cx="12" cy="13" r="4"/></g>
+  <g id="chain"><path d="M10 6l2-2a5.66 5.66 0 0 1 8 8l-2 2M14 18l-2 2a5.66 5.66 0 0 1-8-8l2-2M8 16l8-8"/></g>
+  <g id="step"><path d="M18 5v14M6 5l9 7-9 7Z"/></g>
+  <g id="start"><path fill="currentColor" d="M6 4l13 8-13 8Z"/></g>
+  <g id="stop"><path stroke-width="3.6" d="M8 5v14M16 5v14"/></g>
+  <g id="tune"><path d="M3 7h4m4 0h10M3 17h10m4 0h4"/><circle cx="9" cy="7" r="2"/><circle cx="15" cy="17" r="2"/></g>
+  <g id="download"><path d="M12 3v12m-5-5l5 5 5-5M4 16v4h16v-4"/></g>
+  <g id="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
+ </defs>
+</svg>
+<main>
+ <section class="viewer" aria-label="3D portrait">
+  <div id="pictures">
+  <div id="mirror" hidden><canvas id="clip" width="720" height="438" aria-label="Local reference"></canvas><span id="sourceFrame"></span></div>
+  <div id="screen">
+   <div id="loading" role="status">Opening the forest…</div>
+   <div class="over topbar">
+    <div class="species"><i></i> Red fox</div>
+    <div class="iconsBar">
+     <button id="reset" title="Reset camera angle" aria-label="Reset angle"><svg viewBox="0 0 24 24"><use href="#fit"/></svg></button>
+     <button id="save" title="Save render as PNG" aria-label="Save frame"><svg viewBox="0 0 24 24"><use href="#camera"/></svg></button>
+     <button id="full" title="Full screen" aria-label="Full screen"><svg viewBox="0 0 24 24"><use href="#big"/></svg></button>
+    </div>
+   </div>
+   <div class="over cameras" role="group" aria-label="Camera">
+    <button data-view="face">Face</button>
+    <button data-view="eye"><svg viewBox="0 0 24 24"><use href="#eyeMark"/></svg>Eye</button>
+    <button data-view="profile">Profile</button>
+    <button data-view="front">Front</button>
+    <button data-view="muzzle">Muzzle</button>
+    <button data-view="match" title="Recreate the recorded framing">Match</button>
+   </div>
+  </div>
+  </div>
+  <div id="player">
+   <button class="major" id="play" title="Play or pause (Space)" aria-label="Play"><svg viewBox="0 0 24 24"><use href="#start"/></svg></button>
+   <button id="prev" title="Previous frame (Left)" aria-label="Previous frame"><svg viewBox="0 0 24 24" class="back"><use href="#step"/></svg></button>
+   <button id="next" title="Next frame (Right)" aria-label="Next frame"><svg viewBox="0 0 24 24"><use href="#step"/></svg></button>
+   <output id="counter" for="scrub"></output>
+   <input type="range" id="scrub" min="0" max="1" step="1" aria-label="Source frame">
+   <select id="speed" aria-label="Playback rate"><option value=".1">0.1×</option><option value=".25" selected>0.25×</option><option value=".5">0.5×</option><option value="1">1×</option></select>
+  </div>
+ </section>
+ <aside aria-label="Blink measurements">
+  <div class="kicker"><span>Field study</span><span id="count"></span></div>
+  <h1>Blink study</h1>
+  <div id="events" role="group" aria-label="Blink">
+   <button data-take="turn">Head turn</button><button data-take="shift">Glance</button><button data-take="rest">One eye</button>
+  </div>
+  <div class="dataTop"><h2 title="Gap between the lids in source pixels">Lid opening</h2><span id="gap"></span></div>
+  <div class="plot">
+   <svg id="chart" viewBox="0 0 320 119" role="img" aria-label="Eye opening across source frames"></svg>
+   <div class="legend"><span><i class="dot"></i>Measured</span><span><i class="line"></i>Animation</span><span><i class="base"></i>Original</span></div>
+  </div>
+  <div class="dataTop"><h2>Timing</h2><span>Mean error</span></div>
+  <div id="timings" role="group" aria-label="Blink timing">
+   <button data-clock="prior">Original<span></span></button>
+   <button data-clock="turn">Head turn fit<span></span></button>
+   <button data-clock="fitted">This blink<span></span></button>
+  </div>
+  <p id="interpretation"></p>
+ </aside>
+ <div class="shelf">
+  <button id="inspect" aria-expanded="false" aria-controls="details"><svg viewBox="0 0 24 24"><use href="#tune"/></svg>Lighting &amp; detail</button>
+  <button id="compare" aria-expanded="false" aria-controls="source"><svg viewBox="0 0 24 24"><use href="#eyeMark"/></svg>Source video</button>
+  <button id="copy"><svg viewBox="0 0 24 24"><use href="#chain"/></svg>Copy link</button>
+  <button id="csv"><svg viewBox="0 0 24 24"><use href="#download"/></svg>Data<span> CSV</span></button>
+ </div>
+ <output id="status" role="status"></output>
+ <section class="drawer" id="details" hidden aria-label="Lighting and detail">
+  <div>
+   <h2><svg viewBox="0 0 24 24"><use href="#sun"/></svg>Appearance</h2>
+   <label>Lighting<select id="light"><option value="autumn">Autumn</option><option value="mist">Mist</option><option value="dusk">Dusk</option><option value="moon">Moonlight</option></select></label>
+   <label>Coat<select id="coat"></select></label>
+   <label>Tissue<select id="layer"><option value="fur">Fur</option><option value="skin">Skin</option><option value="muscle">Muscle</option></select></label>
+   <label>Eye model<select id="shape"><option value="measured">Measured outline</option><option value="prior">Earlier outline</option></select></label>
+  </div>
+  <div>
+   <h2>Camera</h2>
+   <label>Zoom<input type="range" id="zoom" step="0.01" value="1"></label>
+   <label><input type="checkbox" id="left">Opposite side</label>
+   <label><input type="checkbox" id="fixed">Hold head direction</label>
+   <label><input type="checkbox" id="depth" checked>Depth of field</label>
+   <label><input type="checkbox" id="paired" checked>Independent lids and ears</label>
+   <label><input type="checkbox" id="tracked" checked>Follow measured head turn</label>
+  </div>
+  <div>
+   <h2>Coat passes</h2>
+   <div id="passes"></div>
+   <label><input type="checkbox" id="rays">Trace face when paused</label>
+   <output id="trace"></output>
+  </div>
+ </section>
+ <section class="drawer" id="source" hidden aria-label="Source video">
+  <div>
+   <h2>Compare your local copy</h2>
+   <p>Choose the marked video to see the measured eye beside the model. Verification and playback stay in your browser. Match uses the same crop for both panels. Two dots mark the lids on a measured frame. The angle fit assumes a camera distance, so the silhouettes can differ.</p>
+   <input type="file" accept="video/*" id="file" aria-label="Choose local video">
+   <button class="quiet" id="unlink" hidden>Remove clip</button>
+  </div>
+  <div class="record"><a id="sourceLink" target="_blank" rel="noopener noreferrer"></a><p id="sourceInfo"></p><p>SHA-256 <code id="digest"></code></p></div>
+ </section>
+ <section class="notes" aria-label="Field notes">
+  <p><b>Reading the chart</b> <span id="description"></span> Hollow dots mark less certain readings. The curve estimates the opening in source pixels. The head turn follows the nose relative to the eye. The gaze, lighting and depth are artistic choices.</p>
+  <p><b>Controls</b> Drag the face to turn it. Double-click to reset. Select a point on the chart to pause there. Space plays or pauses. The arrow keys step through the recording.</p>
+ </section>
+</main>
+<script type="module" src="./src/portrait.mjs"></script>
+</body>
+</html>

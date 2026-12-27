@@ -4,7 +4,9 @@ import {vec,eyeBasis,lerp,clamp,ramp,color,TAU} from './common.mjs';
 // Artist-authored markings are evaluated once in bind space, so the markings
 // and the roots use the same coordinates even when the neck twists.
 export function pigment(s,style,detail=null,id=''){
- const crease=detail?.lip,parting=detail?.variants[id]?.parting??0;
+ const view=detail?.variants[id];
+ const crease=view?.labial?{...detail.lip,...view.labial}:detail?.lip,parting=view?.parting??0;
+ const patch=view?.wool;
  const brush=detail?.variants[id]?.brush;
  const h=s.hair,o=s.neck.origin,eye=eyeBasis(s,1),a=s.ears,base=s.fore[0][1];
  const band=Object.fromEntries(Object.entries(style).filter(([,v])=>v.startsWith('#')).map(([k,v])=>[k,color(v)]));
@@ -111,7 +113,7 @@ export function pigment(s,style,detail=null,id=''){
      if(tux)shade.lerp(pale,head*ramp(.078+snout*.106,.018,xx)*ramp(.36,-.257,hy));
      const brow=Math.hypot((u+.57)*.76,(vertical-.886)*2.51);
      shade.lerp(warm,head*ramp(1.172,.33,brow)*.69);
-     shade.lerp(pale,head*ramp(.973,.225,brow)*.364);
+     shade.lerp(pale,head*ramp(.973,.225,brow)*.364*(patch?.brow??1));
      const tear=ramp(-.36,-1.095,u)*ramp(-2.99,-1.32,u)*ramp(.523,.016,Math.abs(vertical-.121*u));
      shade.lerp(low,head*ramp(2.46,.87,radius)*.722);
      shade.lerp(dark,head*clamp(ramp(1.433,.922,radius)*s.eyes.liner*(vixen?.62:1)+.705*tear));
@@ -140,7 +142,7 @@ export function pigment(s,style,detail=null,id=''){
        const lid=ramp(-.058,-.004,dy)*ramp(.055,.006,dy)*ramp(.023,.11,xx);
        shade.lerp(low,head*lid*ramp(.41,.618,snout)*.31);
        const muzzleTip=ramp(.81,.928,snout)*ramp(.071,.024,Math.abs(dy-nose[1]));
-       shade.lerp(pale,head*muzzleTip*.82);
+       shade.lerp(pale,head*muzzleTip*(patch?.guard??.82));
        const streak=ramp(.195,.342,snout)*ramp(.657,.389,snout)*ramp(.037,.009,Math.abs(dy+.128+.015*Math.cos(12*dz)));
        shade.lerp(dark,head*streak*.716);
        const jaw=ramp(.39,.62,snout)*ramp(.036,.009,Math.abs(dy-s.mouth.end[0]+.003));
@@ -148,6 +150,38 @@ export function pigment(s,style,detail=null,id=''){
        const guard=ramp(.59,1.12,mx)*ramp(.18,-.032,dy)*ramp(-.13,-.044,dz);
        shade.lerp(warm,head*guard*.314);
        shade.lerp(pale,head*guard*.126);
+     }
+     if(patch){
+       // Keep the dark median bridge continuous with the nasal leather.
+       // The white whisker pad rises to the cheek behind the dark lane.
+       const lineY=-.01+.034*mx-.078*snout+.011*Math.sin(43*dz);
+       const white=ramp(lineY+patch.soft*.62,lineY-patch.soft*.42,dy);
+       const sidewall=ramp(.019,.066,xx)*ramp(.06,.33,snout);
+       const top=ramp(.057,.013,xx)*ramp(.53,.84,snout)*ramp(nose[1],nose[1]+.021,dy);
+       const furrow=ramp(.22,.36,snout)*ramp(.059,.003,Math.abs(dy-.018+.112*snout));
+       const mantle=ramp(.29,.11,snout)*ramp(.098,-.049,dy);
+       const narrow=.016+.012*ramp(.80,.64,snout);
+       const rootline=ramp(.56,.671,snout)*ramp(.948,.827,snout)
+         *ramp(narrow,.002,Math.abs(dy+.089-.037*(snout-.78)));
+       const rail=ramp(.066,.002,xx)*ramp(.61,.93,snout)*ramp(nose[1]-.025,nose[1]+.022,dy);
+       const eyeMask=ramp(-.122,.02,dy)*ramp(.055,-.02,dy)
+         *ramp(.12,.50,snout)*ramp(.71,.44,snout)*ramp(.02,.088,xx);
+       shade.lerp(low,head*eyeMask*patch.shadow);
+       shade.lerp(low,head*furrow*patch.hollow);
+       shade.lerp(warm,head*top*patch.tip);
+       shade.lerp(low,head*top*patch.ridge*.38);
+       shade.lerp(pale,head*white*patch.white*clamp(sidewall+mantle*patch.blaze));
+       shade.lerp(pale,ramp(.732,.856,snout)*ramp(nose[1],nose[1]-.023,dy)*head*patch.join);
+       shade.lerp(low,head*rail*patch.ridge).lerp(dark,head*rail*rail*patch.bridge);
+       shade.lerp(dark,head*rootline*patch.whisker);
+       shade.lerp(low,head*ramp(1.66,.72,radius)*patch.hollow);
+       shade.lerp(dark,head*ramp(1.4,.793,radius)*patch.patch);
+       shade.lerp(dark,head*tear*patch.salt);
+       const wash=shade.r*.31+shade.g*.55+shade.b*.14;
+       const grey=patch.cool*head*(.29+.53*ramp(.62,.27,snout));
+       shade.r=lerp(shade.r,wash,grey);
+       shade.g=lerp(shade.g,wash,grey);
+       shade.b=lerp(shade.b,wash,grey);
      }
      length=lerp(length,h.cheek*lerp(.57,1.475,ramp(.626,1.114,mx))*lerp(1,.158,muzzle),head);
      length*=lerp(1,vixen?ramp(1.058,1.724,radius):ramp(1.183,2.193,radius),head);
@@ -163,22 +197,42 @@ export function pigment(s,style,detail=null,id=''){
        length*=1-(1-crease.cover)*ramp(crease.toneWidth*2,0,Math.abs(line))*f;
      }
      comb.x=side*lerp(.31,.724,ramp(.05,.92,mx));comb.y=lerp(-.353,.8,ramp(-.19,.7,hy));comb.z=1;
+     if(patch){
+       const trim=ramp(.56,.71,snout)*ramp(.99,.87,snout)*ramp(.051,.011,Math.abs(dy+.114));
+       comb.y-=patch.direction*trim;
+       comb.x+=side*patch.spiral*trim;
+       length+=patch.guard*h.length*trim;
+       const ruff=ramp(.558,.941,mx)*ramp(.033,-.038,dy)*ramp(-.147,-.094,dy)
+         *ramp(-.195,-.073,dz)*ramp(.117,-.002,dz);
+       length+=patch.cover*h.chest*ruff;
+       comb.y-=patch.drift*ruff;
+       comb.x+=side*patch.cheek*ruff;
+     }
    }
    const q=(dy-a.root[1])/(a.tip[1]-a.root[1]),w=lerp(a.rootWidth,a.tipWidth,clamp(q))+a.convexity*Math.sin(Math.PI*clamp(q));
    if(q>-.4&&dz<.234&&level>1&&Math.abs(dz-a.root[2])<.115){
      const off=xx-lerp(a.root[0],a.tip[0],clamp(q)),baseZ=lerp(a.root[2],a.tip[2],clamp(q))+a.tilt*off;
      const inside=ramp(.0012,-.0095,dz-baseZ-.47*a.basin*Math.sin(Math.PI*clamp(q)))*ramp(.965,.614,Math.abs(off)/w)*ramp(1,.697,q);
-     const pinna=ramp(-.194,.21,q)*ramp(2.49,1.19,Math.abs(off)/w)*ramp(.112,.054,Math.abs(dz-baseZ));
-     shade.lerp(dark,pinna*.99).lerp(ear,pinna*inside*.42);
+     const root=patch?.auricle;
+     const gate=root?ramp(root.crown,root.temple,xx)*ramp(root.base,root.flare,q):1;
+     const pinna=gate*ramp(-.194,.21,q)*ramp(2.49,1.19,Math.abs(off)/w)*ramp(.112,.054,Math.abs(dz-baseZ));
+     shade.lerp(dark,pinna*(root?.edge??.99)).lerp(ear,pinna*inside*(root?.inside??.42));
      const paleEdge=ramp(.959,.694,Math.abs(off)/w)*ramp(.278,.646,Math.abs(off)/w)*ramp(.015,-.011,dz-baseZ);
-     shade.lerp(pale,pinna*.558*paleEdge);
+     shade.lerp(pale,pinna*(root?.light??.558)*paleEdge);
+     if(root){
+       const edge=ramp(root.face,root.back,dz-baseZ);
+       const plumage=1-ramp(root.cavity,1,Math.abs(off)/w);
+       const silk=clamp(plumage*root.veil+(1-edge)*root.rim);
+       shade.lerp(pale,pinna*silk*inside).lerp(body,pinna*root.warmth*(1-edge));
+       shade.lerp(dark,pinna*root.tip*edge);
+     }
      length=lerp(length,h.length*(.16+.88*paleEdge+.36*inside),pinna);
      if(plume){
        const plumeRoot=ramp(.411,.826,q)*pinna;
        length+=.089*plumeRoot;
        shade.lerp(warm,pinna*.26).lerp(body,plumeRoot*.76);
      }
-     comb.set(side*(.4-off/w),1,.31);
+     comb.lerp(v.set(side*(.4-off/w),1,.31),root?gate:1);
    }
    const t=s.tail;
    if(t.length&&z>t.base[2]){

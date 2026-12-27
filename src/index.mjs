@@ -7,6 +7,7 @@ import {T,vec,mat,lerp,ramp,clamp,color,attributes,finish,decode,dispose} from '
 import {articulation} from './articulation.mjs';
 import {tissue} from './tissue.mjs';
 import {anatomy,sectionMaterial} from './anatomy.mjs';
+import {ocular} from './palpebral.mjs';
 import {expression} from './expression.mjs';
 import {refine,refineLayers} from './refine.mjs';
 import {pads} from './pads.mjs';
@@ -21,7 +22,7 @@ export async function openLibrary(base=new URL('../',import.meta.url)){
    if(!reply.ok)throw Error('Could not load '+path);
    return reply;
  }
- const files=['display','profiles','material','dynamics','stage','finish','mechanics','structures','visibility','transfer','coordination','strides','acting','woods'];
+ const files=['display','profiles','material','dynamics','stage','finish','mechanics','structures','visibility','transfer','coordination','strides','acting','woods','gaze','lids','blinks','attention','orientation'];
  const config=Object.fromEntries(await Promise.all(files.map(async name=>
    [name,await (await fetchData('config/'+name+'.json')).json()])));
  const load=async key=>decode(await (await fetchData('assets/'+key+'.mesh')).arrayBuffer());
@@ -90,7 +91,8 @@ export function creature(key,settings,asset,options={}){
  const pelt={geometry:surface(solver.envelope)};
  const fur=fibers(s,displayMesh,pelt.geometry,layers[5],settings.display,planes[5],settings.finish,quality,accel);
  const skinAttribute=new T.BufferAttribute(fur.skinColor,3);
- const face=expression(root,s,displayMesh,settings.display);
+ const seen=options.prior?null:ocular(settings,key);
+ const face=expression(root,s,displayMesh,settings.display,seen?{...seen,quality}:null);
  const soles=pads(root,s,asset,rig,settings);
  const trace=visibility(s,asset,high,{...solver,skin:solver.envelope},accel,settings.visibility.trace,quality);
  const passes=viewPasses({fur,face,soles,balance,layers},settings.visibility,trace);
@@ -154,7 +156,7 @@ export function creature(key,settings,asset,options={}){
    if(layers[5].visible)fur.update(lastTime,pose.bindings);
    if(soles.parent.visible)soles.update(solver.skin,pose);
    if(face.parent.visible)face.update(pose.drive.head,pose.state.face,lastTime,
-     (sheet?muscle:layers[5].visible?pelt:skin).geometry.attributes.position.array);
+     (sheet?muscle:layers[5].visible?pelt:skin).geometry.attributes.position.array,layers[5].visible);
  }
  // step integrates elapsed time. poseAt seeks to a static pose. A caller
  // rendering a sequence resets once and integrates each sample in order.

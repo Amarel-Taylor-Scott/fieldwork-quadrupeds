@@ -1,3 +1,4 @@
+import {blinkFor} from './attention.mjs';
 import {T,SIDES,vec,mat,quat,TAU,noise,lerp,ramp,clamp,eyeBasis,finish,color,X,Y,Z} from './common.mjs';
 import {grid,chart} from './surface.mjs';
 import {lips} from './labial.mjs';
@@ -24,7 +25,8 @@ function taper(parent,name,material,rings,steps,radius){
 // Draw a patch directly on the foremost hit of the muzzle. The perimeter
 // sits on skin. Only the alae and dorsal ridge rise above the surface.
 function rhinarium(parent,s,display,asset){
- const d=display.detail,n=s.nose,r=d.leather;
+ const d=display.detail,n=s.nose,a=d.variants[asset.id]?.nasal;
+ const r=a?{...d.leather,...a}:d.leather;
  const o=vec(...s.neck.origin),ctr=o.clone().add(vec(...n.center));
  const variant=d.variants[asset.id];
  const rx=n.radii[0]*(variant?.noseWidth??1),ry=n.radii[1]*(variant?.noseHeight??1),rz=n.radii[2]*(variant?.noseRelief??1);
@@ -37,11 +39,13 @@ function rhinarium(parent,s,display,asset){
  // the silhouette or moving the nose away from its barycentric anchors.
  material.onBeforeCompile=s=>{
    s.uniforms.poreSettings={value:vec(r.pores,r.facet,r.speck)};
+   s.uniforms.pitDepth={value:r.roughPits??0};
    s.vertexShader='varying vec2 nasalUV;\n'+s.vertexShader.replace('#include <begin_vertex>',
       '#include <begin_vertex>\nnasalUV=uv;');
    s.fragmentShader=`
      varying vec2 nasalUV;
      uniform vec3 poreSettings;
+     uniform float pitDepth;
      vec2 jitter(vec2 p){
        vec3 t=fract(p.xyx*vec3(.17,.35,.212));t+=dot(t,t.yzx+19.24);
        return fract((t.xx+t.yz)*t.zy);
@@ -62,27 +66,41 @@ function rhinarium(parent,s,display,asset){
      vec2 grid=nasalUV*poreSettings.x;
      float resolve=1.-smoothstep(.43,1.98,length(fwidth(grid)));
      vec3 slip=leather(grid);
-     diffuseColor.rgb*=1.+(slip.z-.64)*resolve*poreSettings.z;
+     float pit=1.-smoothstep(.04,.233,length(slip.xy));
+     float shape=nasalUV.x*2.-1.;
+     float specks=leather(grid*2.51+slip.xy*.68).z;
+     diffuseColor.rgb*=1.+(slip.z-.64)*resolve*poreSettings.z
+       -pitDepth*resolve*(pit+.45*specks)*(.5+shape*shape);
    `).replace('#include <normal_fragment_maps>',`
      #include <normal_fragment_maps>
-     normal=normalize(normal+vec3(slip.xy*resolve*poreSettings.y,0.));
+     vec3 east=normalize(dFdx(vViewPosition)+vec3(.00001));
+     vec3 north=normalize(dFdy(vViewPosition)+vec3(.00001));
+     normal=normalize(normal+(slip.x*east+slip.y*north)*resolve*poreSettings.y);
    `);
  };
  const strip=grid(group,'Nasal leather',d.noseSteps,d.resolution,material);
- const base=color(n.color),dark=color(r.shadow),shade=color(0),p=vec();
+ const base=color(r.tint??n.color),dark=color(r.shadow),shade=color(0),p=vec();
  const rng=noise(display.sampling.seed),anchor=[],elevation=[];
  const sample=(u,v)=>{
    const h=2*v-1,w=Math.sqrt(clamp(1-h*h));
    const x=(2*u-1)*w**r.corner*(1+r.flare*h);
    const sep=Math.abs(x);
-   const y=h+r.wing*sep-r.cleft*Math.exp(-r.smooth*sep*sep)*(1-h*h);
+   const y=h+r.wing*sep-r.cleft*Math.exp(-r.smooth*sep*sep)*(1-h*h)
+     +(a?a.lateral*(1-h*h)*Math.sin(Math.PI*sep):0);
    const site=map(x*rx,y*ry+level);
-   const hole=Math.hypot((sep-r.center)/r.width,(y-r.level-r.angle*(sep-r.center))/r.height);
+   const side=(sep-r.center)/r.width;
+   const inner=ramp(1,-1,side);
+   const channel=r.level+r.angle*(sep-r.center)+(a?a.curvature*(1-Math.min(1,side*side))-a.cup*inner:0);
+   const gap=r.height*(a?1-a.fold*side:1);
+   const hole=Math.hypot(side,(y-channel)/Math.max(gap,r.height*r.inner));
    const groove=ramp(r.split,0,sep)*ramp(r.level,-r.level,y);
-   const shadow=ramp(r.outer,r.inner,hole);
+   const vein=a?ramp(r.center+r.width*r.inner,r.center+r.width,sep)*ramp(1,r.center,sep)*ramp(a.edge,0,Math.abs(y-channel)):0;
+   const shadow=clamp(ramp(r.outer,r.inner,hole)+vein);
    const rim=ramp(r.rim,1,hole)*ramp(r.inner,1,hole);
    const edge=clamp(w*Math.sqrt(clamp(1-(2*u-1)**2)));
-   const height=d.offset*r.lift+rz*edge*(r.depth+n.indent*(rim*r.ridge-shadow*r.pit-groove*r.trough));
+   const heart=a?a.lobe*Math.cos(Math.PI*x)*ramp(-1,r.level,y):0;
+   const profile=r.depth+heart+n.indent*(rim*r.ridge-shadow*r.pit-groove*r.trough);
+   const height=d.offset*r.lift+rz*edge*(a?Math.max(0,profile):profile);
    return {site,shadow,rim,groove,height};
  };
  let maxRise=0;
@@ -110,14 +128,16 @@ function rhinarium(parent,s,display,asset){
  return group;
 }
 
-export function expression(root,s,asset,display){
+export function expression(root,s,asset,display,observation=null){
  const d=display.detail, o=vec(...s.neck.origin);
  const parent=finish(new T.Group(),'Facial details',root);
  parent.matrixAutoUpdate=false;
- const eyes=optics(parent,s,asset,d);
+ const eyes=optics(parent,s,asset,d,observation);
  const nose=rhinarium(parent,s,display,asset);
  const material=(value,roughness)=>new T.MeshStandardMaterial({color:value,roughness,side:T.DoubleSide});
- const lip=material(d.lip.tone,.794),follicle=material('#62463a',.87),hairs=material(s.mouth.whiskerColor,.662);
+ const fanSpec=d.variants[asset.id]?.fan,edge=d.variants[asset.id]?.labial;
+ const lip=material(edge?.tone??d.lip.tone,.794),follicle=material(fanSpec?.base??'#62463a',.87);
+ const hairs=material(fanSpec?.whisker??s.mouth.whiskerColor,fanSpec?.gloss??.662);
  const n=s.nose,m=s.mouth;
  const anchor=[],records=[],rand=noise(display.sampling.seed);
  const steps=d.whiskerSteps,inverse=mat(),shift=vec();
@@ -130,30 +150,38 @@ export function expression(root,s,asset,display){
    const site=seam.front(0,y,false);
    if(site)line.push({site,p:vec()});
  }
- const groove=line.length>1?taper(parent,'Philtrum',lip,d.tubeSteps,line.length-1,()=>m.depth*d.lip.thickness):null;
+ const groove=line.length>1?taper(parent,'Philtrum',lip,d.tubeSteps,line.length-1,()=>m.depth*d.lip.thickness*(edge?.depth??1)):null;
  for(const [index,side] of SIDES.entries()){
    const {map}=seam.sides[index],p=vec();
    for(let i=0;i<m.whiskerCount;i++){
      const t=i/m.whiskerCount;
      const variant=d.variants[asset.id];
      const [bottom,top,hang,spread]=variant?.field??d.brows.field;
-     const z=lerp(start,m.end[1],d.lip.setback+(variant?.range??d.brows.arc)*((i%d.lip.rows)/d.lip.rows)+rand()*spread);
+     const z=lerp(start,m.end[1],(fanSpec?.start??d.lip.setback)+(fanSpec?.curve??variant?.range??d.brows.arc)*((i%d.lip.rows)/d.lip.rows)+rand()*spread);
      const y=lipStart+s.skull[1]*(lerp(bottom,top,t)+spread*rand());
      const site=map(z,y,false);
      if(!site||site.depth<=0)continue;
      const startPos=site.at(asset.positions),len=m.whiskerLength*(.576+rand()*.493);
      const base=finish(new T.Mesh(new T.SphereGeometry(d.whiskerRoot*(d.brows.width+d.brows.tip*rand()),d.tubeSteps,d.tubeSteps),follicle),'Whisker pad '+side+' '+i,parent);
-     base.scale.set(d.lip.node,1,1);
+     base.scale.set(d.lip.node,1,1).multiplyScalar(fanSpec?.root??1);
      base.position.copy(startPos);
-     const whisker=taper(parent,'Vibrissa '+side+' '+i,hairs,d.tubeSteps,steps,t=>lerp(d.whiskerRoot,d.whiskerTip,t));
+     const whisker=taper(parent,'Vibrissa '+side+' '+i,hairs,d.tubeSteps,steps,t=>lerp(d.whiskerRoot*(fanSpec?.width??1),d.whiskerTip,t));
      const slope=(t-d.brows.arc)*d.brows.fold+rand()*spread+hang,fan=rand();
+     const spreadAngle=fanSpec?(t-d.brows.arc)*fanSpec.spread+fanSpec.upper+fanSpec.tilt*(fan-.5):0;
      const points=Array.from({length:steps+1},(_,j)=>{
        const t=j/steps;
+       if(fanSpec){
+         const reach=fanSpec.reach*len;
+         const vertical=spreadAngle-fanSpec.decline*t+fanSpec.arch*t*(1-t);
+         const sideReach=side*(fanSpec.direct-fanSpec.gather*t);
+         const sweep=fanSpec.sweep+fanSpec.end*fan+fanSpec.turn*t;
+         return startPos.clone().addScaledVector(p.set(sideReach,vertical,sweep),reach*t);
+       }
        return startPos.clone().addScaledVector(p.set(side*(.81-.216*t),slope-.283*t,fan*.595+.406*t-.12),t*len);
      });
      whisker(points);
      anchor.push(site);
-     records.push({whisker,points,side,len,site,base,phase:i,rest:points.map(pt=>pt.clone())});
+     records.push({whisker,points,side,len,site,base,phase:i,fan:fanSpec,rest:points.map(pt=>pt.clone())});
    }
  }
  const brow=d.brows,hairline=material(brow.tone,brow.drop);
@@ -176,16 +204,16 @@ export function expression(root,s,asset,display){
      });
      const base=finish(new T.Mesh(new T.SphereGeometry(d.whiskerRoot*brow.size,d.tubeSteps,d.tubeSteps),follicle),'Whisker root '+side+' '+i,parent);
      anchor.push(site);
-     records.push({whisker,points,side,len,site,base,phase:i,rest:points.map(pt=>pt.clone())});
+     records.push({whisker,points,side,len,site,base,phase:i,fan:fanSpec,rest:points.map(pt=>pt.clone())});
    }
  }
  const rotation=quat();
- function update(frame,pose,time,skin=asset.positions){
+ function update(frame,pose,time,skin=asset.positions,coat=true){
    parent.matrix.copy(frame);
    parent.matrixWorldNeedsUpdate=true;
    rotation.setFromRotationMatrix(frame);
-   eyes.update(pose,rotation);
    inverse.copy(frame).invert();
+   eyes.update(pose,rotation,skin,inverse,coat);
    nose.userData.follow(skin,inverse,pose.sniff);
    seam.draw(skin,inverse,pose);
    if(groove)groove(line.map(({site,p})=>site.at(skin,p).applyMatrix4(inverse).addScaledVector(Z,-d.offset*d.lip.thickness)));
@@ -198,10 +226,15 @@ export function expression(root,s,asset,display){
        r.points[j].copy(r.rest[j]).add(shift);
        r.points[j].y+=tilt*t*t*r.len;
        r.points[j].z-=pose.sniff*t*t*r.len*.19;
+       if(r.fan){
+         const load=pose.sniff+blinkFor(pose,r.side)*r.fan.step;
+         r.points[j].x+=r.side*load*r.len*r.fan.pulse*t*t;
+         r.points[j].y+=pose.sniff*r.len*r.fan.pulse*t;
+       }
      }
      r.whisker(r.points);
    }
  }
  eyes.paint(s.styles[0]);
- return {eyes,parent,nose,seam,records,update,paint:eyes.paint,anchor};
+ return {eyes,parent,nose,seam,records,update,paint(style){eyes.paint(style);seam.paint(style)},anchor};
 }

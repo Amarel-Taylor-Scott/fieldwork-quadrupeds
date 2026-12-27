@@ -1,3 +1,4 @@
+import {blinkFor} from './attention.mjs';
 import {X,vec,mat,quat,clamp,lerp,ramp,relative,eyeBasis} from './common.mjs';
 
 // The mandibular condyles set the hinge. Both the lower teeth and the
@@ -46,6 +47,17 @@ export function facialTissue(s,asset,d){
    offset.set(cheek,0,0);
    if(variant){
      const bridge=ramp(c.corner,c.core,u)*ramp(1,c.front,u)*ramp(-c.ventral,c.ventral,v);
+     const bridgeWidth=variant.cheekModel;
+     if(bridgeWidth){
+       const shape=bridgeWidth;
+       const upper=ramp(shape.start,shape.rise,q.y)*ramp(shape.top,shape.fall,q.y);
+       const [bottom,full,edge]=shape.jaw;
+       const lower=ramp(bottom,full,q.y)*ramp(edge,full,q.y);
+       const cheek=ramp(...shape.sides,x)*ramp(...shape.front,u)*ramp(...shape.rear,u);
+       const fill=cheek*(upper+shape.cushion*lower);
+       offset.x+=q.x*shape.width*fill;
+       offset.y-=h*shape.chin*lower*cheek;
+     }
      const chin=ramp(c.foldEnd,c.front,u)*ramp(-c.seam,-c.ventral,line);
      offset.y+=h*((variant.jowl??0)*chin-(variant.ridge??0)*bridge);
      offset.x-=q.x*(variant.pad??0)*ramp(c.corner,1,u)*ramp(c.ventral,-c.dorsal,line);
@@ -58,11 +70,11 @@ export function facialTissue(s,asset,d){
  }
  const turn=quat(),delta=vec();
  function apply(pose,skin){
-   const blink=pose.state.face.blink;
+   const face=pose.state.face;
    turn.setFromRotationMatrix(pose.drive.head);
    for(const {p,j,weight,brow,offset} of anchors){
      delta.copy(p).applyMatrix4(pose.jaw.local).sub(p).multiplyScalar(weight).add(offset);
-     delta.y-=brow*e.width*c.blink*blink;
+     delta.y-=brow*e.width*c.blink*blinkFor(face,p.x);
      delta.applyQuaternion(turn);
      skin[j]+=delta.x;skin[j+1]+=delta.y;skin[j+2]+=delta.z;
    }

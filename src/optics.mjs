@@ -1,4 +1,7 @@
+import {blinkFor} from './attention.mjs';
 import {T,vec,clamp,lerp,ramp,mix,eyeBasis,color,finish,SIDES,TAU} from './common.mjs';
+import {margins,reflex} from './palpebral.mjs';
+import {socket} from './socket.mjs';
 import {chart,grid} from './surface.mjs';
 
 const corneaVertex=`
@@ -101,18 +104,13 @@ void main(){
 }`;
 
 export function blinkAt(t,c){
- const cycle=((t-c.blinkOffset)%c.blinkInterval+c.blinkInterval)%c.blinkInterval;
- const close=c.close,full=close+c.squeeze,recover=full+c.open;
- const main=cycle<close?ramp(0,close,cycle):1-ramp(full,recover,cycle);
- const second=(Math.floor((t-c.blinkOffset)/c.blinkInterval)%3===1)?cycle-recover-c.open:Infinity;
- const echo=second<0?0:second<close?ramp(0,close,second):1-ramp(full,recover,second);
- return Math.max(main,.81*echo);
+ return reflex(t,'',{display:{detail:c}},{});
 }
 
 function eye(parent,s,asset,sign,d){
  const vfx=d.variants[asset.id],orbit=d.orbital;
  const e={...s.eyes,aspect:s.eyes.aspect*(vfx?.aperture??1)},w=s.eyes.width*(vfx?.aperture??1),basis=eyeBasis(s,sign);
- const liner=vfx?.lid??orbit.liner,corner=vfx?.corners??1;
+ const liner=vfx?.lid??orbit.liner;
  const {center,n,u,v}=basis;
  const group=finish(new T.Group(),'Orbit '+sign,parent);
  const map=chart(asset,center,u,v,n,w*2.1);
@@ -149,15 +147,7 @@ function eye(parent,s,asset,sign,d){
    new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide,roughness:.55})));
  const site=vec(),pigment=color(0),lash=color('#1a1213'),wet=color('#634335');
  let blink=-1,style,dirty=true,globeHeight=0;
- const margin=(x,upper,closed)=>{
-   const flared=ramp(-orbit.sharp,-1,x);
-   const tear=(vfx?.tear??d.tearWidth)*flared;
-   const edge=Math.pow(Math.max(0,1-x*x),corner*(.72+flared*orbit.notch));
-   const curve=upper>0?d.upper:-d.lower;
-   const tilt=vfx?.slope??d.angle;
-   const arch=curve*(1-tilt*x*upper);
-   return e.aspect*edge*lerp(arch,-d.seam,closed)-tear;
- };
+ const {margin}=margins(s,d,asset.id);
  const vault=(x,y)=>Math.max(0,1-x*x-.93*y*y);
  function vertex(x,y,delta,buffer,index){
    site.copy(center).addScaledVector(u,w*x).addScaledVector(v,w*(y+e.tilt*x));
@@ -212,7 +202,7 @@ function eye(parent,s,asset,sign,d){
  return {update,illuminate,paint(v){style=v;dirty=true},globe,borders,center:middle,group,sign,
    get missed(){return missing},get height(){return globeHeight*w}};
 }
-export function optics(parent,s,asset,d){
- const eyes=SIDES.map(sign=>eye(parent,s,asset,sign,d));
- return {eyes,paint(style){eyes.forEach(o=>o.paint(style))},update(state,q){eyes.forEach(o=>o.update(state,q))}};
+export function optics(parent,s,asset,d,measured=null){
+ const eyes=SIDES.map(sign=>measured?socket(parent,s,asset,sign,d,measured):eye(parent,s,asset,sign,d));
+ return {eyes,paint(style){eyes.forEach(o=>o.paint(style))},update(state,q,skin,inverse,coat){eyes.forEach(o=>o.update({...state,blink:blinkFor(state,o.sign)},q,skin,inverse,coat))}};
 }

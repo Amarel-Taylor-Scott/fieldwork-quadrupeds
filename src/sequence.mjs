@@ -1,5 +1,5 @@
 import {T,vec,quat,clamp,lerp,ramp,smooth,Y,TAU} from './common.mjs';
-import {channels,block,poseActor,jointPosition} from './acting.mjs';
+import {channels,positive,block,poseActor,jointPosition} from './acting.mjs';
 import {pushConstraint} from './clearance.mjs';
 import {articulation} from './articulation.mjs';
 
@@ -49,7 +49,7 @@ export function validate(story,settings){
      check(record(k)&&clock(k.at)&&k.at>last,a.id+' gesture order');
      for(const [key,v] of Object.entries(k)){
        if(key==='at')continue;
-       check(channels.includes(key)&&number(v,['lower','blink','crouch','rise','jaw'].includes(key)?0:-1,1),a.id+' gesture '+key);
+       check(channels.includes(key)&&number(v,positive.includes(key)?0:-1,1),a.id+' gesture '+key);
      }
      last=k.at;
    }

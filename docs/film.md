@@ -12,6 +12,12 @@ The bundled film is **A Small Return**. Bramble races after a falling acorn, sto
 4. A shot maps screen seconds to world seconds. `from` and `to` can revisit an earlier event. `duration` changes the speed of the shot. `eye` is the camera location, `target` is the look point, and `lens` is vertical field of view in degrees. `focus` sets a separate focus distance through a world target. An anchor may follow a joint such as `fern.eyes` or a prop such as `gold`. Use the corresponding `end` fields for a move. A split stores the original interpolation interval in `trim`.
 5. Track the object through the edit. In this film the final push and first roll images share a similar screen position. The coverage file specifies the required subjects and edit pair. Judge other cuts by their intended storytelling. A tight paw shot can exclude the head.
 
+## Direct one side of the face
+
+An actor can close either eye or fold either ear independently. Add `closeLeft`, `closeRight`, `foldLeft` and `foldRight` to cue objects. Each field ranges from 0 to 1. Left and right belong to the animal. For a front-facing fox, its right eye appears on the viewer’s left. The greater of the automatic blink and an individual closure wins on each side. Keep the other side clear of a scheduled blink if it needs to remain open.
+
+Give each field an explicit starting and ending value. Lead the lid with the ear and let the ear recover later to make the reaction easier to read. [Between Glances](portrait.md) shows the filmed observation behind this choice and how to render a separate portrait.
+
 ## Render
 
 Use the optional Python environment, Chromium, FFmpeg with a PNG decoder and libx264, and ffprobe. See [setup](../CONTRIBUTING.md). Give each export a new filename. The CLI refuses to replace an existing output.
@@ -48,6 +54,12 @@ Use the same stem with `.coverage.json` for the framing rules, or pass a separat
 The object test measures every vertex on the moving nose against an analytic shell profile and the approach to the stem. It also checks velocity at release. The story test counts reversed triangles on the base skin, checks limb lengths, motion jumps, grasp distance, ground support and camera turns. Its `detail` setting is the sampling interval, with 1 checking every output frame.
 
 Use `python3 -m tools.storyboard` after changing the default film, then rebuild the HTML. The offline builder checks the story hash and all thumbnail hashes.
+
+## Direct one side of the face
+
+An actor can close either eye or fold either ear independently. Add `closeLeft`, `closeRight`, `foldLeft` and `foldRight` to cue objects. Each field ranges from 0 to 1. Left and right belong to the animal. For a front-facing fox, its right eye appears on the viewer’s left. The greater of the automatic blink and an individual closure wins on each side. Keep the other side clear of a scheduled blink if it needs to remain open.
+
+Give each field an explicit starting and ending value. Lead the lid with the ear and let the ear recover later to make the reaction easier to read. [Between Glances](portrait.md) shows the filmed observation behind this choice and how to render a separate portrait.
 
 ## Rendering ideas worth studying
 

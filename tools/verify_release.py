@@ -3,14 +3,14 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from argparse import ArgumentParser
 from urllib.parse import urlsplit
-import io
+import csv
 import json
 import os
 import shutil
 from .settings import configure, file_hash
 
 SAMPLE = """([w,h,which])=>{
- const src=which==='current'?document.querySelector('#river'):which==='story'?storyStudio.film.canvas:which==='compare'?compare.surface:study.canvas;
+ const src=which==='portrait'?portrait.canvas:which==='current'?document.querySelector('#river'):which==='story'?storyStudio.film.canvas:which==='compare'?compare.surface:study.canvas;
  const out=document.createElement('canvas');out.width=w;out.height=h;
  const ctx=out.getContext('2d');ctx.drawImage(src,0,0,w,h);
  const rgb=ctx.getImageData(0,0,w,h).data;
@@ -36,7 +36,11 @@ def compare(a,b,c):
     return {'meanAbsLuma':average,'changedFraction':fraction,'range':b['range'],'size':b['size']}
 
 
-def check(filename,images=None):
+STUDIOS={'story':'!!window.storyStudio','motion':'!!window.study','compare':'!!window.compare',
+         'current':'!!window.channel','forecast':'!!document.querySelector("#scores tr")','portrait':'!!window.portrait'}
+
+
+def check(filename,images=None,only=None):
     from playwright.sync_api import sync_playwright
     c=configure('audit')[1]['audit']['browser']
     exe=os.environ.get('FIELDWORK_CHROME') or shutil.which('google-chrome') or shutil.which('chromium')
@@ -59,7 +63,7 @@ def check(filename,images=None):
         report['browser']=browser.version
         try:
             url=exact.resolve().as_uri()
-            for studio in ['current','forecast','story','motion','compare']:
+            for studio in ([only] if only else STUDIOS):
                 ctx=browser.new_context(offline=True,service_workers='block',viewport={'width':c['width'],'height':c['height']})
                 errors=[];others=[];documents=[]
                 pending=[url]
@@ -96,8 +100,7 @@ def check(filename,images=None):
                     }''')
                 page.goto(url+'#'+studio)
                 try:
-                    page.wait_for_function({'story':'!!window.storyStudio','motion':'!!window.study','compare':'!!window.compare',
-                        'current':'!!window.channel','forecast':'!!document.querySelector("#scores tr")'}[studio])
+                    page.wait_for_function(STUDIOS[studio])
                 except Exception:
                     if errors: raise RuntimeError(errors[:2])
                     raise
@@ -183,6 +186,102 @@ def check(filename,images=None):
                     shot('phone')
                     result['phone']=visible()
                     assert result['phone']['overlap']<1 and result['phone']['overflow']<=0
+                elif studio=='portrait':
+                    scene=c['portrait']
+                    click=lambda name,key:page.locator('[data-'+name+'="'+key+'"]').click()
+                    seek=lambda frame:page.evaluate('f=>portrait.seek(f)',frame)
+                    lids=lambda:page.evaluate('portrait.lab.animal.pose.state.face.lids')
+                    trace=lambda:page.evaluate('portrait.lab.animal.passes.stats')
+                    seek(scene['open'])
+                    shot('open')
+                    page.locator('#play').click()
+                    page.wait_for_function('start=>portrait.playing&&portrait.frame>start',arg=scene['open'])
+                    page.locator('#play').click()
+                    seek(scene['open'])
+                    click('view','eye')
+                    a=pixels()
+                    shot('eye')
+                    seek(scene['shut'])
+                    assert min(lids())==1
+                    result['advance']=compare(a,pixels(),c)
+                    shot('shut')
+                    seek(scene['open'])
+                    assert pixels()['pixels']==a['pixels'], 'Reverse seek changed the image'
+                    page.locator('#inspect').click()
+                    for shape in ['prior','measured']:
+                        page.select_option('#shape',shape)
+                        page.wait_for_function('!document.getElementById("shape").disabled')
+                        q=pixels()
+                        if shape=='prior':
+                            result['outline']=compare(a,q,c)
+                        else:
+                            assert q['pixels']==a['pixels'], 'Restoring the eye changed the image'
+                    click('view','face')
+                    page.locator('#rays').check()
+                    status=trace()
+                    assert status['focus']=='face' and status['rays']>=status['hits']>0
+                    result['rays']=status
+                    shot('trace')
+                    page.locator('#rays').uncheck()
+                    assert trace()['rays']==0
+                    base=pixels()['pixels']
+                    result['passes']={}
+                    for key in scene['passes']:
+                        box=page.locator('#'+key)
+                        box.uncheck()
+                        diff=sum(m!=n for m,n in zip(base,pixels()['pixels']))
+                        assert diff>0, 'Inactive coat control '+key
+                        result['passes'][key]=diff
+                        box.check()
+                        assert pixels()['pixels']==base, 'Coat did not reset'
+                    click('take','rest')
+                    click('view','match')
+                    seek(scene['one'])
+                    assert lids()==[0,1]
+                    a=pixels()
+                    shot('single')
+                    page.locator('#paired').uncheck()
+                    assert lids()==[1,1]
+                    result['independent']=compare(a,pixels(),c)
+                    page.locator('#paired').check()
+                    # Judge a timing change at the scale of the moving eyelid.
+                    click('view','eye')
+                    a=pixels()
+                    click('clock','prior')
+                    assert lids()[1]<1
+                    result['timing']=compare(a,pixels(),c)
+                    click('clock','fitted')
+                    click('view','match')
+                    with page.expect_download() as event:
+                        page.locator('#csv').click()
+                    with Path(event.value.path()).open(encoding='utf-8',newline='') as data:
+                        rows=list(csv.DictReader(data))
+                    excluded=[row for row in rows if row['visibility'] in {'obscured','repeat'}]
+                    assert all(row['observed_gap_px']=='' for row in excluded)
+                    assert all(row['observed_gap_px']!='' for row in rows if row not in excluded)
+                    assert len(rows)==scene['rows'] and len(excluded)==scene['missing']
+                    result['csvRows']=len(rows)
+                    result['omissions']=len(excluded)
+                    page.set_viewport_size(dict(zip(['width','height'],c['mobile'])))
+                    page.locator('#inspect').click()
+                    page.locator('#next').click()
+                    current=page.evaluate('portrait.frame')
+                    assert current==scene['one']+1
+                    pixels()
+                    result['phoneOverflow']=page.evaluate('document.body.scrollWidth-innerWidth')
+                    assert result['phoneOverflow']<=0
+                    shot('phone')
+                    path=page.evaluate('portrait.stateUrl().href')
+                    assert path.split('?')[0]==url and path.endswith('#portrait')
+                    pending.append(path.split('#')[0])
+                    page.goto(path)
+                    page.wait_for_function('!!window.portrait')
+                    assert page.evaluate('portrait.frame')==current
+                    assert page.evaluate('portrait.stateUrl().href')==path
+                    assert page.evaluate('portrait.study.name')=='rest' and lids()==[0,1]
+                    assert not page.evaluate('portrait.video')
+                    result['frameLink']=dict(frame=current,lids=lids())
+                    shot('link')
                 elif studio=='compare':
                     shot('open')
                     start=page.evaluate('compare.frame')
@@ -286,5 +385,6 @@ if __name__=='__main__':
     p=ArgumentParser(description=__doc__)
     p.add_argument('filename',type=Path)
     p.add_argument('--images',type=Path)
+    p.add_argument('--only',choices=STUDIOS)
     a=p.parse_args()
-    print(json.dumps(check(a.filename,a.images),indent=2))
+    print(json.dumps(check(a.filename,a.images,a.only),indent=2))

@@ -1,7 +1,7 @@
 // The reference is a local Blob and is never uploaded or persisted.
 import {sourceFields} from './score.mjs';
 
-export function referenceVideo(canvas,options,report){
+export function referenceVideo(canvas,options,report,present=null){
  const panel=canvas.parentElement,ctx=canvas.getContext('2d');
  let video=null,identity='',url='',stamp=0,job=null,last=null,edition=null;
  function detach(){
@@ -28,7 +28,7 @@ export function referenceVideo(canvas,options,report){
    ctx.drawImage(video,0,0,width,height);
    const {mark,part}=job;
    if(mark){
-     const fields={...sourceFields,fore:['carpus','toe','fore'],hind:['hock','end','hind'],extension:['hock','tail'],drop:['hock','back'],head:['withers','nose'],back:['back','withers']};
+     const fields={...sourceFields,lids:['upper','lower'],fore:['carpus','toe','fore'],hind:['hock','end','hind'],extension:['hock','tail'],drop:['hock','back'],head:['withers','nose'],back:['back','withers']};
      for(const p of fields[part]??[part]){
        if(mark[p+'_x']==null)continue;
        ctx.beginPath();ctx.arc(mark[p+'_x'],mark[p+'_y'],5/scale,0,2*Math.PI);
@@ -37,6 +37,7 @@ export function referenceVideo(canvas,options,report){
    }
    ctx.restore();
    last=job.frame;
+   present?.(last);
  }
  function seek(){
    if(!video||!job||!video.readyState||video.seeking)return;

@@ -19,6 +19,11 @@ export function direct(state,input,s,config){
    g.noseTilt*p.sniff*(1-hold)+(f.pitch-g.idle)*p.energy;
  f.dip=v.y*g.neck*focus-lean*lower.neck+g.breath*breath+(f.dip-g.breath*breath)*p.energy;
  f.roll=v.tilt*g.headRoll;
+ if(input.headPose){
+   f.yaw=input.headPose.yaw;f.pitch=input.headPose.pitch;
+   if(!Number.isFinite(f.yaw+f.pitch))throw RangeError('Invalid head orientation');
+   f.dip=f.pitch*g.neck/g.pitch;
+ }
  f.gazeX=clamp(v.eyeX*g.eyes+(v.eyeX-v.x)*g.glance,-1,1);
  f.gazeY=clamp(v.eyeY*g.eyes-g.steady*lean,-1,1);
  f.blink=Math.max(f.blink,v.blink);
@@ -70,7 +75,8 @@ function evaluate(keys,t,fields){
  return out;
 }
 
-export const channels=['x','y','lower','nudge','tilt','blink','crouch','rise','ears','tail','jaw'];
+export const channels=['x','y','lower','nudge','tilt','blink','crouch','rise','ears','tail','jaw','closeLeft','closeRight','foldLeft','foldRight'];
+export const positive=['lower','blink','crouch','rise','jaw','closeLeft','closeRight','foldLeft','foldRight'];
 function keyframes(track){
  return Object.fromEntries(channels.map(field=>{
    const keys=track.filter(p=>p[field]!=null).map(p=>[p.at,p[field]]);

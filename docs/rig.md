@@ -65,6 +65,12 @@ To stop, call `renderer.setAnimationLoop(null)`, then `animal.dispose()`, `stage
 
 `compact` uses the base mesh. `studio` and `cinema` refine the same surface to four times the triangle count. Hair density, strand shape and shadow sampling also depend on the quality. The studio uses real-time shading. The optional visibility pass shoots short occlusion rays against the deformed base coat envelope and transfers the result to the displayed geometry. Corneal highlights use a local environment probe and an approximate refracted view of the iris. Neither effect computes global path tracing.
 
+## Follow a facial attachment
+
+The [fox socket](../src/socket.mjs) carries the eye with the skull. Its outer rim follows live skin triangles. At closure the two lid margins share one line. The short hairs at each corner have their own moving roots. Turn off guard hair and inspect the inner corner under moving light to tell a floating strand from a highlight. Other profiles retain their established eye model until a corresponding entry is added to [the gaze settings](../config/gaze.json).
+
+The [lip surface](../src/labial.mjs) uses one angular coordinate around the front and sides of the muzzle. Each vertex samples the deformed face. This keeps the whisker pads and the front of the mouth on one continuous path as the jaw opens. Check both resolutions. A small muzzle can fold the corners even when the fox looks clean. [The portrait study](portrait.md) separates the parts inferred from footage from the artistic choices.
+
 ## Add or adjust a species
 
 Branch first. See [the rig skill](../.agents/skills/fieldwork-rig/SKILL.md). Change a profile together with its indexed parameters. Each profile supplies dimensions, spine and neck, limbs, tail, skull, eyes, pads, coat variants and gait timing. Review the per-species entries in `config/mechanics.json` and `config/display.json`. Retain the same driver ordering. A species with a different number or arrangement of limbs would require changes to the solver and tests.

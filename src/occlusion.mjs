@@ -124,6 +124,13 @@ export function viewPasses(animal,settings,trace){
    for(const child of face.parent.children){
      classify(child,child.name.startsWith('Orbit')?'eyes':/Vibrissa|Whisker/.test(child.name)?'vibrissae':'nose');
    }
+   for(const eye of face.eyes.eyes)for(const fringe of eye.lashes??[]){
+     // Follow the short-fiber camera mask, even inside a visible eye.
+     // The eye group supplies the first condition. Render each
+     // hair only if this camera also includes the short coat.
+     const mesh=fringe.mesh;
+     mesh.onBeforeRender=(_,__,camera)=>mesh.geometry.setDrawRange(0,camera.layers.isEnabled(names.down)?Infinity:0);
+   }
    fur.hairs.onBeforeRender=(_,__,camera)=>fur.select(camera.layers.isEnabled(names.down),camera.layers.isEnabled(names.guards));
    installed=true;
  }

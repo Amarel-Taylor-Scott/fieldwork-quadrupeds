@@ -13,7 +13,7 @@ const file=n=>new URL('../'+n,import.meta.url);
 const stat=()=>({surfaces:0,triangles:0,reversed:0,badFrames:0,byDriver:{},min:Infinity,first:[]});
 const bands=['envelope','skin','fat','inner'];
 
-export async function checkLayers(clip,{steps=1,high=true,start=clip.start,end=clip.start+clip.frames.length-1,staticPose=false}={}){
+export async function checkLayers(clip,{steps=1,high=true,start=clip.start,end=clip.start+clip.frames.length-1,staticPose=false}={},sample=null){
  if(!Number.isInteger(steps)||steps<1||!Number.isInteger(start)||!Number.isInteger(end)||start<clip.start||
     end<start||end>=clip.start+clip.frames.length)throw Error('Invalid source range');
  const lib=await localLibrary();
@@ -45,7 +45,8 @@ export async function checkLayers(clip,{steps=1,high=true,start=clip.start,end=c
    for(let i=0;i<=(end-start)*steps;i++){
      const t=(start-clip.start+i/steps)/clip.fps;
      if(staticPose)a.reset();
-     const p=a.step(t,clip.action,{signal:signalAt(clip,t)},false);
+     const cue=sample?.(start+i/steps)??{time:t,input:{signal:signalAt(clip,t)}};
+     const p=a.step(cue.time,clip.action,cue.input,false);
      out.drop=Math.max(out.drop,-p.support);
      check(coarse,solver,asset,solver.graph,separation,t);
      if(h){

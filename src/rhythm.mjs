@@ -2,7 +2,8 @@ import {walkPlan,advance as followCurve,home} from './footfall.mjs';
 import {travelAt} from './signals.mjs';
 import {direct} from './acting.mjs';
 import {T,vec,quat,mat,clamp,lerp,ramp,smooth,fract,TAU,pathAt} from './common.mjs';
-import {blinkAt} from './optics.mjs';
+import {eyelids} from './attention.mjs';
+import {reflex} from './palpebral.mjs';
 
 function curve(keys,t){
  const u=fract(t);
@@ -88,11 +89,12 @@ export function temporal(s,settings,time,mode,input={}){
  const pitchAxis=slope+change-(input.bias??0)*settings.structures.mass.bodyTransfer+tilt*.524-.056*nose+.17*Math.sin(TAU*flight)*jump+orientationMix*(signal?.spine??0);
  const yawAxis=g.lean*energy*Math.cos(theta-.741);
  const bodySway=c.sway*Math.sin(theta-.53)*energy+c.lateral*rest;
- const blink=input.blink??Math.max(blinkAt(time,d),rest*.593);
+ const blink=input.blink??Math.max(reflex(time,mode,settings,input),rest*(settings.gaze?.timing.halfLidded??.593));
  const state=direct({advance,walk,walkMix,clearance:fast?(settings.mechanics.projection.clearanceScale[input.profile]??1):1,controls:input,time,gait,mode,phase,theta,distance,speed,step:stride,duty,signal,energy,
    breathing,crouch,flight,jump,lift,rest,nose,sniff,quick,fast,activity,
    guide,weight,face:{yaw,pitch:nod,dip:dip-(guide?guide.limits.neck*change:0),gazeX,gazeY,blink,dilation:1+.043*Math.sin(time*1.39),sniff},
    slope,bob,roll,pitchAxis,yawAxis,bodySway,arch},input,s,settings.acting);
+ eyelids(state,input);
  if(signal?.support==='trail'&&!input.performance){
    state.earTurn=signal.earTurn;
    state.earBend=signal.prick;
@@ -107,7 +109,8 @@ export function temporal(s,settings,time,mode,input={}){
    state.posture={stance,strength,still,free};
    state.bob+=stance.height*free;
    state.face.dip+=stance.alert*free;
-   state.face.pitch-=stance.retract*free;
+   // Registration already supplies absolute pitch relative to a calibrated camera.
+   if(!input.headPose)state.face.pitch-=stance.retract*free;
  }
  return state;
 }

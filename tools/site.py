@@ -7,7 +7,7 @@ import shutil
 from urllib.parse import unquote, urlsplit
 from .settings import ROOT, checked_path, configure
 
-PAGES={'current.html','current.css','forecast.html','forecast.css','studies/forecast.json','index.html','studio.css','story.html','story.css','compare.html','compare.css'}
+PAGES={'current.html','current.css','forecast.html','forecast.css','studies/forecast.json','index.html','studio.css','story.html','story.css','compare.html','compare.css','portrait.html','portrait.css'}
 ALLOWED={'assets':{'.wasm','.mesh','.json','.bin','.webp'},'config':{'.json'},
          'vendor':{'.js','.txt'},'src':{'.mjs'},'stories':{'.json'},
          'examples':{'.mjs','.html','.css'},'media':{'.webp','.png','.jpg','.mp4','.gif'}}
@@ -20,7 +20,7 @@ def public_path(target,internal=False):
     if not path.parts or any(s.startswith('.') for s in path.parts):
         raise ValueError('Private path')
     if relative not in PAGES and path.suffix not in ALLOWED.get(path.parts[0],set()):
-        if not internal or relative not in {'tools/frames.html','tools/compare.html','tools/compare.mjs'}:
+        if not internal or relative not in {'tools/frames.html','tools/compare.html','tools/compare.mjs','tools/closeups.mjs'}:
             raise ValueError('Unsupported file')
     file=checked_path(ROOT,relative)
     if file!=ROOT/path or not file.is_file():

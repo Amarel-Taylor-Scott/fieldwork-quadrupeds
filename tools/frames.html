@@ -5,6 +5,10 @@
 import {openLibrary} from '../src/index.mjs';
 import {cinema} from '../src/cinema.mjs';
 const lib=await openLibrary();
+window.makeStudy=async options=>{
+ const {study}=await import('./closeups.mjs');
+ window.closeups=await study(lib,options);
+};
 window.prepare=async ([doc,quality])=>{
  const film=window.film=await cinema(lib,doc,{quality,width:innerWidth,height:innerHeight});
  document.body.append(film.canvas,film.labels);

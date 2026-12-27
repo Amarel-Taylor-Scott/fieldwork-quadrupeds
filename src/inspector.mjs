@@ -1,12 +1,12 @@
 import {timeline,anchors,modes} from './sequence.mjs';
-import {channels,block} from './acting.mjs';
+import {channels,block,positive} from './acting.mjs';
 import {copy,cameraEnds,changeShots,cueAt,addMove,addActor} from './edits.mjs';
 import {vec,clamp} from './common.mjs';
 
 const $=id=>document.getElementById(id);
 const cap=x=>x[0].toUpperCase()+x.slice(1);
 const names=items=>items.map(x=>[x,cap(x)]);
-const titles={x:'Turn head',y:'Look up',tilt:'Tilt',ears:'Ears',blink:'Blink',lower:'Sniff',nudge:'Nudge',tail:'Tail',crouch:'Crouch',rise:'Sit up',jaw:'Part jaw'};
+const titles={x:'Turn head',y:'Look up',tilt:'Tilt',ears:'Ears',blink:'Blink',lower:'Sniff',nudge:'Nudge',tail:'Tail',crouch:'Crouch',rise:'Sit up',jaw:'Part jaw',closeLeft:'Left eyelid',closeRight:'Right eyelid',foldLeft:'Left ear fold',foldRight:'Right ear fold'};
 const sceneIds=['eye','target','focus'];
 const text=(tag,value,host)=>{
  const child=document.createElement(tag);
@@ -175,7 +175,7 @@ export function fillPanel(api,reset=false){
    head('Pose at '+time.toFixed(2)+'s');
    note('Move a slider to set a cue here. The animal blends into it from the previous pose.');
    for(const key of channels){
-     slider(area,titles[key],cue.input.performance[key],['lower','blink','crouch','rise','jaw'].includes(key)?0:-1,1,
+     slider(area,titles[key],cue.input.performance[key],positive.includes(key)?0:-1,1,
        v=>modify(a=>cueAt(a,time,cfg,{[key]:v})));
    }
    const figures=detail(area,'Pose cues ('+actor.gestures.length+')');

@@ -1,4 +1,4 @@
-import {T,vec,noise,color,lerp,clamp,finish,attributes} from './common.mjs';
+import {T,vec,noise,color,lerp,clamp,ramp,eyeBasis,finish,attributes} from './common.mjs';
 import {pigment} from './pigment.mjs';
 
 const header=`
@@ -7,6 +7,10 @@ uniform vec3 ranges;
 uniform float coverage,lay,clump,gloss,depth,dust,frost;
 uniform float microSize, microHeight, mesoSize, mesoContrast, macroSize, macroContrast, legDarkness;
 varying float vAge, vLuma, vContact, vDepthInRig;
+uniform vec4 edgeMask, resolution;
+#ifndef UNDERCOAT
+varying float vAcross;
+#endif
 uniform vec3 keyLight, skyLight, edgeLight, sun, sky, back, bounce;
 uniform vec3 mistColor;
 uniform vec2 mistBand;
@@ -29,6 +33,17 @@ float hairSpec(vec3 halfV,vec3 tangent){
 }
 void main(){
   if(vDepthInRig<sliceAt)discard;
+  float alpha=1.;
+  #ifndef UNDERCOAT
+    // The triangle is a carrier. Trim both ends so a magnified root
+    // is round instead of a flat, wide brush. MSAA retains fine strands.
+    float foot=smoothstep(0.,edgeMask.y,vAge);
+    float radius=mix(edgeMask.x,edgeMask.z,sqrt(foot))*(1.-vAge);
+    float side=radius-abs(vAcross);
+    float aa=max(.001,resolution.w*fwidth(side));
+    alpha=smoothstep(-aa,aa,side);
+    if(alpha<edgeMask.w)discard;
+  #endif
   vec3 N=normalize(vNormal), V=normalize(cameraPosition-vPosition), H=normalize(keyLight+V);
   vec3 D=normalize(vStrand);
   float fiber=hairSpec(H,D);
@@ -56,8 +71,21 @@ void main(){
     float line=sin(micro*17.7+.73*highlight);
     fine+=ranges.x*grain*((micro-1.)*3.485+line*.353)*(.173+.827*lod);
     base*=fine*(.825+.245*fleck);
+    // A short convolution along the resting comb makes direction visible
+    // between strands. Its weight fades at the sampling limit.
+    vec3 seed=vBind*microSize*resolution.x;
+    float seen=1.-smoothstep(.33,1.49,pixel*resolution.x);
+    float lines=.5;
+    if(seen>0.){
+      vec3 stride=tangent*.81;
+      lines=.29*scatter(seed)+.23*(scatter(seed-stride)+scatter(seed+stride))
+        +.125*(scatter(seed-2.*stride)+scatter(seed+2.*stride));
+      lines=smoothstep(.19,.82,lines);
+    }
+    float textureWeight=seen*ranges.x;
+    base*=1.+resolution.y*(lines-.5)*textureWeight;
     vec3 tangent2=normalize(cross(N,D)+vec3(.0001));
-    N=normalize(N+tangent2*(micro-.872)*microHeight*lod*ranges.x);
+    N=normalize(N+tangent2*((micro-.872)*microHeight*lod*ranges.x+(lines-.5)*resolution.z*textureWeight));
   #else
     base=mix(base,vec3(.725,.739,.718),frost*vAge*vAge*(.75+.25*highlight));
     base*=.922+.16*ranges.x*highlight;
@@ -71,7 +99,7 @@ void main(){
   c+=gloss*gloss*.022*pow(max(0.,dot(N,H)),33.)*(.42+.58*fleck)*sun;
   c+=rim*back*(.022+.052*vAge)*max(.17,dot(N,edgeLight));
   float distant=smoothstep(mistBand.x,mistBand.y,distance(cameraPosition,vPosition));
-  gl_FragColor=vec4(mix(occlusion*c*vLuma*vContact,mistColor,distant),1.);
+  gl_FragColor=vec4(mix(occlusion*c*vLuma*vContact,mistColor,distant),alpha);
   #include <tonemapping_fragment>
   #include <colorspace_fragment>
 }
@@ -116,6 +144,7 @@ void main(){
   vec3 breeze=vec3(sin(base.z*5.+clock*flutter),.4*sin(base.z*9.+clock*flutter),.2)*wind;
   float bundle=ranges.y*clump;
   float tipBend=position.z;
+  vAcross=sign(position.x)*(1.-tipBend);
   float lift=(.482+variation.z*ranges.x+.157*groupFields.y*bundle)*(1.-.387*tipBend);
   float lateralBend=variation.x*ranges.x+.391*bundle*groupFields.x+.056*sin(groupFields.y*11.+tipBend*3.);
   vec3 axis=normalize(comb*(.868+variation.w)*lay+n*lift+lateral*lateralBend+breeze);
@@ -136,7 +165,7 @@ void main(){
 // Each immutable strand stores three indices and barycentric weights. The GPU
 // resolves the roots from this frame's deformed surface, including sliding.
 export function fibers(s,asset,geometry,group,display,sliceAt,finishSpec,quality,accel){
- const p=display.sampling, l=display.light,scale=finishSpec.scale;
+ const p=display.sampling, l=display.light,scale=finishSpec.scale,g=finishSpec.groom;
  const n=asset.vertices, tri=asset.triangles, rest=asset.positions, width=p.mapWidth;
  const raw=new Float32Array(width*Math.ceil(n*3/width)*4);
  const texture=new T.DataTexture(raw,width,raw.length/width/4,T.RGBAFormat,T.FloatType);
@@ -145,7 +174,10 @@ export function fibers(s,asset,geometry,group,display,sliceAt,finishSpec,quality
    skyLight:vec(...l.soft).normalize(),edgeLight:vec(...l.edge).normalize(),sun:color(l.sun),
    sky:color(l.sky),back:color(l.back),bounce:color(l.bounce),clock:0,wind:p.wind,flutter:p.windTempo,
    fiberLuster:l.fiber,grain:scale.grain,ranges:vec(1,1,1),coverage:1,lay:1,clump:1,gloss:1,depth:1,dust:0,frost:0,...scale}))uniforms[k]={value:v};
- const create=(source,defs={})=>new T.ShaderMaterial({uniforms,defines:defs,vertexShader:header+source,fragmentShader:header+light,side:T.DoubleSide});
+ uniforms.edgeMask={value:new T.Vector4(g.root,g.rootFade,g.taper,g.gradient)};
+ uniforms.resolution={value:new T.Vector4(g.lineScale,g.lineWeight,g.lineHeight,g.bleed)};
+ const create=(source,defs={})=>new T.ShaderMaterial({uniforms,defines:defs,vertexShader:header+source,
+   fragmentShader:header+light,side:T.DoubleSide,alphaToCoverage:!defs.UNDERCOAT});
  const pigmentArray=new Float32Array(n*3),comb=new Float32Array(n*3),strand=new Float32Array(n*3),
        skinColor=new Float32Array(n*3),length=new Float32Array(n);
  const liner=new T.BufferGeometry();
@@ -159,11 +191,24 @@ export function fibers(s,asset,geometry,group,display,sliceAt,finishSpec,quality
  const dense=quality==='cinema',countPer=dense?5:3;
  const density=p.density*finishSpec.detail[quality];
  const a=vec(),b=vec(),c=vec(),desired=new Float32Array(tri.length/3),rng=noise(p.seed);
+ const widths=new Float32Array(desired.length);
+ const delta=vec(),basis=eyeBasis(s,1),w=s.eyes.width;
+ // Spend the extra strand budget on the cheek, eye and ear, with
+ // narrower fibers close to the cornea. The count is fixed at creation.
  let total=0;
  for(let k=0;k<tri.length;k+=3){
    a.fromArray(rest,3*tri[k]);b.fromArray(rest,3*tri[k+1]);c.fromArray(rest,3*tri[k+2]);
-   const face=a.z<s.neck.origin[2]+s.skull[2]&&a.y>s.neck.origin[1]-s.skull[1];
-   const count=Math.floor(density*b.sub(a).cross(c.sub(a)).length()*.5*(face?1.83:1)+rng());
+   const centre=delta.copy(a).add(b).add(c).multiplyScalar(1/3);
+   const scalp=ramp(g.reach,0,(centre.z-s.neck.origin[2])/s.skull[2])*
+     ramp(-g.throat,0,(centre.y-s.neck.origin[1])/s.skull[1]);
+   centre.x=Math.abs(centre.x);delta.sub(basis.center);
+   const radial=delta.length()/w;
+   const detail=ramp(g.detailRadius,g.orbitFloor,radial)*scalp;
+   const factor=g.emphasis[quality],vis=lerp(g.bodyWidth,g.faceWidth,scalp);
+   widths[k/3]=lerp(g.bodyWidth,lerp(vis,g.detailWidth,detail),Math.min(1,factor));
+   const expected=lerp(1,lerp(g.faceDensity,g.orbitDensity,detail),scalp);
+   const ratio=lerp(1,expected,factor);
+   const count=Math.floor(density*b.sub(a).cross(c.sub(a)).length()*.5*ratio+rng());
    desired[k/3]=count;total+=count;
  }
  if(total>finishSpec.detail.densityLimit)throw Error('Increase the fiber budget or reduce density');
@@ -199,7 +244,7 @@ export function fibers(s,asset,geometry,group,display,sliceAt,finishSpec,quality
        const size=length[i]*u+length[j]*v+length[h]*w;
        const guard=random()<p.guard;
        const reach=size*(1+p.lengthNoise*(random()*2-1))*(guard?1.52:1);
-       const breadth=Math.min(guard?p.fineWidth:p.width,reach*.18)*(random()*.68+.66);
+       const breadth=widths[k/3]*Math.min(guard?p.fineWidth*g.guardWidth:p.width,reach*.18)*(random()*.68+.66);
        const yaw=p.scatter*(2*random()-1),tilt=p.scatter*(random()-.44),grain=1+s.hair.shade*(random()*2-1)*1.87;
        const off=t*countPer*3;
        if(dense)pos.set([-breadth,0,0,breadth,0,0,-breadth*.716,reach*.55,.55,breadth*.716,reach*.55,.55,0,reach,1],off);

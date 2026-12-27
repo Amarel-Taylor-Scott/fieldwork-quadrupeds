@@ -1,3 +1,4 @@
+import {blinkFor} from './attention.mjs';
 import {vec,TAU,clamp,SIDES,X,Y,Z,mix,eyeBasis,color} from './common.mjs';
 
 // Reuse head coordinates for the orbit, brow, lips and muzzle attachments.
@@ -29,7 +30,7 @@ export function insertions(s,settings,bones,ligaments,muscles){
      let prev,prevSocket;
      for(let i=0;i<=c.segments;i++){
        const theta=TAU*i/c.segments,x=Math.cos(theta),y=Math.sin(theta);
-       const blink=pose.state.face.blink;
+       const blink=blinkFor(pose.state.face,side);
        const point=front.clone().addScaledVector(basis.u,e.width*c.orbital*x)
           .addScaledVector(Y,e.width*(c.lid*y*(1-.747*blink)+e.tilt*x)).applyMatrix4(drive);
        const rim=eye.clone().addScaledVector(basis.u,e.width*(c.orbital+c.ring)*x)

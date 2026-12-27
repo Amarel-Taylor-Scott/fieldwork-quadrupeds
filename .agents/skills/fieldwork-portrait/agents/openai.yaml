@@ -1,0 +1,4 @@
+interface:
+  display_name: "Fieldwork Portrait"
+  short_description: "Match an animal close-up to measured movement"
+  default_prompt: "Use $fieldwork-portrait to check a close-up against measured eyelid and head motion, test the rig and render a new proof."

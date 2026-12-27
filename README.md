@@ -12,7 +12,13 @@
 
 **[Motion lab](https://amarel-taylor-scott.github.io/fieldwork-quadrupeds/)** · **[Stride comparison](https://amarel-taylor-scott.github.io/fieldwork-quadrupeds/compare.html)** · **[Anatomy slider](https://amarel-taylor-scott.github.io/fieldwork-quadrupeds/examples/sections.html)** · **[Downloads](https://github.com/Amarel-Taylor-Scott/fieldwork-quadrupeds/releases)**
 
-Fieldwork is a Three.js animation project with seven editable animal profiles. Both films, the motion lab and the examples share a rig. Pick a fox, dog, cat, bear, squirrel, otter or capybara. Watch a foot leave the ground, isolate a tissue, inspect an eye in close-up, then use that actor in a scene of your own.
+**[Watch the fox close just one eye](https://amarel-taylor-scott.github.io/fieldwork-quadrupeds/portrait.html?take=rest&view=match&frame=2237)**. In **Lighting & detail**, turn off **Independent lids and ears**. Look at the other eye and the ear above the closing one. Turn the setting back on, switch to **Eye** and step through the blink with the arrow keys.
+
+[![A fox turns toward the camera, tucks one ear back and closes one eye](media/glance.webp)](https://amarel-taylor-scott.github.io/fieldwork-quadrupeds/portrait.html?take=rest&view=face&play=1)
+
+[Watch Between Glances in HD](https://github.com/Amarel-Taylor-Scott/fieldwork-quadrupeds/releases/download/v4.3.0/Between-Glances.mp4) · [Open the blink study](https://amarel-taylor-scott.github.io/fieldwork-quadrupeds/portrait.html) · [How the measurements changed the rig](docs/portrait.md) · [Get the offline viewer](https://github.com/Amarel-Taylor-Scott/fieldwork-quadrupeds/releases/download/v4.3.0/Fieldwork-4.3.html)
+
+Fieldwork is a Three.js animation project with seven editable animal profiles. The films, the motion lab and the examples share a rig. Pick a fox, dog, cat, bear, squirrel, otter or capybara. Watch a foot leave the ground, isolate a tissue, inspect an eye in close-up, then use that actor in a scene of your own.
 
 A fox, a squirrel and one very small prop. **[Watch A Small Return](https://amarel-taylor-scott.github.io/fieldwork-quadrupeds/story.html)**, then stop the shot, move the camera or change what the fox does next.
 
@@ -24,7 +30,7 @@ Play the rendered film in [HD](https://github.com/Amarel-Taylor-Scott/fieldwork-
 
 ## Run it
 
-Use a recent browser with WebGL 2. The [river edition](https://github.com/Amarel-Taylor-Scott/fieldwork-quadrupeds/releases/tag/current-v1) includes the swim, forecast, motion lab, stride comparison and story studio in one HTML file, together with geometry, measurements and Three.js. Download it and open it locally. No internet connection is required. If live playback is slow, choose compact detail or play the rendered film.
+Use a recent browser with WebGL 2. The [portrait edition](https://github.com/Amarel-Taylor-Scott/fieldwork-quadrupeds/releases/download/v4.3.0/Fieldwork-4.3.html) includes the blink study, river swim, paw forecast, motion lab, stride comparison and story studio in one HTML file, together with geometry, measurements and Three.js. Download it and open it locally. No internet connection is required. If live playback is slow, choose compact detail or play the rendered film.
 
 To change the source, use Python 3.11 or newer in a local checkout.
 
@@ -88,8 +94,8 @@ Place this example in a page at the root of the checkout. For a complete HTML ex
                   stage="grove" rate="0.5"></fieldwork-animal>
 ```
 
-Start with [CONTRIBUTING.md](CONTRIBUTING.md). It includes tests and seven focused [agent skills](.agents/skills). A useful contribution can be one measured paw landing, a material that reads better in motion or a small story with a visible cause and effect.
+Start with [CONTRIBUTING.md](CONTRIBUTING.md). It includes tests and eight focused [agent skills](.agents/skills). A useful contribution can be one measured paw landing, a material that reads better in motion or a small story with a visible cause and effect.
 
 ## Credits
 
-Original implementation and procedural animation under the [MIT License](LICENSE). Three.js r187 is included under its [MIT license](vendor/THREE-LICENSE.txt). The dog demonstration uses transformed coordinates from [Lifelike](https://github.com/Tencent-RoboticsX/lifelike-agility-and-play#motion-capture-data) with the [upstream notice](vendor/LIFELIKE-NOTICE.txt). External references and optional research datasets have their own terms. [Motion](docs/motion.md), [training](docs/training.md), [anatomy](docs/rig.md) and [film](docs/film.md) list sources and how each was used.
+Original implementation and procedural animation under the [MIT License](LICENSE). Three.js r187 is included under its [MIT license](vendor/THREE-LICENSE.txt). The dog demonstration uses transformed coordinates from [Lifelike](https://github.com/Tencent-RoboticsX/lifelike-agility-and-play#motion-capture-data) with the [upstream notice](vendor/LIFELIKE-NOTICE.txt). External references and optional research datasets have their own terms. [Motion](docs/motion.md), [training](docs/training.md), [anatomy](docs/rig.md), [blink study](docs/portrait.md) and [film](docs/film.md) list sources and how each was used.

@@ -12,14 +12,79 @@ def signature(paths):
     return digest(files)
 
 
+def portraits(rows):
+    cfg=read(ROOT/'config/gaze.json')['audit']
+    signals=read(ROOT/'config/blinks.json')
+    events=signals['events']
+    source=signals['source']
+    camera=read(ROOT/'config/orientation.json')
+    eyes,angles,casts=rows['eyes'],rows['registration'],rows['portrait']
+    if (set(casts)!=set(events) or set(camera['sessions'])!=set(angles) or set(eyes['profiles'])!=set(cfg['profiles'])
+            or eyes['subdivisions']!=cfg['steps'] or any(item['source']!=source for item in (eyes,camera,
+                read(ROOT/'config/attention.json'))) or source!=read(ROOT/'config/portrait.json')['source']['sha256']):
+        raise ValueError('Missing or misaligned portrait data')
+    samples=triangles=flips=crossed=0
+    timing={}
+    rate=signals['rate'][0]/signals['rate'][1]*cfg['steps']
+    for name,run in casts.items():
+        e=events[name]
+        count=cfg['steps']*(e['last']-e['first'])+1
+        if (run['clip']!=name or run['start']!=e['first'] or run['end']!=e['last'] or not run['staticPose']
+                or run['poses']!=count or run['rate']!=rate or e['fit']['samples']!=len(e['samples'])
+                or e['last']-e['first']+1!=len(e['samples'])+len(e['excluded'])):
+            raise ValueError('Check the portrait clock for '+name)
+        for level in ['coarse','detail']:
+            meshes=run[level]
+            if not meshes or set(meshes)!={'envelope','skin','fat','inner'}:
+                raise ValueError('Missing portrait layer')
+            for mesh in meshes.values():
+                if mesh['surfaces']!=count or mesh['triangles']<count:
+                    raise ValueError('Incomplete layer coverage')
+                triangles+=mesh['triangles']
+                flips+=mesh['reversed']
+        crossed+=sum(sum(run[k]['crossed']) for k in ['separation','subdivision'])
+        samples+=count
+        timing[name]=dict(frames=e['last']-e['first']+1,measured=len(e['samples']),
+                          original=e['prediction']['prior']['meanAbsolute'],turn=e['prediction']['clock']['meanAbsolute'],
+                          fitted=e['fit']['meanAbsolute'])
+    surfaces=[]
+    outlines={}
+    for profile,item in eyes['profiles'].items():
+        if set(item['samples'])!=set(cfg['models']):
+            raise ValueError('Incomplete eye study')
+        outlines[profile]=item['profile']['later']
+        for result in item['samples'].values():
+            if (result['frames']!=samples or not result['closed'] or not result['single']
+                    or set(result['shells'])!=set(cfg['shells']) or not result['gates']):
+                raise ValueError('Missing lid samples')
+            surfaces.append(result)
+    for name,entry in camera['sessions'].items():
+        if not angles[name]['frames'] or angles[name]['frames']!=len(entry['check']['frames']):
+            raise ValueError('Check projected nose samples')
+    gates=dict(
+        lids=all(all(item['gates'].values()) for item in surfaces),
+        outline=all(row['after']['mae']<row['before']['mae']*(1-cfg['minimumGain']) for row in outlines.values()),
+        registration=all(r['passed'] and r['same'] for r in angles.values()),
+        portrait=all(run['passed'] for run in casts.values()) and flips==crossed==0)
+    return gates,dict(source=source,poses=samples,rate=rate,angles=angles,timing=timing,profiles=outlines,
+                      shellTriangles=triangles,reversed=flips,crossings=crossed,
+                      lids=sum(item['lids']['triangles'] for item in surfaces),
+                      corners=sum(item['corners']['triangles'] for item in surfaces),
+                      fiberRoots=sum(item['roots'] for item in surfaces),
+                      maxSeam=max(item['closure'] for item in surfaces),
+                      maxEdgeError=max(item['gapError'] for item in surfaces))
+
+
 def summarize(rows):
     motion=rows['motion']['rows']
     ids=set(motion)
     if not ids or ids!=set(read(ROOT/'config/profiles.json')):
         raise ValueError('Incomplete species coverage')
-    for name in ['tissue','runtime','visage']:
+    for name in ['tissue','runtime','visage','mouth']:
         if set(rows[name])!=ids:
             raise ValueError('Species differ in '+name)
+    portrait_checks,portrait=portraits(rows)
+    mouths=[r['mouth'] for level in ['visage','mouth'] for r in rows[level].values()]
     tissues=rows['tissue']
     layers=[t[k] for t in tissues.values() for k in ('skin','fat','inner')]
     playback=rows['replay']
@@ -56,6 +121,7 @@ def summarize(rows):
         clock=rows['clock']['pass'],
         runtime=all(r['passed'] for r in rows['runtime'].values()),
         face=all(all(r['gates'].values()) for r in rows['visage'].values()),
+        mouth=all(all(r['gates'].values()) for r in rows['mouth'].values()),
         framing=framing['passed'],
         projection=rows['projection']['passed'],
         snow=walk['passed'] and all(walk['gates'].values()),
@@ -65,7 +131,11 @@ def summarize(rows):
         contact=bool(contact) and all(v['passed'] for v in contact.values()),
         story=all(story['gates'].values()),
         replay=all(all(v is True for v in r['gates'].values()) for r in playback.values()))
-    result=dict(gates=gates,
+    gates.update(portrait_checks)
+    result=dict(gates=gates,portrait=portrait,
+        lips=dict(vertices=sum(r['vertices'] for r in mouths),faces=sum(r['triangles'] for r in mouths),
+                  reversed=sum(r['flips'] for r in mouths),unpainted=sum(r['unpainted'] for r in mouths),
+                  gap=max(r['join'] for r in mouths),drift=max(r['slide'] for r in mouths)),
         projection=rows['projection']['stats'],
         snow=dict(clip=name,after=t['reviewStart'],pairedToes=prints['both'],printGap=prints['gap'],
                   moving=swing,body=bearing,poses=legs['poses'],rate=legs['rate'],legs=legs['faces'],
