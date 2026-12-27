@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; media-src 'self' file: blob:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Fieldwork · Motion review</title>
+<style>
+:root{--paper:#f8f5eb;--ink:#143c34;--quiet:#526760;--line:#bfccbf;--accent:#ab482f;--leaf:#105745;--mist:#e0eee4;--rust:#f6e2d6;--white:#fffef8;color:var(--ink);background:var(--paper);font:16px/1.45 system-ui,sans-serif;accent-color:var(--leaf)}
+*{box-sizing:border-box}body{max-width:1550px;margin:auto;padding:0 clamp(14px,4vw,68px) 30px}svg{width:1.18em;height:1.18em;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;fill:none;flex:none}
+h1,h2,p,figure{margin:0}h1,h2{font:normal clamp(38px,4.4vw,64px)/1.05 Georgia,serif;letter-spacing:-.045em}h1 i{color:var(--accent)}h2{font-size:29px}
+a{color:inherit;text-underline-offset:4px}a:hover{color:var(--accent)}button,input,select,textarea{font:inherit;color:inherit}button,select,textarea{background:transparent;border:1px solid var(--line);border-radius:5px}button,select{min-height:40px;max-width:100%;padding:7px 12px;font-weight:550;font-size:14px;cursor:pointer}button{display:inline-flex;align-items:center;justify-content:center;gap:7px}button:hover:enabled,select:hover{background:var(--mist);border-color:var(--leaf)}
+button:disabled{opacity:.54;cursor:default}.solid,button[aria-pressed=true]{background:var(--leaf);border-color:var(--leaf);color:white}.solid:hover:enabled,button[aria-pressed=true]:hover:enabled{background:#063e33;color:white}button:focus-visible,input:focus-visible,a:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #c56832;outline-offset:3px}
+header,.row,.strip,.tools,figcaption,.byline,.clip,.question{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header,.row,figcaption,.strip,.byline{justify-content:space-between}header{padding:17px 0;border-bottom:1px solid var(--line)}.brand{font-weight:670;font-size:22px;letter-spacing:-.05em;display:flex;align-items:center;gap:9px;text-decoration:none}.brand svg{width:40px;height:34px}.tools{gap:7px}.quiet{color:var(--quiet);font-size:14px}.title{margin:24px 0 15px;align-items:flex-end}.title label{display:grid;gap:4px;min-width:0}.caps{font-size:11px;text-transform:uppercase;letter-spacing:.15em;font-weight:700;color:var(--quiet)}
+#pair{background-color:var(--white);width:270px;max-width:100%}.plates,.review{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.plate{position:relative;overflow:hidden;background:#123d3b;border-radius:6px;aspect-ratio:16/9;isolation:isolate}.plate video{display:block;width:100%;height:100%;object-fit:contain;cursor:pointer}.tag,.direction{position:absolute;top:12px;font-size:13px;font-weight:650;line-height:1;padding:8px 11px;border-radius:4px;background:var(--paper);pointer-events:none}.tag{left:12px}.direction{right:12px}.direction[data-role=pull]{color:#073d2b;background:#c8f1d7}.direction[data-role=push]{color:#702e18;background:#ffdabe}.empty{position:absolute;color:#fcf7e8;font:19px Georgia,serif;inset:35% 9% auto;text-align:center;pointer-events:none;overflow-wrap:anywhere}
+figcaption{padding:4px 0 6px;font-size:14px;flex-wrap:nowrap;gap:6px}.clip{gap:8px;min-width:0;flex-wrap:nowrap}.filename{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.open{padding:4px;border:0;min-height:34px;color:var(--leaf);font-size:13px;flex:none}.open:hover{text-decoration:underline;text-underline-offset:4px}
+.transport{display:flex;align-items:center;border-block:1px solid var(--line);gap:14px;padding:12px 0}.transport .solid{min-width:94px}.seek{flex:1;min-width:0;display:flex;align-items:center;gap:12px}.seek input{margin:0;min-width:65px;width:100%;height:32px;cursor:pointer}.seek output{font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}.loop{display:flex;font-size:14px;align-items:center;gap:6px;cursor:pointer}.loop input{width:17px;height:17px}
+.strip{background:#eef0e5;border-left:3px solid #719082;padding:12px 16px;font-size:15px;margin:16px 0 20px}.strip p{flex:1;min-width:min(260px,100%)}#mark{flex:none;min-height:34px}.review{gap:30px}.question{margin-top:13px;gap:7px}.question button{flex-grow:1}.question button[aria-pressed=true]{box-shadow:0 0 0 2px var(--paper) inset}.help{margin-top:7px;font-size:14px;color:var(--quiet)}fieldset{border:none;padding:0;margin:0;min-width:0}legend{padding:0;font-weight:600}#reasons{display:flex;flex-wrap:wrap;gap:6px;margin:9px 0 12px}.reason{position:relative;cursor:pointer}.reason input{position:absolute;opacity:0}.reason span{display:block;padding:6px 11px;border-radius:30px;font-size:14px;line-height:1.35;border:1px solid var(--line)}.reason input:checked+span{background:var(--mist);border-color:var(--leaf);box-shadow:0 0 0 1px var(--leaf) inset}.reason input:focus-visible+span{outline:3px solid #c56832}
+textarea{background:var(--white);width:100%;display:block;resize:vertical;min-height:70px;padding:9px 12px;font-size:16px}textarea::placeholder{color:#61746d}.byline{margin:17px 0 14px;padding-top:14px;border-top:1px solid var(--line)}#message{font-size:14px;color:var(--leaf);overflow-wrap:anywhere;flex:1;min-width:min(190px,100%)}#apply{font-size:15px;font-weight:650;padding:8px 6px;text-underline-offset:4px}footer{font-size:13px;line-height:1.55;color:var(--quiet);max-width:95ch}#count{padding-right:6px}.stack{display:grid;gap:4px}.stack section{min-width:0}[hidden]{display:none!important}
+@media(max-width:900px){.transport{flex-wrap:wrap;gap:9px}.seek{order:3;flex:0 0 100%}.review{grid-template-columns:1fr;gap:16px}.plates{gap:10px}.title{margin-top:19px}.transport .loop{margin-left:auto}.plate .tag,.direction{top:8px;padding:6px 9px}.plate .tag{left:8px}.direction{right:8px}}
+@media(max-width:660px){.plates{grid-template-columns:1fr;gap:0}header{padding:9px 0;gap:5px}header .tools{width:100%}#count{margin-right:auto;font-size:13px}.title{gap:12px;margin:14px 0 10px}.title label,#pair{width:100%}.title label{display:flex;align-items:center;gap:10px}#pair{flex:1;min-width:0}header button{padding:6px 9px;min-height:36px}.brand{font-size:20px}.brand svg{width:35px}.transport{padding:9px 0 4px}.strip{font-size:14px;margin:12px 0 17px;gap:6px}.seek{gap:8px}.seek output{font-size:13px}figcaption{padding:0 0 4px}.clip .caps{display:none}#mark{font-size:13px}.byline{align-items:stretch;flex-direction:column}.byline button{flex:1}#apply{flex-basis:100%;padding-left:0}.question{gap:6px}.question button{padding:6px 8px}.empty{font-size:16px}}
+</style>
+</head>
+<body>
+<header>
+<a class="brand" href="../index.html"><svg viewBox="0 0 45 36" aria-hidden="true"><path d="M3 25Q9 18 16 6Q21-2 28 10L41 26Q44 35 31 32Q20 29 13 32Q-1 35 3 25ZM10 24Q14 20 19 11Q21 7 25 14L34 25Q36 29 27 23Q20 19 14 25ZM17 22L22 16L27 23Z"/></svg>Fieldwork</a>
+<div class="tools">
+<span id="count" class="quiet"></span>
+<button id="load">Import JSON</button><input hidden type="file" accept=".json,application/json" id="json">
+<button id="export"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Export JSON</button>
+</div>
+</header>
+<main>
+<div class="row title"><h1>Compare <i>motion.</i></h1><label><span class="caps">Pair</span><select id="pair"></select></label></div>
+<div class="plates" id="plates"></div>
+<template id="plate">
+<figure>
+<div class="plate"><video playsinline muted preload="auto" tabindex="-1"></video><span class="tag"></span><span class="direction" hidden></span><span class="empty"></span></div>
+<figcaption><div class="clip"><span class="caps"></span><span class="filename"></span></div><button class="open"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h16l-4-4M21 17H5l4 4"/></svg>Change clip</button><input hidden type="file" accept="video/*"></figcaption>
+</figure>
+</template>
+<div class="transport">
+<button type="button" class="solid" id="play" disabled>▶ Play</button>
+<div class="seek"><input type="range" id="time" aria-label="Time for both clips" value="0" min="0" step="any" disabled><output id="timer" for="time">0.00 / 0.00 s</output></div>
+<select aria-label="Playback speed" id="rate"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option></select>
+<label class="loop"><input type="checkbox" id="loop" checked>Loop</label>
+</div>
+<div class="strip"><p id="hint"></p><button id="mark" hidden></button></div>
+<div class="review">
+<section>
+<h2>Which should guide the next cut?</h2>
+<p class="help">Pull toward the one you choose and push away from the other. Choose neither to record no preference.</p>
+<div class="question" role="group" aria-label="Preferred clip"><button data-pick="left">Pull toward A</button><button data-pick="right">Pull toward B</button><button data-pick="neutral">Neither</button></div>
+</section>
+<fieldset><legend>What influenced your choice?</legend><div id="reasons"></div>
+<textarea aria-label="Notes for this pair" id="notes" rows="2" placeholder="What should change in the next cut?"></textarea></fieldset>
+</div>
+<div class="byline"><p id="message" role="status" aria-live="polite"></p><div class="tools"><a id="apply" hidden>Apply to swim ↗</a><button id="skip">Skip pair</button><button class="solid" id="save" disabled>Save review</button></div></div>
+</main>
+<footer>Videos stay on this device. Save records the current time, your choice, reasons and notes in this browser. Export a JSON copy before moving the page or clearing browser data. A review includes the clip names. To resume with your own clips, reopen the matching files. Press Space to play or pause outside the controls.</footer>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const catalog=[
+  ['simple','01  ·  The whole scene','Look at the tail first. Does its movement explain the travel? Then compare the space in front of the nose.'],
+  ['rigid','02  ·  Body motion','The setting stays the same. Follow the line from the head to the tail and watch for a wave or a rigid slide.'],
+  ['flat','03  ·  Depth and light','Watch the same movement in two settings. Look for changes in contrast and depth around the fins.']
+];
+const categories={motion:'Body motion',lighting:'Lighting',focus:'Focus',detail:'Detail',depth:'Depth',timing:'Timing'};
+const sides=['left','right'],other={left:'right',right:'left'},letters={left:'A',right:'B'};
+const defaults=catalog.map(([id,label,hint])=>({id,label,hint,left:'river.mp4',right:id+'.mp4'}));
+const supplied=new Set(defaults.flatMap(p=>[p.left,p.right]));
+const pairs=new Map(defaults.map(p=>[p.id,p])), saved=new Map(), drafts=new Map(),selected=new Map();
+const store='fieldwork.paired-review.v1';
+const sync={driftSeconds:.075,endTolerance:.005}; // Correct visible drift, let the browser pace the intervening frames.
+let active,choice,playing=false,request=0,duration=0,canStore=true;
+const message=s=>$('message').textContent=s;
+const nameSafe=x=>typeof x==='string'&&x.length>0&&!/[\x00-\x1F\x7F/\\]/.test(x);
+function packageReviews(){return {version:1,reviews:[...saved.values()]}}
+function persist(){
+  try{localStorage.setItem(store,JSON.stringify(packageReviews()));canStore=true}
+  catch{canStore=false}
+}
+function report(text){
+  message(text+(canStore?'':' Browser storage is unavailable. Export JSON to keep these reviews.'));
+}
+function validate(data){
+  if(!data||data.version!==1||!Array.isArray(data.reviews))throw Error('Choose a version 1 review file.');
+  const seen=new Set();
+  return data.reviews.map(item=>{
+    if(!item||typeof item!=='object')throw Error('A review is missing.');
+    const {id,left,right,pull,push,reasons,notes,time}=item;
+    const base=defaults.find(x=>x.id===id);
+    if(typeof id!=='string'||seen.has(id)||!nameSafe(left)||!nameSafe(right)||
+      (base?(left!==base.left||right!==base.right):!/^custom-[a-zA-Z0-9_-]+$/.test(id))||
+      !((pull===null&&push===null)||(sides.includes(pull)&&other[pull]===push))||
+      !Array.isArray(reasons)||reasons.some(r=>typeof r!=='string'||!Object.hasOwn(categories,r))||
+      new Set(reasons).size!==reasons.length||typeof notes!=='string'||!Number.isFinite(time)||time<0)
+      throw Error('Check the clip names, time, choice and reasons in the review file.');
+    seen.add(id);
+    return {id,left,right,pull,push,reasons:[...reasons],notes,time};
+  });
+}
+function custom({id,left,right}){
+  return {id,left,right,label:'Custom  ·  '+left+' / '+right,hint:'Play both files from the same start. The shorter clip sets the end of playback. If needed, reattach the named clips.'};
+}
+function merge(rows){
+  for(const r of rows){
+    if(!defaults.some(p=>p.id===r.id)){
+      const prior=pairs.get(r.id);
+      for(const side of sides)if(prior&&prior[side]!==r[side])release(r.id,side);
+      pairs.set(r.id,custom(r));
+    }
+    saved.set(r.id,r);drafts.delete(r.id);
+  }
+}
+function updateList(){
+  $('pair').replaceChildren();
+  for(const p of pairs.values())$('pair').add(new Option((saved.has(p.id)?'✓  ':'')+p.label,p.id));
+  $('pair').value=active.id;
+  // Only the three shipped pairs can adjust the connected scene.
+  const hints=[];
+  for(const {id} of defaults){
+    const pull=saved.get(id)?.pull;
+    if(sides.includes(pull))hints.push(id+':'+pull);
+  }
+  $('apply').hidden=!hints.length;
+  if(hints.length)$('apply').href='../index.html#review='+hints.join(',');
+  else $('apply').removeAttribute('href');
+  const n=saved.size;
+  $('count').textContent=n+' saved';
+  $('export').disabled=!n;
+}
+const panes={};
+for(const side of sides){
+  const figure=$('plate').content.firstElementChild.cloneNode(true);
+  $('plates').append(figure);
+  const sel=x=>figure.querySelector(x);
+  const video=sel('video'),file=sel('input');
+  panes[side]={video,file,label:sel('.filename'),role:sel('.direction'),empty:sel('.empty')};
+  sel('.tag').textContent=letters[side];
+  sel('.caps').textContent='Clip '+letters[side];
+  sel('.open').setAttribute('aria-label','Change clip '+letters[side]);
+  sel('.open').onclick=()=>file.click();
+  file.onchange=()=>{const f=file.files[0];file.value='';if(f)replace(side,f)};
+  video.muted=true;
+  video.onclick=toggle;
+  video.onloadedmetadata=ready;
+  video.onended=()=>{if(playing)end()};
+  video.onerror=()=>{
+    if(!video.hasAttribute('src'))return;
+    pause();panes[side].empty.textContent='Unable to play '+active[side]+'. Choose a different clip.';
+    $('play').disabled=$('time').disabled=true;
+  };
+}
+const videos=sides.map(s=>panes[s].video);
+for(const [id,name] of Object.entries(categories)){
+  const label=document.createElement('label'),box=document.createElement('input'),span=document.createElement('span');
+  label.className='reason';box.type='checkbox';box.value=id;span.textContent=name;
+  box.onchange=remember;label.append(box,span);$('reasons').append(label);
+}
+const boxes=[...$('reasons').querySelectorAll('input')];
+const picks=[...document.querySelectorAll('[data-pick]')];
+function pick(value){
+  choice=value;
+  for(const b of picks)b.setAttribute('aria-pressed',String(b.dataset.pick===value));
+  for(const side of sides){
+    const badge=panes[side].role;
+    badge.hidden=!sides.includes(value);
+    badge.dataset.role=value===side?'pull':'push';
+    badge.textContent=value===side?'Pull toward':'Push away';
+  }
+  $('save').disabled=!value;
+}
+function remember(){
+  drafts.set(active.id,{choice,notes:$('notes').value,reasons:boxes.filter(b=>b.checked).map(b=>b.value)});
+  report('Unsaved changes. Save to include this pair in the export.');
+}
+for(const b of picks)b.onclick=()=>{pick(b.dataset.pick);remember()};
+$('notes').oninput=remember;
+function release(id,side){
+  const key=id+'/'+side;
+  if(selected.has(key))URL.revokeObjectURL(selected.get(key).url);
+  selected.delete(key);
+}
+function replace(side,file){
+  if(!nameSafe(file.name)){report('Rename the file without slashes or control characters and try again.');return}
+  const preserve=active.id.startsWith('custom-')&&(!saved.has(active.id)||active[side]===file.name);
+  const id=preserve?active.id:'custom-'+(crypto.randomUUID?.()||Array.from(crypto.getRandomValues(new Uint32Array(4))).join('-'));
+  const pair=custom({...active,id,[side]:file.name});
+  if(!preserve){
+    // Keep object URLs private and independent when the same file appears in more than one pair.
+    const previous=selected.get(active.id+'/'+other[side])?.file;
+    if(previous)selected.set(id+'/'+other[side],{url:URL.createObjectURL(previous),file:previous});
+  }
+  release(id,side);selected.set(id+'/'+side,{url:URL.createObjectURL(file),file});
+  pairs.set(id,pair);
+  select(id);
+}
+function display(t){
+  $('time').value=t;
+  $('timer').value=t.toFixed(2)+' / '+duration.toFixed(2)+' s';
+}
+function seek(t){
+  const current=Math.max(0,Math.min(duration,t));
+  for(const v of videos)if(v.readyState>=1)v.currentTime=current;
+  display(current);
+}
+function ready(){
+  if(!videos.every(v=>v.readyState>=1&&Number.isFinite(v.duration)&&v.duration>0))return;
+  duration=Math.min(...videos.map(v=>v.duration));
+  $('time').max=duration;
+  $('play').disabled=$('time').disabled=false;
+  seek(saved.get(active.id)?.time||0);
+}
+function pause(){
+  request++;playing=false;
+  for(const v of videos)v.pause();
+  $('play').textContent='▶ Play';
+}
+function end(){
+  pause();
+  if($('loop').checked){seek(0);play()}else seek(duration);
+}
+function follow(ticket){
+  if(!playing||ticket!==request)return;
+  const t=videos[0].currentTime;
+  if(t>=duration-sync.endTolerance){end();return}
+  if(Math.abs(videos[1].currentTime-t)>sync.driftSeconds&&!videos[1].seeking)videos[1].currentTime=t;
+  display(t);
+  requestAnimationFrame(()=>follow(ticket));
+}
+async function play(){
+  if($('play').disabled||playing)return;
+  const ticket=++request;
+  const start=videos[0].currentTime;
+  seek(start>=duration-sync.endTolerance?0:start);
+  playing=true;$('play').textContent='Ⅱ Pause';
+  try{
+    await Promise.all(videos.map(v=>v.play()));
+    if(ticket===request)follow(ticket);
+  }catch{
+    if(ticket===request){pause();report('Playback stopped. Check that both files can play in this browser.')}
+  }
+}
+function toggle(){
+  if(playing){pause();seek(videos[0].currentTime)}else play();
+}
+function select(id){
+  pause();active=pairs.get(id);duration=0;
+  $('play').disabled=$('time').disabled=true;
+  display(0);
+  updateList();$('hint').textContent=active.hint;
+  for(const side of sides){
+    const p=panes[side],name=active[side];
+    const source=selected.get(id+'/'+side)?.url||(supplied.has(name)?'../'+name:null);
+    p.label.textContent=name;
+    p.video.setAttribute('aria-label','Clip '+letters[side]+', '+name);
+    p.video.removeAttribute('src');
+    p.empty.textContent=source?'':'Choose '+name+' to resume.';
+    if(source)p.video.setAttribute('src',source);
+    p.video.load();
+    p.video.playbackRate=Number($('rate').value);
+  }
+  const r=saved.get(id),draft=drafts.get(id);
+  pick(draft?draft.choice:r?(r.pull||'neutral'):null);
+  for(const b of boxes)b.checked=!!(draft||r)?.reasons.includes(b.value);
+  $('notes').value=(draft||r)?.notes||'';
+  $('mark').hidden=!r;
+  if(r)$('mark').textContent='Go to '+r.time.toFixed(2)+' s';
+  report(draft?'This pair has unsaved changes.':r?'Review saved. Change a choice and save again to revise.':'No choice recorded. Skip to leave this pair unrated.');
+}
+$('pair').onchange=e=>select(e.target.value);
+$('play').onclick=toggle;
+$('time').oninput=e=>{pause();seek(Number(e.target.value))};
+$('mark').onclick=()=>{pause();seek(saved.get(active.id).time)};
+$('rate').onchange=()=>{for(const v of videos)v.playbackRate=Number($('rate').value)};
+document.addEventListener('keydown',e=>{
+  if(e.code==='Space'&&e.target===document.body){e.preventDefault();toggle()}
+});
+$('skip').onclick=()=>{
+  const ids=[...pairs.keys()];
+  select(ids[(ids.indexOf(active.id)+1)%ids.length]);
+};
+$('save').onclick=()=>{
+  if(!choice)return;
+  pause();
+  const pull=choice==='neutral'?null:choice;
+  const time=duration?Math.min(videos[0].currentTime,duration):saved.get(active.id)?.time||0;
+  const {id,left,right}=active;
+  const row={id,left,right,pull,push:pull?other[pull]:null,reasons:boxes.filter(b=>b.checked).map(b=>b.value),notes:$('notes').value,time};
+  saved.set(id,row);drafts.delete(id);persist();updateList();
+  $('mark').textContent='Go to '+time.toFixed(2)+' s';$('mark').hidden=false;
+  report('Review saved at '+time.toFixed(2)+' s. Select another pair or export your reviews.');
+};
+$('export').onclick=()=>{
+  const blob=new Blob([JSON.stringify(packageReviews(),null,2)+'\n'],{type:'application/json'});
+  const link=document.createElement('a');
+  link.href=URL.createObjectURL(blob);link.download='fieldwork-reviews.json';
+  document.body.append(link);link.click();link.remove();
+  setTimeout(()=>URL.revokeObjectURL(link.href),0);
+  report('Exported '+saved.size+' saved reviews.'+(drafts.size?' Unsaved changes stay in this tab.':''));
+};
+$('load').onclick=()=>$('json').click();
+$('json').onchange=async e=>{
+  const file=e.target.files[0];e.target.value='';if(!file)return;
+  pause();
+  try{
+    const rows=validate(JSON.parse(await file.text()));
+    if(!rows.length){report('This file contains no reviews.');return}
+    const conflicts=rows.filter(x=>(saved.has(x.id)&&JSON.stringify(saved.get(x.id))!==JSON.stringify(x))||drafts.has(x.id));
+    if(conflicts.length&&!confirm('Replace changes in '+conflicts.length+' matching pairs with the imported choices? Other reviews will stay as they are.'))return;
+    merge(rows);persist();select(rows[0].id);
+    report('Imported '+rows.length+' reviews. Reattach any local clips by name.');
+  }catch(error){report(error instanceof SyntaxError?'Invalid JSON. Your reviews are unchanged.':error.message)}
+};
+try{const previous=localStorage.getItem(store);if(previous)merge(validate(JSON.parse(previous)))}
+catch{canStore=false}
+select(defaults[0].id);
+</script>
+</body>
+</html>

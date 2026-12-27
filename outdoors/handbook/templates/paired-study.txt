@@ -1,0 +1,47 @@
+PAIRED MOTION STUDY
+
+Copy this page for each proposal. Complete the design before running it.
+Keep measurements in their original units. A repeated run of the same case
+checks reproducibility. It contributes no new independent case.
+
+Design
+  Visible failure and example timestamp
+  Original project URL, revision and checked file
+  Baseline and one proposed change
+  Independent source of the expected answer
+  Main error, units, formula and aggregation
+  Secondary error, units and reason to monitor it
+  Maximum acceptable compute cost and reason, if applicable
+  Which inputs stay fixed between treatments
+  Rule for keeping or declining the change
+  Cases used to develop the proposal
+  Distinct cases for checking the proposal
+  New material reserved for a later test
+
+Copy this block for each case
+  Unique case ID and group
+  Observed input or constructed geometry
+  Data source, permissions, seed and settings
+  Time origin, frame rate and coordinate convention
+  Definition of the event or interval being measured
+  Before and after values of the main error
+  Before and after values of the secondary error
+  Work performed, including actual update counts
+  Worst frame or sample, with time and location
+  Source traces, logs and any failures
+
+Decision
+  Mean paired difference for each group
+  Cases with a larger main or secondary error
+  Resource costs and variation across runs
+  Retain, decline or gather missing evidence
+  Previous selection and way to restore it
+  What can now be claimed, with limits
+  Fresh scenario to test next
+
+Replay
+  Date, machine, runtime and dependency versions
+  Commands to reproduce from a clean directory
+  Input and output SHA-256 records
+  Repeated result and any numerical differences
+  Did any difference change the decision?

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Deliver a 3D asset · Fieldwork</title><meta name="description" content="Build a silhouette, animate it and check the exported file in a fresh viewer."><link rel="stylesheet" href="style.css"></head>
+<body><header><a class="brand" href="index.html"><svg viewBox="0 0 45 36" aria-hidden="true"><path d="M3 25 Q9 18 16 6 Q21-2 28 10 L41 26 Q44 35 31 32 Q20 29 13 32 Q-1 35 3 25ZM10 24 Q14 20 19 11 Q21 7 25 14 L34 25 Q36 29 27 23 Q20 19 14 25ZM17 22 L22 16 L27 23 Z"/></svg>Fieldwork</a>
+<nav><a href="index.html#chapters">Chapters</a><a href="brief.html">Brief builder</a><a href="index.html#worksheets">Worksheets</a><a href="../river/index.html">3D studio ↗</a></nav></header>
+<main><div class="reading"><aside aria-label="Chapters"><a class="tag" href="index.html">Studio handbook</a><a href="startup.html" ><span>01</span>Start a studio</a><a href="process.html" aria-current="page"><span>02</span>Deliver a 3D asset</a><a href="review.html" ><span>03</span>Compare two cuts</a><a href="sound.html" ><span>04</span>Score a loop</a><a href="experiments.html" ><span>05</span>Measure a change</a><a href="field.html" ><span>06</span>Map a place</a><a href="release.html" ><span>07</span>Publish and recover</a><a href="company.html" ><span>08</span>Run the company</a></aside><article><span class="tag">Chapter 02 / 08</span><h1>Deliver an animated 3D asset someone else can use</h1>
+<p>Start with the destination. A film editor needs a shot that holds up as the camera moves. A game developer needs a model that can follow a new path. The <a href="../river/index.html">river study</a> gives us both jobs in one example. The fish travels through a scene in the film. The <a href="../river/download.html">downloadable trout </a> swims in place so a developer can decide where it goes.</p>
+<p>This chapter follows one asset from a short brief to a checked handoff. Use the same sequence to make a fox turn, a seedling unfold or a character pick up a tool. Change the motion checks to match the subject.</p>
+<h2>Write the acceptance test before drawing</h2>
+<p>Imagine the receiver opening the file in an empty scene. What will they try first? Write one sentence describing success. For this example, the developer can load one GLB, play the Swim clip on repeat and steer the model along a new path without its motion jumping at the join.</p>
+<p>Agree on the following choices with the person who owns the receiving scene. If you are both people, write the answers down anyway.</p>
+<div class="scroll" role="region" aria-label="Comparison" tabindex="0"><table>
+<thead>
+<tr>
+<th>Choice</th>
+<th>Trout example</th>
+<th>Why it matters</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Orientation</td>
+<td>Positive X faces forward and Y points up</td>
+<td>A path follower can point the nose down the line</td>
+</tr>
+<tr>
+<td>Scale</td>
+<td>Two model units from tail to nose at rest</td>
+<td>The receiver can choose a real size</td>
+</tr>
+<tr>
+<td>Translation</td>
+<td>The receiving scene owns travel</td>
+<td>Playing a clip and advancing a path together can double the speed</td>
+</tr>
+<tr>
+<td>Appearance</td>
+<td>Embedded skin and fin textures, plus vertex colors</td>
+<td>A missing texture folder cannot break the transfer</td>
+</tr>
+<tr>
+<td>Motion</td>
+<td>One repeating stroke with changing body shape</td>
+<td>The editor can adjust speed without changing the route</td>
+</tr>
+<tr>
+<td>Compatibility</td>
+<td>A player that animates morph target weights</td>
+<td>Some importers display only the first pose</td>
+</tr>
+</tbody>
+</table></div>
+<p>A small brief helps a coding agent too. Give it the source revision, the outputs it may write and a measurable failure to look for. Give it a separate output directory for every attempt. Keep a known working export available while reviewing its replacement.</p>
+<h2>Make the silhouette readable</h2>
+<p>Block out the largest masses before adding small details. Check the side, top and front views with a plain background. For a swimming body the side view reveals the taper into the tail. The top view shows width, the connection between head and trunk, and where a turn begins. A front view exposes misplaced paired fins.</p>
+<p>In the trout model, each body section has a position along the spine, a center height and two radii. Interpolating these sections produces the skin. A separate set of curves defines the roots and edges of fins. Adjust one section, then check both neighboring sections. A smooth side profile can still hide a pinched top view.</p>
+<p>Give separate moving or shaded parts useful names. The exporter gives mirrored parts distinct suffixes so each animation track can bind to one object. Track names matter when the receiving application looks up a mesh by name.</p>
+<h2>Build movement from a repeatable pose</h2>
+<p>Keep a copy of the resting vertices. For any requested time, start from those coordinates and apply the motion for that time. This lets a reviewer scrub from the tail’s left extreme to its right extreme and back to exactly the same shape.</p>
+<p>The river model integrates the direction of the spine along short sections. Each section keeps its length while the changing direction carries a bend toward the tail. The head moves less than the tail. The fin roots, mouth, eyes and gill lines follow the same moving body. Check the attachments at the largest bend because a small gap can disappear in a straight pose.</p>
+<p>Try these checks on a new subject.</p>
+<ol>
+<li>Set motion strength to zero. Measure the rest bounds and look for holes on both sides.</li>
+<li>Sample a full cycle. Track one identifiable point on the most mobile part, such as the end of a tail.</li>
+<li>Return to an earlier time after trying several different poses. Compare the coordinates with the first visit.</li>
+<li>Pause at maximum bend. Check that the surface still shades smoothly and that small details stay attached.</li>
+<li>Play two cycles in a row. Watch the direction and speed at the join. Identical end positions alone can hide a sudden change in speed.</li>
+</ol>
+<h2>Separate the effects of motion and lighting</h2>
+<p>Use the <a href="../river/compare/index.html">paired films</a> to see how an edit changes the result. Hold the camera path, frame times and subject placement steady. First compare the complete scene with the same setting and a rigid fish. Watch where the tail passes the nearest stone. Then compare the moving subject in the river with the moving subject on a plain background. Look at the outline of the far fin and the surface highlights.</p>
+<p>Ask a reviewer about one decision at a time. A useful note says that the near fin disappears against a bright patch halfway through the turn. That gives the artist a frame to inspect and a reason to change the light. Record which film the reviewer saw, the timestamp and the observation. Keep internal opinions separate from feedback by outside users.</p>
+<p>Add sound after agreeing on the timing. Keep a silent cut and separate effects and music tracks when available. A reviewer can then check the motion without audio cues. For a short loop, listen across the join as well as watching it.</p>
+<h2>Bake the motion into a portable file</h2>
+<p>The browser model computes its shape continuously. To deliver a file, sample the shape at a set of times. Each morph target stores a change in vertex position and surface normal. During playback, weights blend those changes into the base mesh. The number and order of the vertices must stay fixed.</p>
+<p>The trout uses one base pose and eight additional poses. A final key returns the weights to zero. Its cycle lasts about 0.762 seconds, using the study’s nominal 21 strokes in 16 seconds. The interactive shot also varies the stroke and follows a course. The exported clip gives the receiving scene control of those choices.</p>
+<p>To reproduce the file, work in a fresh copy of the river study. The <a href="https://github.com/Amarel-Taylor-Scott/fieldwork-quadrupeds/tree/main/outdoors/river/export">export instructions</a> describe the browser and dependency setup. From the river folder, with those dependencies installed, run the following in a terminal.</p>
+<pre><code class="language-sh">out=&quot;$(mktemp -d)&quot;
+python3 -B export/bake.py &quot;$out/trout.glb&quot; &gt; &quot;$out/checks.json&quot;
+cat &quot;$out/checks.json&quot;
+</code></pre>
+<p>Keep the output and its report together. The export script refuses to replace an existing model. If you change the number of targets or the amplitude, give the next run a fresh directory. Compare its file size, largest motion error and performance in the intended player.</p>
+<h2>Open the delivered bytes</h2>
+<p>Test the saved format through a loader. A preview of the authoring scene cannot show what the export process lost. The trout builder loads its generated binary through Three.js before saving. It plays the animation, checks the embedded body colors and fin opacity, and compares all 13,163 vertices against the procedural source at every key and halfway between keys.</p>
+<p>In the recorded export, the largest midpoint difference was about 0.01438 model units, roughly 0.72% of the rest length. The sampled tail tip traveled about 0.444 model units from side to side. The final pose matched the first. The file occupied 5,101,268 bytes. These checks describe the tested file and playback path. They leave open what a different engine will draw and how quickly a particular phone will play it.</p>
+<p>Before delivery, import the file into the intended application. If the shape appears motionless, check that the clip is playing, that the program updates its animation clock, and that the importer supports animated morph weights. If the body moves but the face stays behind, inspect track names. If the fins turn opaque, inspect material transparency and the receiving renderer’s sorting.</p>
+<h2>Leave a handoff that fits in one message</h2>
+<p>A useful handoff for this version reads as follows.</p>
+<blockquote>
+<p>Open the <a href="../river/download.html">trout GLB</a> and repeat Swim. The fish faces positive X with Y up. The rest length is two model units. Move the parent along your route. The clip supplies the body movement. We checked the exported animation and colors in Three.js. Please check fin transparency in your target player before approving the shot.</p>
+</blockquote>
+<p>Use the <a href="templates/asset-handoff.txt">asset handoff sheet</a> for each release. Save the exact source revision, license information, commands, output digest, measurements and remaining questions beside the model. When a replacement fails, restore the previous file and pair its report with it. Keep the unsuccessful example for the next <a href="experiments.html">experiment</a>. Its failing frame often makes the best new test.</p>
+<div class="links end"><a class="cta" href="review.html">Compare two cuts →</a><a download href="templates/asset-handoff.txt">Asset delivery ↓</a><button onclick="window.print()">Print chapter</button></div></article></div></main><footer><a href="../index.html">Fieldwork Outdoors</a><a href="https://github.com/Amarel-Taylor-Scott/fieldwork-quadrupeds/tree/main/outdoors/handbook">Read the source ↗</a></footer></body></html>

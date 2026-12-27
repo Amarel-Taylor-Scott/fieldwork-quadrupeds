@@ -2,3 +2,7 @@
 {"from": "github:Amarel-Taylor-Scott/fieldwork-quadrupeds", "to": "github:Amarel-Taylor-Scott/fieldwork-quadrupeds/outdoors/trails", "kind": "related_to", "strength": 90, "how": "Included study"}
 {"from": "github:Amarel-Taylor-Scott/fieldwork-quadrupeds", "to": "github:Amarel-Taylor-Scott/fieldwork-quadrupeds/outdoors/garden", "kind": "related_to", "strength": 90, "how": "Included study"}
 {"from": "github:Amarel-Taylor-Scott/fieldwork-quadrupeds", "to": "github:Amarel-Taylor-Scott/fieldwork-quadrupeds/outdoors/sound", "kind": "related_to", "strength": 90, "how": "Included study"}
+{"from": "github:Amarel-Taylor-Scott/fieldwork-quadrupeds", "to": "github:Amarel-Taylor-Scott/fieldwork-quadrupeds/outdoors/river", "kind": "related_to", "strength": 90, "how": "Included study"}
+{"from": "github:Amarel-Taylor-Scott/fieldwork-quadrupeds", "to": "github:Amarel-Taylor-Scott/fieldwork-quadrupeds/outdoors/river/compare", "kind": "related_to", "strength": 90, "how": "Included study"}
+{"from": "github:Amarel-Taylor-Scott/fieldwork-quadrupeds", "to": "github:Amarel-Taylor-Scott/fieldwork-quadrupeds/outdoors/handbook", "kind": "related_to", "strength": 90, "how": "Included study"}
+{"from": "github:Amarel-Taylor-Scott/fieldwork-quadrupeds", "to": "github:Amarel-Taylor-Scott/fieldwork-quadrupeds/outdoors/handbook/brief", "kind": "related_to", "strength": 90, "how": "Included study"}

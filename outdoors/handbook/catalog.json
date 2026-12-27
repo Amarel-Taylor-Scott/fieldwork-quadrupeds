@@ -1,0 +1,10 @@
+[
+["startup","Start a studio","Choose a buyer, test a need and set the limits of a paid pilot.","discovery.txt"],
+["process","Deliver a 3D asset","Build a silhouette, animate it and check the exported file in a fresh viewer.","asset-handoff.txt"],
+["review","Compare two cuts","Show the difference between a body wave and a rigid slide. Send the choice back into the scene.","review.txt"],
+["sound","Score a loop","Separate music from effects and test the join by ear and by measurement.",""],
+["experiments","Measure a change","Replay six experiments and keep a record of both improvements and failures.","paired-study.txt"],
+["field","Map a place","Follow a canyon trail and compare two ways to fill a raised bed.",""],
+["release","Publish and recover","Check the hosted files and keep a tested way back to the previous version.","release.txt"],
+["company","Run the company","Assign decisions, plan handoffs, review the work and track outside use.","operating-review.txt"]
+]

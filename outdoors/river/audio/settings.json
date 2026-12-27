@@ -1,0 +1,21 @@
+{
+  "framesPerSecond": 48000,
+  "seconds": 16,
+  "seed": 20261227,
+  "channels": 2,
+  "tracks": [
+    "music",
+    "water",
+    "mix"
+  ],
+  "bitrate": "192k",
+  "precision": 3,
+  "source": "A complete cycle of the associated film in stereo. The seed fixes the noise sample for this release.",
+  "mix": {
+    "music": 0.75,
+    "water": 0.58,
+    "mix": 0.82,
+    "waterInMix": 0.35
+  },
+  "note": "Each stem is normalized to its individual peak. The water bus gain leaves room for the melody. The combined peak reserves headroom for AAC."
+}

@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Measure a change · Fieldwork</title><meta name="description" content="Replay six experiments and keep a record of both improvements and failures."><link rel="stylesheet" href="style.css"></head>
+<body><header><a class="brand" href="index.html"><svg viewBox="0 0 45 36" aria-hidden="true"><path d="M3 25 Q9 18 16 6 Q21-2 28 10 L41 26 Q44 35 31 32 Q20 29 13 32 Q-1 35 3 25ZM10 24 Q14 20 19 11 Q21 7 25 14 L34 25 Q36 29 27 23 Q20 19 14 25ZM17 22 L22 16 L27 23 Z"/></svg>Fieldwork</a>
+<nav><a href="index.html#chapters">Chapters</a><a href="brief.html">Brief builder</a><a href="index.html#worksheets">Worksheets</a><a href="../river/index.html">3D studio ↗</a></nav></header>
+<main><div class="reading"><aside aria-label="Chapters"><a class="tag" href="index.html">Studio handbook</a><a href="startup.html" ><span>01</span>Start a studio</a><a href="process.html" ><span>02</span>Deliver a 3D asset</a><a href="review.html" ><span>03</span>Compare two cuts</a><a href="sound.html" ><span>04</span>Score a loop</a><a href="experiments.html" aria-current="page"><span>05</span>Measure a change</a><a href="field.html" ><span>06</span>Map a place</a><a href="release.html" ><span>07</span>Publish and recover</a><a href="company.html" ><span>08</span>Run the company</a></aside><article><span class="tag">Chapter 05 / 08</span><h1>Find out whether a motion edit helped</h1>
+<p>A wolf is supposed to trot for four seconds. In one render it makes 30 footfalls. In a slower preview it makes 14. Both clips look like a trot. Which part changed?</p>
+<p>Start with the clock. In this example the motion engine accepts at most 50 milliseconds per update. A preview that draws ten frames per second has 100 milliseconds to account for on each frame. A single update discards part of that time. The <a href="https://github.com/Amarel-Taylor-Scott/awesome-motion-learning-animation-rigging-skills-and-frameworks/tree/main/fieldwork-lab/extras/animal">Fieldwork clock experiment</a> kept the preview at ten frames per second and ran the simulation at 60 updates per second. At the end of the test the footfall order, final pose and distance matched the reference.</p>
+<p>That is a useful result because it tells an animator where to work. Redrawing the paws would have left the timing problem in place.</p>
+<h2>Choose the right level of evidence</h2>
+<p>The <a href="https://github.com/Amarel-Taylor-Scott/awesome-motion-learning-animation-rigging-skills-and-frameworks/tree/main/fieldwork-lab">experiment kit</a> records 65 projects. Each has a reference to a particular source revision, a file and a code name. A source check can tell you whether you have the file the study describes. It cannot tell you how well that code performs.</p>
+<p>Six projects have executable comparisons. Their results come from local programming tests on 27 December 2026 UTC. Read the units and the scope of each row before using a number in a brief.</p>
+<div class="scroll" role="region" aria-label="Comparison" tabindex="0"><table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Observed change</th>
+<th>Cost or limit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Does a wolf keep pace at a low drawing rate?</td>
+<td>Travel rose from 4.378 to 9.250 meters in four seconds. Footfalls rose from 14 to 30.</td>
+<td>The clock ran 240 updates in place of 40. One simulated wolf supplied the reference.</td>
+</tr>
+<tr>
+<td>Does a line follow a generated hill?</td>
+<td>Root mean square vertical error fell from 8.565 mesh units to below 0.00001 across 1,428 ray checks.</td>
+<td>The method uses the regular grid and its known diagonals.</td>
+</tr>
+<tr>
+<td>Does a route cross a ridge without cutting through it?</td>
+<td>The largest miss fell from 0.75 mesh units to zero. Route length rose from 1.5 to about 2.12132.</td>
+<td>The scene has one height at each horizontal position.</td>
+</tr>
+<tr>
+<td>Can a three-link chain reach a fixed point more accurately?</td>
+<td>The largest tip miss across four targets fell from 15.764 mm to under 0.065 mm.</td>
+<td>The solver used two to six calls for each target.</td>
+</tr>
+<tr>
+<td>What happens if two unequal links fold too far?</td>
+<td>The largest case of root mean square joint error fell from 532.945 mm to below 0.000008 mm.</td>
+<td>The test deliberately requested positions inside the closest reach.</td>
+</tr>
+<tr>
+<td>Can a soft mesh hold its volume when pressed?</td>
+<td>The largest case of root mean square volume error fell from 7.5923% to under 0.0138%.</td>
+<td>Eight volume passes ran during one substep on two tetrahedra.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The last three studies use different test inputs from the first three. The numbers cannot be added into a single percentage improvement. Choose the row that describes the problem you see.</p>
+<h2>Replay a recorded decision first</h2>
+<p>Start from a copy of the <a href="https://github.com/Amarel-Taylor-Scott/awesome-motion-learning-animation-rigging-skills-and-frameworks">motion guide repository</a>. Open a terminal in its main folder. The first exercise needs Python 3.11 or later. It reads saved measurements and applies the selection rule again.</p>
+<pre><code class="language-sh">cd fieldwork-lab
+work=&quot;$(mktemp -d)&quot;
+python3 -B test_lab.py
+python3 -B rounds/replay.py &gt; &quot;$work/history.jsonl&quot;
+cmp &quot;$work/history.jsonl&quot; rounds/history.jsonl
+</code></pre>
+<p>A successful comparison means the same observations led to the same decisions. The saved history also names the previous method, the candidate and the method to restore. If the comparison differs, keep both files and inspect the earliest differing decision. Check the revision and settings before blaming the algorithm.</p>
+<p>The recorded terrain run began with heights at the route endpoints. It tried a midpoint, then 16 uniform intervals, then every triangle crossing. Each change reduced error under the selection rule. A final attempt used eight uniform intervals to reduce sampling work. Accuracy suffered, so the triangle crossings stayed active.</p>
+<p>The two sets of three seeds in that run were used repeatedly to choose changes. A claim about a new landscape would need new examples. The <a href="../trails/index.html">trail atlas</a> illustrates a related drawing problem using a different dataset and different units. Its historical lines do not serve as ground truth for the generated hills.</p>
+<h2>Generate new measurements from the pinned code</h2>
+<p>Stay in the experiment kit folder. This example copies the <a href="https://github.com/Amarel-Taylor-Scott/awesome-motion-learning-animation-rigging-skills-and-frameworks/tree/main/fieldwork-lab/additions">three additional studies</a> into a separate directory. The tested setup used Node 22.22.1, Three.js 0.187.0 and esbuild 0.28.2. Review the pinned sources, their terms and the code you are about to run. The loader executes third-party code in the Node process.</p>
+<pre><code class="language-sh">trial=&quot;$(mktemp -d)&quot;
+cp -R additions &quot;$trial/run&quot;
+cd &quot;$trial/run&quot;
+npm install --ignore-scripts --no-audit --no-fund
+python3 -B fetch.py inputs
+node --test checks.test.mjs
+node measure.mjs inputs replay
+diff -r measurements replay
+</code></pre>
+<p>The downloader fetches five small source files. It checks each file against its recorded digest. The loader checks again before importing. A digest confirms which bytes you received. Read the code to decide whether you want to run it. Once the files and dependencies are available, the measurement step can run offline.</p>
+<p>The tests check stored evidence, input handling and rollback. The measurement command actually calls the solvers. An empty diff means the measurements matched the saved files byte for byte. If your machine produces different last digits, inspect the largest difference and check whether any decision changed. Keep the raw runs from both environments.</p>
+<h2>Read a single case before reading an average</h2>
+<p>Open <code>replay/converge.json</code>. For each target, <code>before</code> is the distance from the tip after one solve. The field <code>after</code> is the distance after the accepted calls. Those fields use millimeters. The individual scores under <code>trace</code> use meters. Multiply a trace score by 1,000 before comparing it with the table.</p>
+<p>One check target began about 15.764 mm away and ended about 0.031 mm away. Six calls were enough to get below the trial tolerance of 0.1 mm. If the target moves each frame, a useful follow-up is to measure the change in elbow angle from frame to frame. A small endpoint miss can coexist with a distracting jump in the elbow.</p>
+<p>In <code>project.json</code>, the reference is the middle joint at the closest physically reachable endpoint. With unequal links, the difference between their lengths sets the closest reach. The upstream helper accepts a minimum radius. The adapter calculates both bounds and supplies a direction when the requested displacement is zero. The remaining distance between the foot and an impossible request is a separate quantity.</p>
+<p>In <code>relax.json</code>, each sample records the effect of another volume correction. The trial stopped after eight passes in every case. The largest individual cell error is checked alongside the average. Before using the same choice for a whole character, measure how much the edges stretch, how long the frame takes and what happens after many steps.</p>
+<h2>Add a seventh comparison</h2>
+<p>Start a <a href="templates/paired-study.txt">paired study sheet</a> for the next proposal. Choose an entry from the <a href="https://github.com/Amarel-Taylor-Scott/awesome-motion-learning-animation-rigging-skills-and-frameworks/blob/main/fieldwork-lab/SOURCES.md">source list</a>. Pick one for which you can run a small part of the real program and check the output independently. Read the project’s terms for code, data and weights separately.</p>
+<ol>
+<li>Write the visible failure as a question. For example, how far does a planted paw slide while the body turns?</li>
+<li>Define the reference. For that example, save the world position at the first planted frame. Define the contact interval from a separate annotation or a known event.</li>
+<li>Declare a primary error and a second quantity that must stay within bounds. Measure horizontal slide in millimeters and check vertical penetration separately. Save the frame rate and the unit conversion.</li>
+<li>Run the current version and one change with the same starting pose, inputs and clock. Include ordinary turns, a reversal and a short stop. Give each case a unique name and record why it belongs in its group.</li>
+<li>Save both raw traces, the number of solver calls and the worst frame. Include the source revision, dependency versions, settings and exact command. Keep each failed case beside the successful ones.</li>
+<li>Apply the decision rule. The kit requires a lower average error in each group and no worse primary or secondary error in any case. If performance cost matters to the decision, define its limit before comparing candidates.</li>
+<li>After a change survives those checks, try a fresh motion sequence. Record what was still unmeasured before you update the <a href="process.html">delivery handoff</a>.</li>
+</ol>
+<p>If a result surprises you, give the next person the smallest example that reproduces it. One short clip, one failing frame and a command that reaches that frame can save the next round of work.</p>
+<div class="links end"><a class="cta" href="field.html">Map a place →</a><a download href="templates/paired-study.txt">Experiment record ↓</a><button onclick="window.print()">Print chapter</button></div></article></div></main><footer><a href="../index.html">Fieldwork Outdoors</a><a href="https://github.com/Amarel-Taylor-Scott/fieldwork-quadrupeds/tree/main/outdoors/handbook">Read the source ↗</a></footer></body></html>

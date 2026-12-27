@@ -7,3 +7,7 @@
 ## Outdoor studies
 
 - [Trail map and garden planner](https://amarel-taylor-scott.github.io/fieldwork-quadrupeds/outdoors/) · [Experiment kit](https://github.com/Amarel-Taylor-Scott/awesome-motion-learning-animation-rigging-skills-and-frameworks/tree/main/fieldwork-lab) · [Compare motion models](https://amarel-taylor-scott.github.io/fieldwork-quadrupeds/outdoors/motion.html)
+
+## Studio handbook and controlled video comparisons
+
+[Studio handbook](https://amarel-taylor-scott.github.io/fieldwork-quadrupeds/outdoors/handbook/) · [Swim the course](https://amarel-taylor-scott.github.io/fieldwork-quadrupeds/outdoors/river/) · [Compare four films](https://amarel-taylor-scott.github.io/fieldwork-quadrupeds/outdoors/river/compare/) · [Six motion experiments](https://github.com/Amarel-Taylor-Scott/awesome-motion-learning-animation-rigging-skills-and-frameworks/tree/main/fieldwork-lab/)

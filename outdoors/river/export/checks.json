@@ -1,0 +1,16 @@
+{
+  "bytes": 5101268,
+  "clip": "Swim",
+  "seconds": 0.761904776096344,
+  "meshes": 29,
+  "targets": 8,
+  "vertices": 13163,
+  "coloredVertices": 3102,
+  "texturedMeshes": 9,
+  "translucentMeshes": 8,
+  "keyError": 6.239463482246535e-08,
+  "midpointError": 0.014379216922028776,
+  "seamError": 0,
+  "tailTravel": 0.44404279600731733,
+  "sha256": "88b85300e66d083cc04ad4c5bc25419e09075da8efd7e143307349e44c73001f"
+}

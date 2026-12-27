@@ -1,8 +1,10 @@
 # Fieldwork outdoors
 
 [Open the collection](https://amarel-taylor-scott.github.io/fieldwork-quadrupeds/outdoors/) · [Trail atlas](trails/README.md) · [Raised beds](garden/README.md) · [Audio and films](sound/README.md)
+[Studio handbook](handbook/index.html) · [Live trout study](river/index.html) · [Paired reviews](river/compare/index.html) · [Build a brief](handbook/brief.html)
 
-Two short films and two interactive tools. The [motion studio](https://amarel-taylor-scott.github.io/fieldwork-quadrupeds/outdoors/motion.html) also lets you inspect a swimming animal, change the timing of each paw and compare motion search strategies.
+
+Explore an interactive river, compare four cuts, trace a route or plan a raised bed. The [motion studio](https://amarel-taylor-scott.github.io/fieldwork-quadrupeds/outdoors/motion.html) also lets you inspect a swimming animal, change the timing of each paw and compare motion search strategies.
 
 - Follow a historical line at Grand Canyon National Park. The four examples come from a [2015 National Park Service archive](https://catalog.data.gov/dataset/grand-canyon-national-park-trail-gis-dataset) with estimated heights from [USGS elevation data](https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer). These are geometry studies. They do not reflect current access or conditions.
 - Plan a rectangular bed with a clear strip, a reach constraint and spacing between planting centers. The leaf lettuce example uses [Colorado State University Extension guidance](https://extension.colostate.edu/resource/block-style-layout-in-raised-bed-vegetable-gardens/). The drawing illustrates growth without predicting a harvest.

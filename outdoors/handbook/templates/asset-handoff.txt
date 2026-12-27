@@ -1,0 +1,52 @@
+ANIMATED ASSET HANDOFF
+
+Record one version per copy. Preserve the previous handoff. Use “unknown” for
+anything still to verify. Remove private paths and personal details from a
+public copy.
+
+Delivery
+  Project and version
+  Date and time zone
+  Receiving application and version
+  Purpose of the file
+  Receiver’s first action
+  Visible sign that it worked
+  File link, byte count and SHA-256
+  Previous working version and way to restore it
+
+Placement
+  Forward axis, up axis and origin
+  Rest bounds with units
+  Scale conversion for the receiving scene
+  Clip name, duration and intended repeat mode
+  Who controls translation, turning and playback speed
+  Required features, including animated weights and transparency
+  Texture, audio and other external dependencies
+  Known omissions
+
+Review
+  Application and version used for the import check
+  Rest pose observations
+  Largest bend and attachment observations
+  Endpoint and midpoint errors with units
+  Join observations across two cycles
+  Color and opacity checks
+  Slowest tested device and measured playback
+  Unresolved differences, frame times and screenshots
+  Next check and responsible role
+
+Recovery
+  Authoring revision and settings
+  Dependency versions
+  Command to rebuild into a fresh folder
+  Output report and comparison files
+  Sources, credit and permission notes for each component
+  Approval record and scope of permitted delivery
+
+Message to the receiver
+  Open ...
+  Start ...
+  Position ...
+  Expect ...
+  We checked ...
+  The remaining check is ...

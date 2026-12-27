@@ -1,0 +1,10 @@
+project_code,revision,activity,owner_role,currency,planned_person_hours_low,planned_person_hours_high,internal_cost_per_person_hour,planned_machine_hours_low,planned_machine_hours_high,incremental_cost_per_machine_hour,planned_outside_cost_low,planned_outside_cost_high,planned_wait_calendar_days,actual_person_hours,actual_machine_hours,actual_outside_cost,actual_wait_calendar_days,source_and_date,reason_for_difference
+,,Brief and storyboard,,,,,,,,,,,,,,,,,
+,,Input and permission checks,,,,,,,,,,,,,,,,,
+,,Model and materials,,,,,,,,,,,,,,,,,
+,,Motion and camera,,,,,,,,,,,,,,,,,
+,,Audio and accessibility,,,,,,,,,,,,,,,,,
+,,Review and revision,,,,,,,,,,,,,,,,,
+,,Render and encode,,,,,,,,,,,,,,,,,
+,,Delivery and playback checks,,,,,,,,,,,,,,,,,
+,,Support,,,,,,,,,,,,,,,,,

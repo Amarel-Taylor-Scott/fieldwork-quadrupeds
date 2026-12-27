@@ -1,0 +1,56 @@
+FIELDWORK    /    Studio operating review
+
+Review interval and time zone  _______________________________________
+Meeting owner  ________________  Previous decision record  ____________
+Who will check the outcome?  _________________________________________
+Use one currency or keep separate totals by currency. Enter unknown
+when evidence is missing. A measured zero needs a source.
+
+COMMITMENTS
+
+Repeat for each open project.
+Project code, current state and next delivery  _______________________
+Owner and agreed date  _______________________________________________
+What is waiting? Who can resolve it?  ________________________________
+Decision needed and evidence  ________________________________________
+Last approved version and fallback  __________________________________
+
+BUSINESS RECORDS
+
+List the time window, source and unit for each total.
+Accepted paid scopes  ________________________________________________
+Invoices sent  ______________________________________________________
+Payments received  __________________________________________________
+Outside costs incurred  ______________________________________________
+Estimated and actual person-hours by activity  _______________________
+Unattended machine-hours  ____________________________________________
+Elapsed time from approved input to usable delivery  _________________
+What caused the largest difference from the estimate?
+_____________________________________________________________________
+
+USE AND REPEAT WORK
+
+Separate studio checks from outside activity.
+Task completed by an outside user and supporting record  _____________
+Initial paid delivery dates included in the review  __________________
+Time allowed for a repeat order after that first delivery  ___________
+Distinct buyers who completed that window  ___________________________
+Of those buyers, how many placed another paid order within the window?
+_____________________________________________________________________
+Divide returning buyers by eligible buyers only when the denominator
+is positive. Keep buyers still in their first window separate.
+
+QUALITY AND RISK
+
+What failed, and who saw it?  ________________________________________
+How was the issue contained?  ________________________________________
+What evidence shows the fix worked?  _________________________________
+What will be checked on the next delivery?  __________________________
+
+NEXT DECISION
+
+Proposed change and why  _____________________________________________
+Expected effect and measure  _________________________________________
+What result would count against it?  _________________________________
+Owner and date for review  ___________________________________________
+How to restore the earlier process  __________________________________

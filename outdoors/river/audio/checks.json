@@ -1,0 +1,50 @@
+{
+  "mix.m4a": {
+    "frames": 768000,
+    "largest_inside_step_dBFS": -17.635,
+    "peak_dBFS": -1.626,
+    "rms_dBFS": -17.291,
+    "seam_step_dBFS": -42.846,
+    "sha256": "19629d68183061d48a77c43468b80e721ab9420a0700ffc1d47b935d5508e9c4"
+  },
+  "mix.wav": {
+    "frames": 768000,
+    "largest_inside_step_dBFS": -17.696,
+    "peak_dBFS": -1.724,
+    "rms_dBFS": -17.279,
+    "seam_step_dBFS": -48.165,
+    "sha256": "b8bbe13fd881074cc8088b08b0138b289221ece77af8785f01b289699b9d190c"
+  },
+  "music.m4a": {
+    "frames": 768000,
+    "largest_inside_step_dBFS": -18.327,
+    "peak_dBFS": -2.181,
+    "rms_dBFS": -17.861,
+    "seam_step_dBFS": -40.5,
+    "sha256": "2092d6e4aa382c04da531d10ff536d2a79a5d4e7aba3c256f05a8bce7b1079f5"
+  },
+  "music.wav": {
+    "frames": 768000,
+    "largest_inside_step_dBFS": -18.324,
+    "peak_dBFS": -2.499,
+    "rms_dBFS": -17.852,
+    "seam_step_dBFS": -49.325,
+    "sha256": "3105e29545acd03f10a04e28de71b0b11a35354c08424912f55c22d520ea30a9"
+  },
+  "water.m4a": {
+    "frames": 768000,
+    "largest_inside_step_dBFS": -21.832,
+    "peak_dBFS": -4.706,
+    "rms_dBFS": -24.671,
+    "seam_step_dBFS": -33.565,
+    "sha256": "35716a9ea74147c7a2e2fb2e7fa7eb67665f7a42b3595a0cd38572143547a192"
+  },
+  "water.wav": {
+    "frames": 768000,
+    "largest_inside_step_dBFS": -21.538,
+    "peak_dBFS": -4.732,
+    "rms_dBFS": -24.633,
+    "seam_step_dBFS": -51.823,
+    "sha256": "f8858e0ca8a59a0468a52cdb13062442b07c01b04e5f6e9252a4404c10d0d3e9"
+  }
+}

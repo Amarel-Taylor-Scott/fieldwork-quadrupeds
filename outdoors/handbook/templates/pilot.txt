@@ -1,0 +1,55 @@
+FIELDWORK    /    Paid pilot planning sheet
+
+Use together with the buyer to record the proposed scope.
+Keep the draft separate from accepted work and any payment record.
+
+Project code and date  _______________________________________________
+Status and revision  _________________________________________________
+Studio lead  _____________________  Buyer representative  _____________
+Decision to support  _________________________________________________
+Person doing the task  _______________________________________________
+Current approach and source of baseline  _____________________________
+
+WHAT THE STUDIO WILL MAKE
+
+Review copies and comparison question  _______________________________
+Final files, quantities, formats and duration  _______________________
+Screen size, frame rate and playback software  _______________________
+Sound, captions, language and accessibility needs  ___________________
+Source files, edit controls and usage boundaries  ____________________
+Offline or hosted delivery and who maintains it  _____________________
+Fallback agreed if interactive playback fails  _______________________
+Excluded work  _______________________________________________________
+
+INPUTS AND TIMING
+
+Inputs, permissions, credits and delivery dates  _____________________
+_____________________________________________________________________
+What happens if an input is late?  __________________________________
+Review date, channel and person gathering feedback  __________________
+Included revision work and its limit  ________________________________
+Person approving changes in cost or schedule  ________________________
+Final delivery destination and date  _________________________________
+
+ACCEPTANCE
+
+Task the recipient should complete without help  _____________________
+Test device and conditions  __________________________________________
+What counts as a successful result?  _________________________________
+What would require another pass?  ___________________________________
+Who decides if reviewers disagree?  __________________________________
+Acceptance record location  __________________________________________
+Support period, exclusions and contact  ______________________________
+
+COMMERCIAL DECISION
+
+Estimate reference and assumptions  __________________________________
+Proposed fee and currency  ___________________________________________
+Expenses included and items charged separately  ______________________
+Payment milestones and dates  ________________________________________
+Record of the buyer's decision and date  _____________________________
+Actual payment receipt and date, if any  _____________________________
+Permission for any public example and its limits  ____________________
+
+Leave unknown fields open. Agree on scope and commercial terms before
+starting paid production. Review new requests against the approved copy.

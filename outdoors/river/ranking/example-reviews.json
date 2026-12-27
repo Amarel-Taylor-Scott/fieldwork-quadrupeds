@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "example": "Demonstration choices only. No user votes.",
+  "reviews": [
+    {"id":"rigid","left":"river.mp4","right":"rigid.mp4","pull":"left","push":"right","reasons":["motion"],"notes":"Example only. Prefer the articulated version for this exercise.","time":9},
+    {"id":"flat","left":"river.mp4","right":"flat.mp4","pull":"left","push":"right","reasons":["depth","lighting"],"notes":"Example only. Prefer the river setting for this exercise.","time":4},
+    {"id":"simple","left":"river.mp4","right":"simple.mp4","pull":null,"push":null,"reasons":[],"notes":"Example only. Leave this pair neutral.","time":0}
+  ]
+}

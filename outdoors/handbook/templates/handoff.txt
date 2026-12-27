@@ -1,0 +1,54 @@
+FIELDWORK    /    Delivery and recovery record
+
+Copy this sheet for each release. Keep the previous sheet with its files.
+Record paths to approved material here. Keep access credentials elsewhere.
+
+Project code  _______________________  Version  ______________________
+Producer  ___________________________  Date and time zone  ____________
+Release owner and backup contact  ____________________________________
+Approved brief and decision record  __________________________________
+Open issues and dependencies  ________________________________________
+
+SOURCE REGISTER
+
+Repeat this block for every outside asset or dataset.
+Item and version  ___________________________________________________
+Source and credit  __________________________________________________
+Confirmed uses and restrictions  ____________________________________
+Evidence and person who checked  _____________________________________
+Replacement if unavailable  __________________________________________
+
+REPRODUCE THE CUT
+
+Project copy, revision and dependencies  _____________________________
+Seed, scene settings, camera and timing  _____________________________
+Source dimensions, units and orientation  ____________________________
+Audio tracks, levels, fades and caption source  ______________________
+Export recipe and supported playback environment  ____________________
+What remains editable after export?  _________________________________
+Reference frame, time and expected result  ___________________________
+
+CHECK THE DELIVERY
+
+Target device, browser or editor  ____________________________________
+Task, expected result, observed result and date  _____________________
+_____________________________________________________________________
+Independent reviewer or internal test  _______________________________
+Comparison file, reviewer comments and agreed changes  _______________
+Approver, decision and time  _________________________________________
+Unresolved limitations shared with recipient  ________________________
+File list, sizes and checksums  ______________________________________
+Private material and credits checked by  _____________________________
+Approved recipients and delivery destination  ________________________
+
+RECOVER AND VERIFY
+
+Previous working version and location  _______________________________
+Conditions that justify restoring it  ________________________________
+Person allowed to restore it  ________________________________________
+Steps to restore and verify playback  ________________________________
+_____________________________________________________________________
+Result after reopening from the recipient's destination  _____________
+_____________________________________________________________________
+Time of delivery and confirmation of access  _________________________
+Support contact and next check  ______________________________________

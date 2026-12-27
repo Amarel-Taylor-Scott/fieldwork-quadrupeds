@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Studio brief builder · Fieldwork</title>
+<style>
+:root{--ink:#123d35;--muted:#52655e;--cream:#f8f5ec;--paper:#fffef8;--line:#c5cec4;--leaf:#165c48;--orange:#a0442b;--tint:#e6ecdd;color:var(--ink);background:var(--cream);font:16px/1.45 system-ui,sans-serif;accent-color:var(--leaf)}
+*{box-sizing:border-box}body{margin:auto;padding:0 clamp(16px,4vw,65px) 42px;max-width:1470px}h1,h2,p,dl,dd{margin:0}h1,h2{font:400 clamp(42px,5.1vw,70px)/1.04 Georgia,serif;letter-spacing:-.05em}h1 i{color:var(--orange)}
+svg{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}a{color:var(--ink);text-underline-offset:4px}a:hover{color:var(--orange)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #c65c33;outline-offset:3px}
+header,nav,.line,.actions,.top,.brand,.remember{display:flex;gap:12px;flex-wrap:wrap;align-items:center}header,.line,.top{justify-content:space-between}header{border-bottom:1px solid var(--line);padding:20px 0}nav{gap:clamp(12px,2.3vw,32px);font-size:15px}.brand{font-size:22px;font-weight:650;letter-spacing:-.045em;text-decoration:none;gap:8px}.brand svg{width:42px;height:35px}.intro{padding:26px 0 22px}.intro p{margin-top:10px;color:var(--muted);max-width:66ch}
+button,input,textarea{font:inherit;color:inherit}button{font-size:15px;font-weight:600;border:1px solid var(--line);border-radius:5px;padding:10px 14px;cursor:pointer;background:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px}button:hover:enabled{border-color:var(--ink);background:var(--tint)}.primary,.choices [aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}.primary:hover:enabled,.choices [aria-pressed=true]:hover{background:var(--leaf)}button:disabled{opacity:.55;cursor:default}.under{border:none;padding:4px 2px;text-decoration:underline;text-underline-offset:4px;color:var(--muted);font-weight:500;font-size:14px}.under:hover:enabled{background:transparent;color:var(--orange)}
+.choices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:24px}.choices button{min-width:0;padding:10px 6px;gap:11px}.choices svg{width:45px;height:32px}
+.workspace{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.92fr);align-items:start;gap:clamp(24px,4.5vw,75px)}.workspace>*{min-width:0}
+h2{font-size:31px}.editor{display:grid;gap:13px}.pair,.numbers{display:grid;grid-template-columns:1.3fr 1fr;gap:13px}.field{font-weight:600;font-size:14px;display:grid;gap:6px;min-width:0}
+input,textarea{padding:10px 11px;background:var(--paper);border:1px solid #b1bfb4;border-radius:4px;font-weight:400;font-size:16px;width:100%;min-width:0}textarea{resize:vertical;display:block;line-height:1.39;min-height:66px}input::placeholder,textarea::placeholder{color:#67756c}
+small,.fine{font-size:14px;line-height:1.45;color:var(--muted);font-weight:400}.numbers{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.estimate{border-top:1px solid var(--line);padding-top:14px;margin-top:4px;display:grid;gap:10px}
+#validation{color:var(--orange)}[aria-invalid=true]{border-color:var(--orange)}.remember{font-size:14px;gap:8px;flex-wrap:nowrap}.remember input{margin:0;width:18px;height:18px;flex:none}.safe{display:grid;gap:8px}
+aside{position:sticky;top:12px}.sheet{padding:clamp(18px,2.35vw,38px);background:var(--paper);border:1px solid var(--line);border-top:4px solid var(--ink);box-shadow:0 9px 24px #123d3509;overflow-wrap:anywhere}.top{color:var(--muted);font-size:11px;letter-spacing:.13em;text-transform:uppercase;font-weight:650}.top span:last-child{color:var(--orange)}#headline{font-size:clamp(29px,2.9vw,42px);margin:15px 0 8px;line-height:1.07}#credit{padding-bottom:14px;border-bottom:1px solid var(--line);font-size:14px;color:var(--muted)}dt{font-weight:650;font-size:14px;margin-top:12px}dd{white-space:pre-wrap;margin-top:2px;font-size:15px}.total{background:var(--tint);margin-top:18px;padding:13px 16px}.total strong{display:block;font:normal 23px Georgia,serif;color:var(--ink);margin:4px 0}.total p{font-size:13px;color:var(--muted)}
+.actions{margin-top:16px;gap:9px}.actions svg{width:19px;height:19px}.actions button{flex:auto}.actions .under{flex:0 0 auto;padding:4px}#status{min-height:1.45em;margin-top:8px;font-size:14px;color:var(--leaf)}
+footer{border-top:1px solid var(--line);margin-top:28px;padding-top:18px;font-size:14px;color:var(--muted)}[hidden]{display:none!important}
+@media(max-width:950px){.numbers{grid-template-columns:repeat(2,minmax(0,1fr))}.pair{grid-template-columns:1fr}.choices button{gap:6px}.choices svg{width:35px}.workspace{gap:22px}.actions .under{flex:1}}
+@media(max-width:760px){.workspace{grid-template-columns:1fr;gap:26px}.choices{grid-template-columns:1fr 1fr;gap:8px}.choices button{justify-content:flex-start;padding:8px 10px}.intro{padding:20px 0 16px}header{padding:13px 0}.editor{gap:12px}aside{position:static;scroll-margin-top:12px}nav{font-size:14px}.actions button{flex:1}.safe{gap:12px}.field textarea{min-height:85px}.sheet dd{font-size:16px}.sheet dt{margin-top:16px}}
+@media(max-width:390px){.choices button{font-size:14px;padding:7px}.choices svg{width:30px}.actions button{padding:9px;white-space:nowrap}h1{font-size:39px}}
+@media print{@page{margin:16mm}body{max-width:none;padding:0;color:#111}body,:root,.sheet,.total{background:white}header,footer,.intro,.choices,.editor,.actions,#status{display:none}.workspace,aside{display:block;position:static}.sheet{border:0;box-shadow:none;padding:0}#headline{font-size:23pt}dt,dd,#credit,.total p{font-size:11pt}dt{break-after:avoid}.total{border:1px solid #aaa;break-inside:avoid}.total strong{font-size:14pt}}
+</style>
+</head>
+<body>
+<header>
+<a class="brand" href="index.html"><svg viewBox="0 0 45 36" aria-hidden="true"><path d="M3 25Q9 18 16 6Q21-2 28 10L41 26Q44 35 31 32Q20 29 13 32Q-1 35 3 25ZM10 24Q14 20 19 11Q21 7 25 14L34 25Q36 29 27 23Q20 19 14 25ZM17 22L22 16L27 23Z"/></svg>Fieldwork</a>
+<nav aria-label="Handbook"><a href="startup.html">Startup guide</a><a href="company.html">Company guide</a><a href="../river/compare/index.html">Compare clips ↗</a></nav>
+</header>
+<main>
+<div class="intro">
+<h1>Studio <i>brief.</i></h1>
+<p>Start with a study or a blank sheet. Set the scope, name the person responsible and decide how to check the work. Each choice keeps its own draft.</p>
+</div>
+<div class="choices" role="group" aria-label="Choose a starting point">
+<button data-key="river"><svg viewBox="0 0 54 34" aria-hidden="true"><path d="M11 17Q30-2 50 16Q34 34 11 17L3 24L5 17L3 9ZM37 10Q32 15 37 23M20 10L30 4L27 9M23 18L17 21M36 17H12"/><circle cx="42" cy="14" r="1.6"/><path d="M18 12h1m4-1h1m4 2h1M39 20l9-3"/></svg>River swim</button>
+<button data-key="trail"><svg viewBox="0 0 54 34" aria-hidden="true"><path d="M3 27L20 6L27 15L33 5L51 27M11 17L17 15L20 18L24 12M29 12L34 15L39 13M2 28H16M35 28H51M29 17Q42 20 29 21T27 25T18 32"/></svg>Trail atlas</button>
+<button data-key="garden"><svg viewBox="0 0 54 34" aria-hidden="true"><path d="M26 30V10M26 17Q9 20 7 4Q23 1 26 17ZM26 23Q26 5 46 6Q44 20 26 23ZM12 8L25 17M27 22L40 10M6 30Q22 25 46 30M19 31H22M33 32H40"/></svg>Garden plan</button>
+<button data-key="blank"><svg viewBox="0 0 54 34" aria-hidden="true"><path d="M14 2H33L40 9V32H14ZM32 2V10H40M21 21H33M27 15V27"/></svg>Blank sheet</button>
+</div>
+<div class="workspace">
+<section class="editor" aria-labelledby="edit">
+<div class="line"><h2 id="edit">Edit the brief</h2><button id="reset" class="under">Restore example</button></div>
+<div class="pair">
+<label class="field">Project title<input id="title" placeholder="Working title"></label>
+<label class="field">Owner<input id="owner" autocomplete="off" placeholder="Role or initials"></label>
+</div>
+<label class="field">Scope<textarea id="scope" rows="3" placeholder="Which files will you deliver, and where will they play?"></textarea></label>
+<label class="field">Acceptance check<textarea id="acceptance" rows="3" placeholder="What must the recipient be able to do?"></textarea></label>
+<label class="field">Outside the scope<textarea id="exclusions" rows="2" placeholder="Which changes require a new brief?"></textarea></label>
+<label class="field">Next test<textarea id="next" rows="2" placeholder="What will you try first?"></textarea></label>
+<section class="estimate" aria-labelledby="estimate">
+<div class="line"><h2 id="estimate">Estimate the work</h2><small>Optional</small></div>
+<p class="fine">Enter hours and an internal rate to estimate labor. Leave the upper bound blank for a single estimate. Use up to two decimal places.</p>
+<div class="numbers">
+<label class="field">Hours<input id="hours" inputmode="decimal" aria-describedby="validation"></label>
+<label class="field">Upper bound<input id="high" inputmode="decimal" aria-describedby="validation"></label>
+<label class="field">Hourly rate<input id="rate" inputmode="decimal" aria-describedby="validation"></label>
+<label class="field">Currency<input id="currency" placeholder="Code" autocomplete="off"></label>
+</div>
+<p id="validation" class="fine" role="alert" hidden></p>
+</section>
+<div class="safe"><label class="remember"><input id="keep" type="checkbox">Remember my drafts in this browser</label>
+<p class="fine">This page works offline. Only enable storage on a device you trust. Save a text copy before clearing browser data.</p></div>
+</section>
+<aside aria-label="Brief preview">
+<article class="sheet">
+<div class="top"><span>Fieldwork / Studio brief</span><span id="type"></span></div>
+<h2 id="headline"></h2>
+<p id="credit"></p>
+<dl>
+<dt>Scope</dt><dd id="out-scope"></dd>
+<dt>Acceptance check</dt><dd id="out-acceptance"></dd>
+<dt>Outside the scope</dt><dd id="out-exclusions"></dd>
+<dt>Next test</dt><dd id="out-next"></dd>
+</dl>
+<div class="total">
+<p id="calc"></p><strong id="sum"></strong>
+<p>Modeled labor cost from the entered values. Equipment, purchases and waiting time are excluded. Pricing remains open.</p>
+</div>
+</article>
+<div class="actions">
+<button class="primary" id="save"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Save text</button>
+<button id="print"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3H18V9M6 17H3V9H21V17H18M6 14H18V21H6ZM17 11H18"/></svg>Print</button>
+<button class="under" id="clear">Clear</button>
+<button class="under" id="undo" hidden>Undo</button>
+</div>
+<p id="status" role="status"></p>
+</aside>
+</div>
+</main>
+<footer>For the next step, use the <a href="startup.html">pilot guide</a> to agree on the review process, then plan the <a href="company.html">handoff</a>.</footer>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const fields=['title','owner','scope','acceptance','exclusions','next','hours','high','rate','currency'];
+const decimalFields=['hours','high','rate'];
+const examples={
+  river:{
+    title:'How a trout swims',
+    scope:'Prepare two 16-second previews in the same river. Show a traveling bend in one and a rigid glide in the other. Deliver the selected cut and a poster frame.',
+    acceptance:'Both files play on the target screen. A reviewer can pause at a moment that shows how the movement differs and explain the change.',
+    exclusions:'New species, music, source files and display installation.',
+    next:'Watch both clips side by side without sound. Record the time and the detail that made the difference visible.'
+  },
+  trail:{
+    title:'Reading a switchback',
+    scope:'Replay a historical trail line and its estimated elevation profile. Prepare a still of the selected bend with the archive date visible.',
+    acceptance:'The route marker and elevation cursor follow the same point. The bend remains legible on the intended display and the historical date is readable.',
+    exclusions:'Live conditions, navigation, travel times and new survey work.',
+    next:'Select the same bend on the line and on the profile. Compare the marker positions at the smallest intended screen size.'
+  },
+  garden:{
+    title:'Leave space for a path',
+    scope:'Compare square and staggered rows in a 112 by 44 inch example bed. Keep a 24 inch strip clear and use 8 inch spacing. Supply a plan and a CSV of its positions.',
+    acceptance:'The CSV count matches the selected plan. A reviewer can locate a planting point using the inside edges and confirm the reserved strip stays clear.',
+    exclusions:'Crop yield, irrigation design, purchasing and installation.',
+    next:'Export the selected layout. Mark the first and last points on a measured sketch and check the edge clearances.'
+  },
+  blank:{}
+};
+const labels={river:'River example',trail:'Trail example',garden:'Garden example',blank:'Working draft'};
+const keys=Object.keys(examples);
+const storageKey='fieldwork.studio-brief.v1';
+const fresh=key=>Object.fromEntries(fields.map(id=>[id,examples[key][id]||'']));
+const drafts=Object.fromEntries(keys.map(key=>[key,fresh(key)]));
+const undo={};
+let active='river';
+const say=message=>$('status').textContent=message;
+const missing='To decide';
+function restore(){
+  try{
+    const value=localStorage.getItem(storageKey);
+    if(value===null)return;
+    const data=JSON.parse(value);
+    if(!keys.includes(data.active)||keys.some(key=>fields.some(id=>typeof data.drafts?.[key]?.[id]!=='string')))throw Error();
+    for(const key of keys)drafts[key]=Object.fromEntries(fields.map(id=>[id,data.drafts[key][id]]));
+    active=data.active;
+    $('keep').checked=true;
+    say('Restored the drafts saved in this browser.');
+  }catch{
+    say('Browser storage could not be read. Save text to keep your work.');
+  }
+}
+function store(){
+  if(!$('keep').checked)return;
+  try{localStorage.setItem(storageKey,JSON.stringify({active,drafts}))}
+  catch{$('keep').checked=false;say('Could not save to this browser. Save a text copy instead.')}
+}
+// Fixed-point input in hundredths. Round the product once, half up.
+const unit=100n;
+function hundredths(value){
+  if(value==='')return null;
+  if(!/^(?:\d+(?:[.,]\d{0,2})?|[.,]\d{1,2})$/.test(value))return undefined;
+  const [whole,part='']=value.split(/[.,]/);
+  return BigInt(whole||'0')*unit+BigInt(part.padEnd(2,'0'));
+}
+function decimal(value){
+  return (value/unit).toString()+'.'+(value%unit).toString().padStart(2,'0');
+}
+function estimate(d){
+  const [hours,high,rate]=decimalFields.map(id=>hundredths(d[id].trim()));
+  const invalid=decimalFields.filter((_,i)=>[hours,high,rate][i]===undefined);
+  let error='';
+  if(invalid.length)error='Use positive numbers or zero with up to two decimal places. Leave out thousands separators.';
+  else if(high!==null&&(hours===null||high<hours)){
+    invalid.push('high');
+    error='Enter the starting hours and make the upper bound at least that high.';
+  }
+  for(const id of decimalFields)$(id).setAttribute('aria-invalid',String(invalid.includes(id)));
+  $('validation').hidden=!error;
+  $('validation').textContent=error;
+  $('save').disabled=$('print').disabled=!!error;
+  const currency=d.currency.trim()||'cost units';
+  const amount=h=>decimal((h*rate+unit/2n)/unit);
+  if(error)return ['Review the estimate',error];
+  if(hours===null&&rate===null&&!d.currency.trim())return ['Labor estimate','Open'];
+  const range=hours===null?'Hours open':decimal(hours)+(high===null?'':' to '+decimal(high))+' h';
+  const hourly=rate===null?'Rate open':decimal(rate)+' '+currency+' per hour';
+  const sum=hours===null||rate===null?'Awaiting hours and rate':amount(hours)+(high===null?'':' to '+amount(high))+' '+currency;
+  return [range+' · '+hourly,sum];
+}
+function update(){
+  const d=drafts[active];
+  $('type').textContent=labels[active];
+  $('headline').textContent=d.title.trim()||'Untitled project';
+  $('credit').textContent='Owner · '+(d.owner.trim()||missing);
+  for(const id of ['scope','acceptance','exclusions','next'])$('out-'+id).textContent=d[id].trim()||missing;
+  const [basis,sum]=estimate(d);
+  $('calc').textContent=basis;
+  $('sum').textContent=sum;
+  $('undo').hidden=!undo[active];
+  $('clear').disabled=!fields.some(id=>d[id].length);
+  $('reset').hidden=active==='blank';
+  $('reset').disabled=fields.every(id=>d[id]===fresh(active)[id]);
+}
+function show(key){
+  active=key;
+  for(const b of document.querySelectorAll('[data-key]'))b.setAttribute('aria-pressed',String(b.dataset.key===key));
+  for(const id of fields)$(id).value=drafts[key][id];
+  update();
+}
+for(const b of document.querySelectorAll('[data-key]'))b.onclick=()=>{
+  show(b.dataset.key);
+  say('Editing '+b.textContent.trim()+'.');
+  store();
+};
+for(const id of fields)$(id).oninput=()=>{
+  drafts[active][id]=$(id).value;
+  delete undo[active];
+  update();
+  say('');
+  store();
+};
+$('keep').onchange=()=>{
+  if($('keep').checked){
+    say('This browser will remember all four drafts.');
+    store();
+  }else{
+    try{
+      localStorage.removeItem(storageKey);
+      say('Saved copies cleared from this browser. The drafts remain in this tab.');
+    }catch{say('Could not remove the saved copy. Check browser storage settings.')}
+  }
+};
+function replace(next,description){
+  undo[active]=drafts[active];
+  drafts[active]=next;
+  show(active);say(description+' Undo is available until you edit this draft.');store();
+}
+$('clear').onclick=()=>replace(fresh('blank'),'Cleared this draft.');
+$('reset').onclick=()=>replace(fresh(active),'Restored the starting example.');
+$('undo').onclick=()=>{
+  if(!undo[active])return;
+  drafts[active]=undo[active];delete undo[active];
+  show(active);say('Restored your previous draft.');store();
+};
+$('save').onclick=()=>{
+  const lines=['FIELDWORK    /    STUDIO BRIEF',labels[active],'',$('headline').textContent,$('credit').textContent];
+  for(const term of document.querySelectorAll('dt'))lines.push('',term.textContent.toUpperCase(),term.nextElementSibling.textContent);
+  lines.push('','LABOR ESTIMATE',$('calc').textContent,$('sum').textContent,document.querySelector('.total p:last-child').textContent,'');
+  const file=new Blob([lines.join('\n')],{type:'text/plain;charset=utf-8'});
+  const link=document.createElement('a');
+  link.href=URL.createObjectURL(file);
+  link.download='fieldwork-'+active+'-brief.txt';
+  document.body.append(link);link.click();link.remove();
+  setTimeout(()=>URL.revokeObjectURL(link.href),0);
+  say('Text file prepared for download.');
+};
+$('print').onclick=()=>window.print();
+restore();show(active);
+</script>
+</body>
+</html>

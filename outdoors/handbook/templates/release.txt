@@ -1,0 +1,27 @@
+STATIC RELEASE RECORD
+
+Scope and owning repository
+Public entry point
+Previous working revision and date
+Candidate revision
+Files added and altered
+Source permissions, third-party notices and credits reviewed
+Private data and original review notes excluded
+
+Expected result and observations
+  wide screen
+  narrow screen
+  keyboard
+  reduced motion
+  limited graphics
+  file imports
+  asset downloads reopened
+  visuals, sound and loop
+  broken cases retained at
+
+Publish authority and route
+Hosting build revision and timestamp
+Public URL and downloaded byte comparison
+Browser playback observations
+Last working version, recovery owner and method
+Evidence needed before claiming any use by a person outside the team

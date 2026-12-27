@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Compare two cuts · Fieldwork</title><meta name="description" content="Show the difference between a body wave and a rigid slide. Send the choice back into the scene."><link rel="stylesheet" href="style.css"></head>
+<body><header><a class="brand" href="index.html"><svg viewBox="0 0 45 36" aria-hidden="true"><path d="M3 25 Q9 18 16 6 Q21-2 28 10 L41 26 Q44 35 31 32 Q20 29 13 32 Q-1 35 3 25ZM10 24 Q14 20 19 11 Q21 7 25 14 L34 25 Q36 29 27 23 Q20 19 14 25ZM17 22 L22 16 L27 23 Z"/></svg>Fieldwork</a>
+<nav><a href="index.html#chapters">Chapters</a><a href="brief.html">Brief builder</a><a href="index.html#worksheets">Worksheets</a><a href="../river/index.html">3D studio ↗</a></nav></header>
+<main><div class="reading"><aside aria-label="Chapters"><a class="tag" href="index.html">Studio handbook</a><a href="startup.html" ><span>01</span>Start a studio</a><a href="process.html" ><span>02</span>Deliver a 3D asset</a><a href="review.html" aria-current="page"><span>03</span>Compare two cuts</a><a href="sound.html" ><span>04</span>Score a loop</a><a href="experiments.html" ><span>05</span>Measure a change</a><a href="field.html" ><span>06</span>Map a place</a><a href="release.html" ><span>07</span>Publish and recover</a><a href="company.html" ><span>08</span>Run the company</a></aside><article><span class="tag">Chapter 03 / 08</span><h1>Teach the next cut what to keep</h1>
+<p>A trout moves across a shot. Its tail never bends. The background is convincing enough that some viewers might miss the problem. Put the same shot beside one with a traveling body wave and the question becomes easier to answer.</p>
+<p><a href="../river/compare/index.html">Open the synchronized clips</a> and choose <strong>Body motion</strong>. Start muted. Watch the line from the gill to the fork in the tail. Scrub slowly through several strokes. Pick the version that better serves your shot and record one reason. Export the review before closing the browser.</p>
+<h2>Give the comparison a purpose</h2>
+<p>For a river exhibit, the goal might be to show how the body bends during a stroke. For an identification plate, the goal might be to keep markings easy to count. A full environment can help the first job and interfere with the second. Give each review file a purpose and keep incompatible goals in separate files.</p>
+<p>The four source films each contain 384 frames at 24 frames per second. The camera and the center of the fish follow the same path. The full cut has a soundtrack, and the comparison player mutes both sides. Each of the three pairs has a specific use.</p>
+<div class="scroll" role="region" aria-label="Comparison" tabindex="0"><table>
+<thead>
+<tr>
+<th>Pair</th>
+<th>What changes</th>
+<th>What to look for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The whole scene</td>
+<td>Body movement and setting</td>
+<td>Does the simplest cut still explain the action?</td>
+</tr>
+<tr>
+<td>Body motion</td>
+<td>Undulation of the moving body and fins</td>
+<td>Does the tail follow the trunk, or does the entire fish slide?</td>
+</tr>
+<tr>
+<td>Depth and light</td>
+<td>River, illumination, suspended flecks and background fish</td>
+<td>Do nearby plants, distant fish and the main subject separate clearly?</td>
+</tr>
+</tbody>
+</table></div>
+<p>The third pair changes several things at once. A preference for the river cannot establish which of those changes mattered. Make another pair that changes only the lighting before spending a day refining the water.</p>
+<h2>Make a useful mark</h2>
+<p>Pause where the difference is easiest to see. The <strong>pull</strong> side is the example you want the next version to approach. The <strong>push</strong> side shows the quality to move away from. Choose either direction. Use a neutral response if neither serves the brief. Skip a comparison when there is too little information to judge it.</p>
+<p>Record the reason, the visible cue and a condition for the next cut. Here is a proposed note for the comparison with a rigid body.</p>
+<blockquote>
+<p>At the close pass, the eye advances and the tail holds the same angle. Keep the path of the eye. Bring back the delay between the middle of the back and the tip of the tail. Check the result with the background hidden.</p>
+</blockquote>
+<p>The note names a part and a test. A direction like “add realism” gives a new animator little to check. When the flaw occurs in a single frame, record the time and describe the neighboring frames too. A still image cannot establish a timing problem.</p>
+<h2>Send the choices back into the scene</h2>
+<p>Save the review, then follow <strong>Apply to swim</strong>. The link transfers the choices for the supplied pairs. It excludes your notes and local filenames. In the <a href="../river/index.html">live scene</a>, <strong>Load reviews</strong> also accepts the exported JSON.</p>
+<p>The player knows which of two switches produced each supplied film. The first controls body movement. The second selects the river or the blank studio. For each pair the player adds the preferred settings and subtracts the rejected settings. When both sides share a setting it receives zero weight from that pair. A negative total turns the feature off. A tie uses the original setting.</p>
+<p>For example, prefer the undulating fish over the rigid one, and the plain background over the river. Apply those two choices together. You should get a moving fish against paper. Turn the fish to see the tail from above. You can change the tail strength directly after applying the choices.</p>
+<p>This is a small, reversible edit. The original films stay intact. The system does not fine-tune a generative video model or interpret the free text. Your reasons belong in the brief for the next pass.</p>
+<h2>Bring a pair from your own edit</h2>
+<p>Use files you can review on your device. Match the start of the action before importing. The clocks share elapsed seconds. A lead-in on just one side can make a slower movement look better or worse through timing alone.</p>
+<ol>
+<li>Replace either side, then the other if needed. Check that the opening poses refer to the same event.</li>
+<li>Watch at normal speed, then slow down. Check the middle and the end. Only the overlapping duration can be judged together.</li>
+<li>Save the choice, time and notes. Export JSON and keep the media beside it. Use distinct file names. A browser export does not contain the video bytes.</li>
+<li>When returning to the job, import the JSON and reconnect the local files. Browser storage may disappear or be unavailable for a local page.</li>
+<li>Review the exported file before sharing it. It can include file names and private notes. Use only the approved portions in a public issue.</li>
+</ol>
+<p>The live switches apply only to the controlled examples. For a new pair the software cannot know what an editor changed. Keep that distinction when adding footage from another production.</p>
+<h2>Rank a new render against the examples</h2>
+<p>The <a href="https://github.com/Amarel-Taylor-Scott/fieldwork-quadrupeds/tree/main/outdoors/river/ranking">offline comparison program</a> can measure how closely a new cut resembles the two sides of saved preferences. Run this example from the river folder with Python, NumPy and FFmpeg.</p>
+<pre><code class="language-sh">python3 -B ranking/rank.py ranking/example-reviews.json --clips . --candidates river.mp4 rigid.mp4 flat.mp4 simple.mp4
+</code></pre>
+<p>The supplied review file demonstrates a preference. Nobody voted in a user study. Scoring source clips against themselves checks the direction of the calculation. For an independent trial, replace the candidates with new renders held out of the reference set. Before looking at scores, write down the feature you expect to improve. Have a reviewer compare the new renders without seeing the ordering.</p>
+<p>A background change can dominate a subtle change in one moving fin. Inspect both the side-by-side playback and the individual measurements before selecting a winner. If the rank favors the wrong shot, preserve the failure. Create a closer pair, mask the distracting region in both source edits if appropriate, or change the test. Reusing the same footage makes the next run a replay.</p>
+<h2>Close the loop</h2>
+<p>Record the selected cut, the previous cut and the evidence for replacing it. Keep the reference set, scoring version and review notes together. Save a rendered output and the settings that produced it. A reviewer should be able to recover the previous choice without guessing.</p>
+<p>Use the <a href="templates/review.txt">review worksheet</a> to plan another comparison or continue to the <a href="experiments.html">experiment guide</a> for an example with numerical guardrails.</p>
+<div class="links end"><a class="cta" href="sound.html">Score a loop →</a><a download href="templates/review.txt">Paired video review ↓</a><button onclick="window.print()">Print chapter</button></div></article></div></main><footer><a href="../index.html">Fieldwork Outdoors</a><a href="https://github.com/Amarel-Taylor-Scott/fieldwork-quadrupeds/tree/main/outdoors/handbook">Read the source ↗</a></footer></body></html>

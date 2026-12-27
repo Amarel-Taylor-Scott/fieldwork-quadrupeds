@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "pairs": ["rigid", "simple", "flat"],
+  "baseline": "river.mp4",
+  "reasons": ["motion", "lighting", "focus", "detail", "depth", "timing"],
+  "width": 128,
+  "height": 72,
+  "fps": 6,
+  "channels": 3,
+  "threads": 1,
+  "luma": [0.2126, 0.7152, 0.0722],
+  "centralFraction": 0.5,
+  "groups": {
+    "timing": ["step", "stepChange"],
+    "detail": ["edge", "contrast"],
+    "composition": ["centerShare", "horizontalShare", "verticalShare"],
+    "palette": ["brightness", "colorSpread"]
+  },
+  "reader": {".mp4": "mov", ".mov": "mov", ".m4v": "mov", ".webm": "matroska", ".mkv": "matroska"},
+  "why": "Use a 16 by 9 proxy at a quarter of the example frame rate. Hold a few frames on one CPU thread. Central half measures the middle quarter by area. Luma uses the BT.709 RGB coefficients as an approximation. Weight each group equally so adding a feature does not increase a group's share."
+}

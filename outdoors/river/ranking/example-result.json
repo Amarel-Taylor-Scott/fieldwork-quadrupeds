@@ -1,0 +1,119 @@
+{
+  "clips": {
+    "flat.mp4": {
+      "features": {
+        "brightness": 0.89091194213158,
+        "centerShare": 0.8285804733311384,
+        "colorSpread": 0.08592061227702885,
+        "contrast": 0.12975675338419954,
+        "edge": 0.012308964745952042,
+        "horizontalShare": 0.4663131443493716,
+        "step": 0.009401052858222968,
+        "stepChange": 0.01438785180513547,
+        "verticalShare": 0.41415190291320436
+      },
+      "rgb_sha256": "6ae0530a93dc681a2f9011388bc5c7b01e6718318a8da1d6609bc015b5ada3ec",
+      "samples": 96
+    },
+    "rigid.mp4": {
+      "features": {
+        "brightness": 0.40330201861567855,
+        "centerShare": 0.3395465950868348,
+        "colorSpread": 0.1941778400451616,
+        "contrast": 0.16060993906404183,
+        "edge": 0.021617657894715245,
+        "horizontalShare": 0.525271620868745,
+        "step": 0.01910201400086715,
+        "stepChange": 0.029517424416334943,
+        "verticalShare": 0.45859434531527815
+      },
+      "rgb_sha256": "c3d73372deade62f3bb2190cd79c42a4702545a857bbd823f9534014bb186d84",
+      "samples": 96
+    },
+    "river.mp4": {
+      "features": {
+        "brightness": 0.4033292493775036,
+        "centerShare": 0.34075778383640903,
+        "colorSpread": 0.19431856220497457,
+        "contrast": 0.1606893913925563,
+        "edge": 0.02158004633522295,
+        "horizontalShare": 0.5249013935725325,
+        "step": 0.019509197310192353,
+        "stepChange": 0.030279860859422074,
+        "verticalShare": 0.45762240628810397
+      },
+      "rgb_sha256": "55ca6e620ca87b2823f52b38d761c9302dc67fceeae5309e91d6c376a895a0c3",
+      "samples": 96
+    },
+    "simple.mp4": {
+      "features": {
+        "brightness": 0.8904550728379461,
+        "centerShare": 0.8226661503760435,
+        "colorSpread": 0.08589141557592368,
+        "contrast": 0.13033989240976765,
+        "edge": 0.012428898634447433,
+        "horizontalShare": 0.4623840484219079,
+        "step": 0.00794613323532995,
+        "stepChange": 0.01126497710263553,
+        "verticalShare": 0.41604755374206653
+      },
+      "rgb_sha256": "39c03eb320a723a7ea9df720af65fd9081f230b1f866905d9eca06efcf145dd9",
+      "samples": 96
+    }
+  },
+  "example": true,
+  "neutral": [
+    "simple"
+  ],
+  "pairs": [
+    {
+      "away": "flat.mp4",
+      "id": "flat",
+      "toward": "river.mp4"
+    },
+    {
+      "away": "rigid.mp4",
+      "id": "rigid",
+      "toward": "river.mp4"
+    }
+  ],
+  "profile_sha256": "4ab33d0b16e8d68a1d0260e114d4cd6662b094da6b23a1be8675e2adc95f7d4e",
+  "ranking": [
+    {
+      "also_reference": true,
+      "by_pair": {
+        "flat": 0.2749748179040478,
+        "rigid": 0.003367397016540586
+      },
+      "clip": "river.mp4",
+      "margin": 0.1391711074602942
+    },
+    {
+      "also_reference": true,
+      "by_pair": {
+        "flat": 0.269322799531303,
+        "rigid": -0.003367397016540586
+      },
+      "clip": "rigid.mp4",
+      "margin": 0.1329777012573812
+    },
+    {
+      "also_reference": false,
+      "by_pair": {
+        "flat": -0.26823871186686815,
+        "rigid": -0.0020808001136416454
+      },
+      "clip": "simple.mp4",
+      "margin": -0.1351597559902549
+    },
+    {
+      "also_reference": true,
+      "by_pair": {
+        "flat": -0.2749748179040478,
+        "rigid": -0.0022846213562042195
+      },
+      "clip": "flat.mp4",
+      "margin": -0.13862971963012602
+    }
+  ]
+}

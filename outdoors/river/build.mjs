@@ -1,0 +1,10 @@
+import {build} from 'esbuild';
+import fs from 'node:fs';
+import path from 'node:path';
+const modes={capture:'<meta charset="utf-8"><body style="margin:0"><canvas></canvas><!--APP-->'};
+const mode=process.argv[2]||'viewer';
+const html=modes[mode]||fs.readFileSync('src/'+mode+'.html','utf8');
+const res=await build({entryPoints:['src/'+mode+'.mjs'],bundle:true,supported:{'template-literal':false},minify:true,format:'iife',write:false,legalComments:'inline'});
+const script=res.outputFiles[0].text.replaceAll(/<\/script/gi,'<\\/script');
+const file=process.argv[3]||'index.html';
+fs.writeFileSync(file,html.replace('<!--APP-->',()=>'<script>'+script+'</script>'));
