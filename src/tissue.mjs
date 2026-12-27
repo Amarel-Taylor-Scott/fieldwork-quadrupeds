@@ -308,13 +308,13 @@ export function tissue(s,asset,settings,restNormals,accel){
    const tan=Math.tan(pose.state.slope),floor=i=>skin[i*3+1]+tan*skin[i*3+2];
    const gaps=pose.links.map(({id,phase})=>{
      const bottom=feet[id].reduce((a,i)=>Math.min(a,floor(i)),Infinity);
-     const shift=clamp(c.pad-bottom,phase.loaded?-c.padCompression:0,c.padCompression);
+     const shift=pose.state.swim?0:clamp(c.pad-bottom,phase.loaded?-c.padCompression:0,c.padCompression);
      for(const i of cuffs[id])skin[3*i+1]+=shift*rails[i];
      return {before:bottom,loaded:phase.loaded};
    });
    let pushed=0;
    for(let i=0;i<n;i++){
-     const correction=Math.max(0,-floor(i));
+     const correction=pose.state.swim?0:Math.max(0,-floor(i));
      skin[3*i+1]+=correction;
      pushed=Math.max(pushed,correction);
    }
@@ -326,7 +326,7 @@ export function tissue(s,asset,settings,restNormals,accel){
    }
    metric.repair=recover();
    for(let i=0;i<n;i++){
-     const delta=Math.max(0,-floor(i));
+     const delta=pose.state.swim?0:Math.max(0,-floor(i));
      skin[3*i+1]+=delta;
      for(let j=i*3;j<i*3+3;j++){
        const move=skin[j]-before[j];

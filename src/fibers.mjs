@@ -6,7 +6,7 @@ varying vec3 vTint, vPosition, vNormal, vStrand, vBind, vComb;
 uniform vec3 ranges;
 uniform float coverage,lay,clump,gloss,depth,dust,frost;
 uniform float microSize, microHeight, mesoSize, mesoContrast, macroSize, macroContrast, legDarkness;
-varying float vAge, vLuma, vContact;
+varying float vAge, vLuma, vContact, vDepthInRig;
 uniform vec3 keyLight, skyLight, edgeLight, sun, sky, back, bounce;
 uniform vec3 mistColor;
 uniform vec2 mistBand;
@@ -28,7 +28,7 @@ float hairSpec(vec3 halfV,vec3 tangent){
   return pow(max(0.,1.-d*d),16.);
 }
 void main(){
-  if(vPosition.z<sliceAt)discard;
+  if(vDepthInRig<sliceAt)discard;
   vec3 N=normalize(vNormal), V=normalize(cameraPosition-vPosition), H=normalize(keyLight+V);
   vec3 D=normalize(vStrand);
   float fiber=hairSpec(H,D);
@@ -81,7 +81,7 @@ attribute vec3 pigment, strand, bindPose, groom;
 attribute float rayLight;
 void main(){
   vec4 point=modelMatrix*vec4(position,1.);
-  vPosition=point.xyz;
+  vPosition=point.xyz;vDepthInRig=position.z;
   vBind=bindPose;vComb=groom;
   vNormal=mat3(modelMatrix)*normal;
   vStrand=mat3(modelMatrix)*strand;
@@ -125,6 +125,7 @@ void main(){
   float reach=position.y*coverage*(1.+.143*groupFields.y*bundle);
   float scale=length(modelMatrix[1].xyz);
   vec3 point=p.xyz+scale*(W*position.x+D*reach);
+  vDepthInRig=base.z;
   vPosition=point;vBind=follicle;vComb=comb;vAge=position.z;vTint=coat;vLuma=1.+(variation.y-1.)*ranges.x;
   vNormal=mat3(modelMatrix)*n;
   vStrand=D;

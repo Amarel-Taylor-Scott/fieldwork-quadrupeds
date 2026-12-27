@@ -14,7 +14,9 @@ export function sectionMaterial(options,plane,instanced=false){
      #ifdef USE_INSTANCING
        depthInRig=(instanceMatrix*vec4(transformed,1.)).z;
      #else
-       depthInRig=(modelMatrix*vec4(transformed,1.)).z;
+       // Surface vertices are already posed in rig space. Keep the
+       // cut attached when the entire animal turns or travels.
+       depthInRig=transformed.z;
      #endif
      #include <project_vertex>`);
    shader.fragmentShader='varying float depthInRig; uniform float sliceAt, sliceEnd;\n'+shader.fragmentShader.replace(

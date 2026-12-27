@@ -1,5 +1,6 @@
 import {T,X,Y,Z,vec,mat,quat,clamp,lerp,smooth,ramp,fract,relative,mapPoint,pathAt,sidePoint,SIDES,LIMBS,TAU} from './common.mjs';
 import {pawRig,rollPhase,bendLinks,curveLinks} from './contact.mjs';
+import {paddling,paddleLimb,paddleTail} from './paddling.mjs';
 import {jawControl} from './jaw.mjs';
 import {contact,temporal} from './rhythm.mjs';
 
@@ -169,6 +170,11 @@ export function articulation(s,asset,settings){
      const {fore,id,points,lengths,side}=link;
 
      const [restHip,,restWrist,heel]=points;
+     if(p.swim){
+       const hip=mapPoint(restHip,spineMap(restHip.z));
+       paddleLimb(p,link,hip,settings);
+       continue;
+     }
      const phase=link.phase=rollPhase(contact(id,p,s,c),p,settings,asset.id);
      const [upper,lower,metapodial]=bendLinks(link,settings);
      const hip=mapPoint(restHip,spineMap(restHip.z));
@@ -301,7 +307,7 @@ export function articulation(s,asset,settings){
      const horizontal=1-(hip.y-wrist.y)/Math.max(nearest,Number.EPSILON);
      const plane=ramp(anatomical.limitStart,anatomical.limitEnd,horizontal);
      const clearance=p.signal?.passage?.clearance;
-     let twist=0;
+     let twist=p.swim?-link.side*phase.sign*p.swim.config[link.name].twist:0;
      if(clearance){
        // Turn the plane of flexion about the shoulder–wrist or hip–hock
        // line. This leaves both endpoints and both shaft lengths fixed.
@@ -390,7 +396,7 @@ export function articulation(s,asset,settings){
      const sway=(1-Math.exp(-t*5.4))*(Math.sin(p.time*1.319-t*2.61)+.77*p.energy*Math.sin(p.theta-t*4.1));
      const quiet=p.posture?.stance,w=p.posture?.still??0;
      const swayGain=quiet?lerp(1,quiet.relax,w):1;
-     const yaw=p.yawAxis*.7+tailShape.sweep*sway*swayGain+(p.tailSweep??0)*t-p.rest*t*1.724;
+     let yaw=p.yawAxis*.7+tailShape.sweep*sway*swayGain+(p.tailSweep??0)*t-p.rest*t*1.724;
      let pitch=pathAt(tailShape.tangent,t)+tailShape.wave*(.474+p.energy)*Math.sin(2.72*p.time-4.76*t);
      if(quiet)pitch=lerp(pitch,pathAt(quiet.brush,t)+quiet.resting*(pitch-pathAt(tailShape.tangent,t)),w);
      pitch+=p.energy*.224*(1-t)+p.jump*.39+.21*p.rest*t;
@@ -415,6 +421,7 @@ export function articulation(s,asset,settings){
      const radius=lerp(tailShape.rootWidth,tailShape.tipWidth,t)+tailShape.fullness*Math.sin(Math.PI*Math.pow(t,tailShape.peak));
      const room=center.y+center.z*Math.tan(p.slope)-radius-s.hair.tail*.47-c.tailClearance;
      if(Math.cos(pitch)>0&&pitch<.4)pitch=Math.max(pitch,-Math.atan2(Math.max(0,room),.26)-p.slope*.85);
+     if(p.swim)({pitch,yaw}=paddleTail(p,t));
      const rotor=orientation(-pitch,yaw,0);
      const rest=base.clone().addScaledVector(Z,t*tailShape.length);
      tail[i]=center;
@@ -426,6 +433,7 @@ export function articulation(s,asset,settings){
  }
  function sample(time,mode='walk',input={}){
    const state=temporal(s,settings,time,mode,{...input,profile:asset.id});
+   if(input.swim)paddling(state,asset.id);
    pose.state=state;
    back(state,0);
    const bearing=state.signal?.bearing;

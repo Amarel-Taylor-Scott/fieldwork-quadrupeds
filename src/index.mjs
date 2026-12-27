@@ -104,7 +104,9 @@ export function creature(key,settings,asset,options={}){
    layers.forEach((g,i)=>{
      g.visible=(cut&&i<6)||i===j||(!only&&((j<3&&i<j)||(j===6&&i===0)));
      planes[i].value=(cut&&i>0&&i<6)?slice[i-1]:-Infinity;
-     planes[i].end.value=cut&&i>=2&&i<5?slice[i]:Infinity;
+     // The bones and tendons share the exposed shoulder. Stop both at
+     // the muscle section so neither can pierce the coat on a bent leg.
+     planes[i].end.value=cut&&i<5?slice[Math.max(1,i)]:Infinity;
    });
    layers[0].traverse(obj=>{
      if(!obj.material)return;

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#092c2e">
+<title>Fieldwork · Paw forecast</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath fill='%23f79248' d='M3 2l12 9h10L37 2l-4 22-13 13L7 24z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="./forecast.css">
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="word" href="./index.html" aria-label="Fieldwork motion lab">
+      <svg viewBox="0 0 46 42" fill="none" aria-hidden="true"><path fill="#f78e46" d="M1 1l16 10h12L45 1l-5 23-17 16L6 24z"/><path fill="#c45826" d="M1 1l16 10-9 4zm44 0L29 11l9 4z"/><path fill="#fff3d7" d="M4 15l15 10 4 13 4-13 15-10-4 13-15 12L8 28z"/><path fill="#17261f" d="M10 17l8 4v3zm26 0-8 4v3zM19 35h8l-4 6z"/></svg>Fieldwork
+    </a>
+    <nav aria-label="Studios"><a href="./current.html">River</a><a href="./index.html">Motion lab</a><a href="./compare.html">Compare</a></nav>
+  </div>
+</header>
+<main class="wrap">
+  <div class="heading">
+    <div><h1>Where will the paw be?</h1>
+    <p>Predict a fox’s next move from two toe marks in the snow.</p></div>
+    <div class="chooser"><span>Look ahead</span><div id="times" role="group" aria-label="Forecast time"></div></div>
+  </div>
+  <p role="status" id="loading">Reading the paw marks…</p>
+  <div id="study" hidden>
+    <div class="chart">
+      <section class="plane" aria-label="Paw positions">
+        <div class="line">
+          <div class="identity"><svg aria-hidden="true" viewBox="0 0 38 39" fill="currentColor"><ellipse cx="5" cy="15" rx="4" ry="6" transform="rotate(-20 5 15)"/><ellipse cx="14" cy="8" rx="4.2" ry="6.5" transform="rotate(-8 14 8)"/><ellipse cx="24" cy="8" rx="4.2" ry="6.5" transform="rotate(8 24 8)"/><ellipse cx="33" cy="15" rx="4" ry="6" transform="rotate(20 33 15)"/><path d="M19 17Q13 17 8 27C4 35 11 38 16 35Q19 33 22 35C28 38 34 35 30 27Q25 17 19 17"/></svg><strong id="leg"></strong><span id="frame"></span></div>
+          <select id="pick" aria-label="Target mark"></select>
+        </div>
+        <svg id="plot" role="img" aria-label="Positions in the recording"></svg>
+        <div class="line foot"><span id="distance" aria-live="polite"></span><span id="ruler"></span></div>
+      </section>
+      <div class="transport">
+        <button class="circle" id="play" aria-label="Play marks" title="Play marks"><svg viewBox="0 0 24 24"><path id="playIcon" d="M6 3v18l14-9z"/></svg></button>
+        <button class="circle" id="back" aria-label="Previous mark" title="Previous mark"><svg viewBox="0 0 24 24"><path d="M17 4 5 12l12 8zM3 4h2v16H3z"/></svg></button>
+        <button class="circle" id="next" aria-label="Next mark" title="Next mark"><svg viewBox="0 0 24 24"><path d="m7 4 12 8-12 8zM19 4h2v16h-2z"/></svg></button>
+        <input type="range" id="scrub" min="0" step="1" value="0" aria-label="Scrub through measured targets">
+        <output id="number"></output>
+      </div>
+      <details id="weights">
+        <summary>Edit the model weights</summary>
+        <p>Scale each input’s effect on both coordinates. Set all to zero to recover the mean shift. One restores the fitted effect.</p>
+        <div id="inputs"></div>
+        <div class="line"><strong id="edited"></strong><div class="jump"><button id="reset">Restore fit</button><button id="save">Save JSON</button></div></div>
+        <p>The lilac square shows your edit. These are the same targets you can see above. Only the original fit counts toward the reported result.</p>
+      </details>
+    </div>
+    <aside>
+      <h2>Distance from the mark</h2>
+      <p>Smaller is closer. Choose a method to compare.</p>
+      <table>
+        <thead><tr><th scope="col">Method</th><th scope="col">This mark</th><th scope="col">Mean</th></tr></thead>
+        <tbody id="scores"></tbody>
+      </table>
+      <p id="explanation"></p>
+      <p id="result"></p>
+      <div class="jump">
+        <button id="worst">Biggest miss</button>
+        <button id="gain">Biggest gain over velocity</button>
+      </div>
+    </aside>
+    <section class="series" aria-label="Errors across measured targets">
+      <div class="line"><h2>Each forecast error</h2><div class="key"><span>Closer than <span id="other"></span></span><span>Farther or tied</span></div></div>
+      <div id="bars" role="group" aria-label="Select a forecast by its error"></div>
+      <div class="line scale"><span id="first"></span><span>Visible targets in time order</span><span id="last"></span></div>
+    </section>
+    <footer>
+      <p id="credit"><a id="source" target="_blank" rel="noopener noreferrer"></a></p>
+      <details>
+        <summary>How the forecast works</summary>
+        <p id="method"></p>
+        <p>Each comparison uses the same visible targets. The orange point is a prediction and the white ring is the hand mark. Straight lines show displacement. We do not know the path between marks.</p>
+        <p>A and B distinguish alternating feet. Camera motion affects the readings, and neighboring predictions can share observations. These results describe one recording. Other animals and camera angles remain untested.</p>
+      </details>
+    </footer>
+  </div>
+</main>
+<script type="application/json" id="displayOptions">
+{"editor":{"inputs":{"dx":"Horizontal motion","dy":"Vertical motion","family":"Fore or hind","age":"Time in view"},"min":-1,"max":2,"step":0.05,"digits":2,"purpose":"Exploratory edit of a fitted displacement model after viewing targets. Scale factors span reversal, removal, the original fit and double its effect."},"digits":2,"msPerSecond":1000,"intervalMs":1100,"rulerPx":10,"labelMargin":12,"xPad":42,"yPad":72,"fontPx":13,"minTick":16,"majorEvery":5,"maxMagnification":30,"seriesHeight":92,"minHeight":3,"labels":{"learned":"Forecast","drift":"Mean shift","velocity":"Velocity","hold":"Hold still"},"definitions":{"drift":"Mean shift adds the average movement from earlier examples.","velocity":"Velocity continues the movement between the two latest marks.","hold":"Hold still keeps the paw at its last position."}}
+</script>
+<script type="module" src="./src/forecast.mjs"></script>
+</body>
+</html>

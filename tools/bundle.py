@@ -32,6 +32,7 @@ BOOT = """
  const native=await core.compileSurface(()=>bytes(archive.surface));
  window.fieldworkBundle=()=>({
     ...core.library(archive.settings,async id=>core.decode(await bytes(archive.meshes[id])),native,forms),
+    current:archive.current,paddling:archive.paddling,forecast:archive.forecast,
     studies:archive.studies,landmarks:archive.landmarks,story:archive.story,thumbs:archive.thumbs
  });
  window.addEventListener('hashchange',()=>{
@@ -66,7 +67,8 @@ def modules():
     return {'fieldwork/'+k:s for k,s in scripts.items()}
 
 
-PAGES={'motion':('index','studio','studio'),'story':('story','story','editor'),'compare':('compare','compare','compare')}
+PAGES={'motion':('index','studio','studio'),'story':('story','story','editor'),'compare':('compare','compare','compare'),
+       'current':('current','current','current'),'forecast':('forecast','forecast','forecast')}
 
 
 def shell(name):
@@ -124,7 +126,8 @@ def build(out,first='motion',studies=None):
     if read(ROOT/'assets/landmarks.json')!=landmarks:
         raise ValueError('Refresh observation data with python3 -m tools.marks')
     payload=dict(first=first,entries={key:row[2] for key,row in PAGES.items()},
-                 screens=screens,thumbs=thumbs,story=read(story_path),forms=compressed(forms.read_bytes()),
+                 current=read(ROOT/'config/current.json'),paddling=read(ROOT/'config/paddling.json'),
+                 forecast=read(ROOT/'studies/forecast.json'),screens=screens,thumbs=thumbs,story=read(story_path),forms=compressed(forms.read_bytes()),
                  surface=compressed((ROOT/'assets'/'surface.wasm').read_bytes()),settings=settings,
                  scripts=modules(),meshes=meshes,studies=clips,landmarks=landmarks)
     content=BOOT.replace('@@PAYLOAD@@',compressed(encode(payload)))
@@ -144,7 +147,10 @@ def build(out,first='motion',studies=None):
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output',type=Path,default=ROOT/'dist/Fieldwork.html')
-    parser.add_argument('--story',action='store_true',help='Open the film first. All three views are included.')
+    first=parser.add_mutually_exclusive_group()
+    for name in PAGES:
+        first.add_argument('--'+name,dest='first',action='store_const',const=name,
+                           help=f'Open {name} first. All views are included.')
     parser.add_argument('--research',type=Path,help='Path to private study tracks')
     args=parser.parse_args()
-    build(args.output,'story' if args.story else 'motion',args.research)
+    build(args.output,args.first or 'motion',args.research)

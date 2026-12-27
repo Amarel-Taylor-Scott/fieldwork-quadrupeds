@@ -215,15 +215,18 @@ body:has(.drawer:not([hidden])) .drawer{position:relative;inset:auto;height:auto
 #passes input{accent-color:#ddf4bc}
 @media(max-width:380px){#passes label{font-size:11px}}
 
-:is(#other,#match){display:flex;align-items:center;justify-content:center;gap:.53em;padding:.52em .77em;white-space:nowrap;
+:is(#other,#match,#swimming){display:flex;align-items:center;justify-content:center;gap:.53em;padding:.52em .77em;white-space:nowrap;
  text-decoration:none;color:var(--sun);font-weight:560;border-radius:7px}
-:is(#other,#match):hover{background:#f9fffa13}
-@media(max-width:1160px){:is(#other,#match) span{display:none}}
-@media(max-width:570px){:is(#other,#match){padding:6px}.toolbar button{padding-inline:5px}}
-@media(max-width:400px){:is(#other,#match){padding:4px}.toolbar button{padding-inline:4px}.brand{gap:6px}}
-@media(max-width:354px){.brand strong{font-size:16px}.brand .mark{width:22px}.toolbar button,.toolbar :is(#other,#match){padding-inline:3px}}
+:is(#other,#match,#swimming):hover{background:#f9fffa13}
+@media(max-width:1160px){:is(#other,#match,#swimming) span{display:none}}
+@media(max-width:570px){:is(#other,#match,#swimming){padding:6px}.toolbar button{padding-inline:5px}}
+@media(max-width:400px){:is(#other,#match,#swimming){padding:4px}.toolbar button{padding-inline:4px}.brand{gap:6px}}
+@media(max-width:354px){.brand strong{font-size:16px}.brand .mark{width:22px}.toolbar button,.toolbar :is(#other,#match,#swimming){padding-inline:3px}}
 .review{color:var(--sun)}
 @media(max-width:1300px){#match span{display:none}}
 @media(max-width:1180px){.toolbar span,.edition{display:none}}
 @media(max-width:410px){.toolbar #full{display:none}}
 @media(max-width:359px){.toolbar #match{display:none}}
+
+@media(max-width:1460px){#swimming span,#match span{display:none}}
+@media(max-width:440px){.toolbar #swimming{display:none}}

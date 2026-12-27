@@ -10,7 +10,7 @@ import shutil
 from .settings import configure, file_hash
 
 SAMPLE = """([w,h,which])=>{
- const src=which==='story'?storyStudio.film.canvas:which==='compare'?compare.surface:study.canvas;
+ const src=which==='current'?document.querySelector('#river'):which==='story'?storyStudio.film.canvas:which==='compare'?compare.surface:study.canvas;
  const out=document.createElement('canvas');out.width=w;out.height=h;
  const ctx=out.getContext('2d');ctx.drawImage(src,0,0,w,h);
  const rgb=ctx.getImageData(0,0,w,h).data;
@@ -43,6 +43,9 @@ def check(filename,images=None):
     args=['--disable-background-networking','--disable-sync','--disable-extensions','--enable-webgl','--no-first-run']
     if os.environ.get('FIELDWORK_GL')=='desktop':
         args+=['--use-gl=angle','--use-angle=gl','--ozone-platform=x11','--enable-gpu']
+    elif os.environ.get('FIELDWORK_GL')=='vulkan':
+        movie=configure('current')[1]['current']['movie']
+        args+=movie['browser']+movie['vulkan']
     elif os.environ.get('FIELDWORK_GL')=='software':
         args+=['--use-angle=swiftshader']
     report={'file':filename.name,'bytes':filename.stat().st_size,'sha256':file_hash(filename)}
@@ -56,7 +59,7 @@ def check(filename,images=None):
         report['browser']=browser.version
         try:
             url=exact.resolve().as_uri()
-            for studio in ['story','motion','compare']:
+            for studio in ['current','forecast','story','motion','compare']:
                 ctx=browser.new_context(offline=True,service_workers='block',viewport={'width':c['width'],'height':c['height']})
                 errors=[];others=[];documents=[]
                 pending=[url]
@@ -93,13 +96,65 @@ def check(filename,images=None):
                     }''')
                 page.goto(url+'#'+studio)
                 try:
-                    page.wait_for_function({'story':'!!window.storyStudio','motion':'!!window.study','compare':'!!window.compare'}[studio])
+                    page.wait_for_function({'story':'!!window.storyStudio','motion':'!!window.study','compare':'!!window.compare',
+                        'current':'!!window.channel','forecast':'!!document.querySelector("#scores tr")'}[studio])
                 except Exception:
                     if errors: raise RuntimeError(errors[:2])
                     raise
                 result={'offline':not page.evaluate('navigator.onLine'),'cacheDisabled':True,'blocked':others}
                 assert result['offline']
-                if studio=='story':
+                if studio=='current':
+                    if page.evaluate('channel.state().playing'):
+                        page.click('#play')
+                    page.click('[data-key="Glide"]')
+                    a=pixels()
+                    shot('coat')
+                    revision=page.evaluate('channel.state().revision')
+                    page.click('[data-key="cut"]')
+                    assert page.evaluate('channel.state().revision')==revision
+                    result['section']=compare(a,pixels(),c)
+                    shot('cut')
+                    page.click('[data-key="bone"]')
+                    result['skeleton']=compare(a,pixels(),c)
+                    t=page.evaluate('channel.state().t')
+                    page.click('#next')
+                    assert page.evaluate('channel.state().t')>t
+                    page.select_option('#camera','Film')
+                    page.click('#motion')
+                    assert page.is_visible('#readout')
+                    page.set_viewport_size(dict(zip(['width','height'],c['mobile'])))
+                    pixels()
+                    shot('phone')
+                elif studio=='forecast':
+                    first=page.inner_text('#frame')
+                    page.click('#worst')
+                    assert page.inner_text('#frame')!=first
+                    page.click('#velocityChoice')
+                    page.locator('#times button').first.click()
+                    assert page.locator('#bars button').count()==page.evaluate('fieldworkBundle().forecast.horizons[0].count')
+                    assert 'NaN' not in page.inner_html('#plot')
+                    result['marks']=page.locator('#pick option').count()
+                    shot('graph')
+                    page.locator('#weights summary').click()
+                    page.wait_for_selector('#trial')
+                    assert page.inner_text('#trialMean')==page.inner_text('#learnedMean')
+                    page.eval_on_selector_all('#inputs input', '''inputs=>inputs.forEach(el=>{
+                        el.value=0;el.dispatchEvent(new Event("input"))})''')
+                    assert page.inner_text('#trialMean')==page.inner_text('#driftMean')
+                    result['afterZeroing']=page.inner_text('#trialMean')
+                    with page.expect_download() as event:
+                        page.locator('#save').click()
+                    model=json.loads(Path(event.value.path()).read_text())
+                    assert all(v==0 for v in model['scales'].values())
+                    assert all(all(v==0 for v in pair) for pair in model['model']['coefficients'][1:])
+                    page.locator('#reset').click()
+                    assert page.inner_text('#trialMean')==page.inner_text('#learnedMean')
+                    result['restored']=page.inner_text('#trialMean')
+                    shot('weights')
+                    page.set_viewport_size(dict(zip(['width','height'],c['mobile'])))
+                    assert page.evaluate('document.body.scrollWidth<=innerWidth')
+                    shot('phone')
+                elif studio=='story':
                     page.evaluate('()=>{storyStudio.play(false);storyStudio.seek(.49)}')
                     a=pixels()
                     page.locator('#toggle').click()

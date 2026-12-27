@@ -1,12 +1,20 @@
 # Fieldwork
 
-A fox, a squirrel and one very small prop. **[Watch A Small Return](https://amarel-taylor-scott.github.io/fieldwork-quadrupeds/story.html)**, then stop the shot, move the camera or change what the fox does next.
+**[Follow a river otter underwater](https://amarel-taylor-scott.github.io/fieldwork-quadrupeds/current.html)**. Watch the front paws fold as the hind feet take over. Pause the dive, turn the camera and peel back the coat.
 
-[![A fox bends to nudge an acorn back across a woodland clearing](media/return.webp)](https://amarel-taylor-scott.github.io/fieldwork-quadrupeds/story.html)
+[![A river otter paddles, dives beneath the surface, glides over stones and rises to breathe](media/current.webp)](https://amarel-taylor-scott.github.io/fieldwork-quadrupeds/current.html)
+
+[Watch the 1080p film](https://github.com/Amarel-Taylor-Scott/fieldwork-quadrupeds/releases/download/current-v1/Below-the-Current.mp4) · [Watch the layers change](https://github.com/Amarel-Taylor-Scott/fieldwork-quadrupeds/releases/download/current-v1/Otter-Layers.mp4) · [Open a cutaway](https://amarel-taylor-scott.github.io/fieldwork-quadrupeds/current.html?mode=Paddle&layer=cut&at=6.44) · [Download the offline viewer](https://github.com/Amarel-Taylor-Scott/fieldwork-quadrupeds/releases/download/current-v1/Fieldwork-Current.html)
+
+**[Where will the fox put its paw?](https://amarel-taylor-scott.github.io/fieldwork-quadrupeds/forecast.html)** Compare a prediction with hand-marked toe positions in snow. At 100 ms, try **Biggest miss**. Then open **Edit the model weights** and set all three inputs to zero. The prediction becomes the average displacement observed during training.
 
 **[Motion lab](https://amarel-taylor-scott.github.io/fieldwork-quadrupeds/)** · **[Stride comparison](https://amarel-taylor-scott.github.io/fieldwork-quadrupeds/compare.html)** · **[Anatomy slider](https://amarel-taylor-scott.github.io/fieldwork-quadrupeds/examples/sections.html)** · **[Downloads](https://github.com/Amarel-Taylor-Scott/fieldwork-quadrupeds/releases)**
 
-Fieldwork is a Three.js animation project with seven editable animal profiles. The film, motion lab and examples share a rig. Pick a fox, dog, cat, bear, squirrel, otter or capybara. Watch a foot leave the ground, isolate a tissue, inspect an eye in close-up, then use that actor in a scene of your own.
+Fieldwork is a Three.js animation project with seven editable animal profiles. Both films, the motion lab and the examples share a rig. Pick a fox, dog, cat, bear, squirrel, otter or capybara. Watch a foot leave the ground, isolate a tissue, inspect an eye in close-up, then use that actor in a scene of your own.
+
+A fox, a squirrel and one very small prop. **[Watch A Small Return](https://amarel-taylor-scott.github.io/fieldwork-quadrupeds/story.html)**, then stop the shot, move the camera or change what the fox does next.
+
+[![A fox bends to nudge an acorn back across a woodland clearing](media/return.webp)](https://amarel-taylor-scott.github.io/fieldwork-quadrupeds/story.html)
 
 Play the rendered film in [HD](https://github.com/Amarel-Taylor-Scott/fieldwork-quadrupeds/releases/download/v4.0.0/A-Small-Return-HD.mp4) or [4K](https://github.com/Amarel-Taylor-Scott/fieldwork-quadrupeds/releases/download/v4.0.0/A-Small-Return-UHD.mp4). Both are silent MP4 files. The [interactive story](https://amarel-taylor-scott.github.io/fieldwork-quadrupeds/story.html) lets you change the shot.
 
@@ -14,7 +22,7 @@ Play the rendered film in [HD](https://github.com/Amarel-Taylor-Scott/fieldwork-
 
 ## Run it
 
-Use a recent browser with WebGL 2. The standalone HTML in [Releases](https://github.com/Amarel-Taylor-Scott/fieldwork-quadrupeds/releases) includes all three studios, generated geometry, measurements and Three.js. Download it and open it locally. No internet connection is required. If live playback is slow, choose compact detail or play the rendered film.
+Use a recent browser with WebGL 2. The [river edition](https://github.com/Amarel-Taylor-Scott/fieldwork-quadrupeds/releases/tag/current-v1) includes the swim, forecast, motion lab, stride comparison and story studio in one HTML file, together with geometry, measurements and Three.js. Download it and open it locally. No internet connection is required. If live playback is slow, choose compact detail or play the rendered film.
 
 To change the source, use Python 3.11 or newer in a local checkout.
 
@@ -26,7 +34,15 @@ python3 -m tools.site
 
 Open [localhost on port 8404](http://127.0.0.1:8404/). The supplied server serves the studio and its assets on loopback. The viewer uses no package manager, API key or external asset service. To build an offline copy run `python3 -m tools.bundle --story --output dist/MyStudio.html`.
 
-## Three ways to explore
+## Swimming and motion learning
+
+[![The same movement seen through skin, muscle, bones and a cutaway](media/otter-layers.webp)](https://amarel-taylor-scott.github.io/fieldwork-quadrupeds/current.html?mode=Paddle&layer=bone)
+
+The swimmer follows a hand-authored path. The [stroke guide](docs/paddling.md) shows how to direct it, and [Below the current](docs/current.md) explains the camera, renderer and repeatable checks. Try [rebuilding missing paw positions](https://github.com/Amarel-Taylor-Scott/awesome-motion-learning-animation-rigging-skills-and-frameworks#rebuild-a-swimming-stroke) on a second hand-drawn path.
+
+The [fox experiment](docs/forecast.md) learns from the earlier part of a single recording. On 27 overlapping windows in the later part of that shot, its 100 ms predictions missed by 24.18 pixels on average. The strongest simple comparison missed by 28.32 pixels. The learned rule did worse on 10 of those 27 windows. Performance on a new recording is unknown.
+
+## Three more ways to explore
 
 ### 1. Look beneath the coat
 

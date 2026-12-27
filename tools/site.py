@@ -7,7 +7,7 @@ import shutil
 from urllib.parse import unquote, urlsplit
 from .settings import ROOT, checked_path, configure
 
-PAGES={'index.html','studio.css','story.html','story.css','compare.html','compare.css'}
+PAGES={'current.html','current.css','forecast.html','forecast.css','studies/forecast.json','index.html','studio.css','story.html','story.css','compare.html','compare.css'}
 ALLOWED={'assets':{'.wasm','.mesh','.json','.bin','.webp'},'config':{'.json'},
          'vendor':{'.js','.txt'},'src':{'.mjs'},'stories':{'.json'},
          'examples':{'.mjs','.html','.css'},'media':{'.webp','.png','.jpg','.mp4','.gif'}}

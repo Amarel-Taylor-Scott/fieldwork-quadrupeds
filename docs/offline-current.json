@@ -1,0 +1,160 @@
+{
+  "file": "Fieldwork-Current.html",
+  "bytes": 8820318,
+  "sha256": "4f5785b1404e6fbfba28380b1ab5105d4b9ffe301ca03d1de806d1def08ebb34",
+  "browser": "158.0.8127.107",
+  "current": {
+    "offline": true,
+    "cacheDisabled": true,
+    "blocked": [],
+    "section": {
+      "meanAbsLuma": 3.9080387205387206,
+      "changedFraction": 0.06460437710437711,
+      "range": 227,
+      "size": [
+        1366,
+        800
+      ]
+    },
+    "skeleton": {
+      "meanAbsLuma": 7.185921717171717,
+      "changedFraction": 0.10058922558922559,
+      "range": 215,
+      "size": [
+        1366,
+        800
+      ]
+    }
+  },
+  "forecast": {
+    "offline": true,
+    "cacheDisabled": true,
+    "blocked": [],
+    "marks": 33,
+    "afterZeroing": "14.53 px",
+    "restored": "9.00 px"
+  },
+  "story": {
+    "offline": true,
+    "cacheDisabled": true,
+    "blocked": [],
+    "advance": {
+      "meanAbsLuma": 15.428135521885523,
+      "changedFraction": 0.4916877104377104,
+      "range": 182,
+      "size": [
+        1152,
+        648
+      ]
+    },
+    "changeShot": {
+      "meanAbsLuma": 41.535353535353536,
+      "changedFraction": 0.8692129629629629,
+      "range": 202,
+      "size": [
+        1152,
+        648
+      ]
+    },
+    "orbit": {
+      "meanAbsLuma": 69.7449494949495,
+      "changedFraction": 0.8656355218855218,
+      "range": 195,
+      "size": [
+        1152,
+        648
+      ]
+    },
+    "phone": {
+      "overlap": -0.1875,
+      "overflow": 0,
+      "width": 389.328125,
+      "height": 219
+    }
+  },
+  "motion": {
+    "offline": true,
+    "cacheDisabled": true,
+    "blocked": [],
+    "advance": {
+      "meanAbsLuma": 11.009469696969697,
+      "changedFraction": 0.37457912457912457,
+      "range": 225,
+      "size": [
+        1366,
+        564
+      ]
+    },
+    "muscle": {
+      "meanAbsLuma": 7.957175925925926,
+      "changedFraction": 0.1755050505050505,
+      "range": 157,
+      "size": [
+        1366,
+        564
+      ]
+    },
+    "cat": {
+      "meanAbsLuma": 15.501367845117844,
+      "changedFraction": 0.4412878787878788,
+      "range": 161,
+      "size": [
+        1366,
+        564
+      ]
+    },
+    "phoneOverflow": 0
+  },
+  "compare": {
+    "offline": true,
+    "cacheDisabled": true,
+    "blocked": [],
+    "advance": {
+      "meanAbsLuma": 8.516835016835017,
+      "changedFraction": 0.2143308080808081,
+      "range": 228,
+      "size": [
+        800,
+        460
+      ]
+    },
+    "changeAnimal": {
+      "meanAbsLuma": 13.47874579124579,
+      "changedFraction": 0.3383838383838384,
+      "range": 178,
+      "size": [
+        800,
+        460
+      ]
+    },
+    "timing": {
+      "meanAbsLuma": 2.6363636363636362,
+      "changedFraction": 0.09185606060606061,
+      "range": 161,
+      "size": [
+        800,
+        460
+      ]
+    },
+    "csvRows": 84,
+    "phoneOverflow": 0,
+    "closeUp": {
+      "meanAbsLuma": 21.213594276094277,
+      "changedFraction": 0.38478535353535354,
+      "range": 130,
+      "size": [
+        800,
+        460
+      ]
+    },
+    "frameLink": {
+      "frame": 774,
+      "readings": [
+        "18.97\u00b0",
+        "36.01\u00b0",
+        "43.60\u00b0"
+      ]
+    }
+  },
+  "passed": true
+}

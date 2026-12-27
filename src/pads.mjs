@@ -62,7 +62,8 @@ export function pads(root,s,asset,rig,settings){
      const phase=limb.phase;
      for(const {mesh,rest,site,long,angle,attr} of rows){
        site.at(skin,o);
-       q.setFromAxisAngle(X,p.state.slope+phase.ankle+angle*phase.bend);
+       if(p.state.swim)q.setFromAxisAngle(X,angle*phase.bend).premultiply(limb.toeRotation);
+       else q.setFromAxisAngle(X,p.state.slope+phase.ankle+angle*phase.bend);
        const shift=long?-a.claw*c.expose:a.radius*c.seat;
        o.addScaledVector(step.copy(long?Z:Y).applyQuaternion(q),shift);
        for(let j=0;j<rest.length;j+=3){
@@ -72,7 +73,7 @@ export function pads(root,s,asset,rig,settings){
            scratch.x*=1+phase.splay;
          }
          scratch.applyQuaternion(q).add(o);
-         scratch.y=Math.max(-scratch.z*tan,scratch.y);
+         if(!p.state.swim)scratch.y=Math.max(-scratch.z*tan,scratch.y);
          floor=Math.min(floor,scratch.y+scratch.z*tan);
          scratch.toArray(attr.array,j);
        }

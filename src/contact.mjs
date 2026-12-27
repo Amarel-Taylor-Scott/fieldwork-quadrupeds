@@ -98,9 +98,12 @@ export function pawRig(s,asset,link,settings){
  function world(x,y,z,out){
    return local(x,y,z,out).applyQuaternion(toeRotation).add(foot);
  }
- function place(p,phase){
+ function setDigits(phase){
    sn=Math.sin(phase.bend);cs=Math.cos(phase.bend);
    pressure=phase.compression;splay=phase.splay;fold=phase.fold;
+ }
+ function place(p,phase){
+   setDigits(phase);
    slopeQ.setFromAxisAngle(X,p.slope);toeRotation.setFromAxisAngle(X,phase.ankle);
    if(phase.twist)toeRotation.premultiply(scratchYaw.setFromAxisAngle(Y,phase.twist));
    const reach=lerp(-d*(rocker?.front??c.pivotToe),a.rear*(rocker?.rear??c.pivotRear),ramp(-c.replaySlope,c.replaySlope,phase.ankle));
@@ -118,6 +121,16 @@ export function pawRig(s,asset,link,settings){
    foot.copy(zero).add(balance);toeRotation.premultiply(slopeQ);
    world(0,-h,reach,pivot);
    world(at.x,at.y,at.z,point);
+   return updateDigits();
+ }
+ function free(phase,target,q){
+   setDigits(phase);
+   foot.copy(target);toeRotation.copy(q);
+   world(0,-h,jointZ,pivot);
+   world(0,-h,0,point);
+   return updateDigits();
+ }
+ function updateDigits(){
    for(const digit of digits){
      const {x,z}=digit;
      world(x*c.knuckle,jointY,-d*c.knuckle,digit.knuckle);
@@ -201,7 +214,7 @@ export function pawRig(s,asset,link,settings){
    for(const finger of digits)
      for(const v of [finger.knuckle,finger.middle,finger.tip,finger.base,finger.claw,finger.pad])move(v);
  }
- return {foot,toeRotation,place,swing,lift,translate,world,digits,pivot,point,anchor,sole};
+ return {foot,toeRotation,place,free,swing,lift,translate,world,digits,pivot,point,anchor,sole};
 }
 
 export function bendLinks(link,settings){
